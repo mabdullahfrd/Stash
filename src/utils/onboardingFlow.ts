@@ -4,7 +4,9 @@
  */
 
 import { CurrencyCode } from '../types/finance';
-import { convertCurrency, formatCurrency } from './currencies';
+import { convertCurrency, DEFAULT_EXCHANGE_RATES, formatCurrency } from './currencies';
+import { computeAccountBalances } from './calculations';
+import { INITIAL_ACCOUNTS, INITIAL_TRANSACTIONS } from '../data/seedData';
 
 export type PreAuthStage = 'splash' | 'onboarding' | 'auth';
 
@@ -71,8 +73,10 @@ export function getPreviewAccountBalances(targetCurrency: CurrencyCode): {
   tossFormatted: string;
   totalFormatted: string;
 } {
-  const hanaKrw = 7_119_000;
-  const tossKrw = 592_300;
+  // Same numbers Demo Mode starts with: demo opening balances plus the demo transactions.
+  const balances = computeAccountBalances(INITIAL_ACCOUNTS, INITIAL_TRANSACTIONS, DEFAULT_EXCHANGE_RATES);
+  const hanaKrw = balances['acc-krw-hana'] ?? 0;
+  const tossKrw = balances['acc-krw-toss'] ?? 0;
   const hanaConverted = convertCurrency(hanaKrw, 'KRW', targetCurrency);
   const tossConverted = convertCurrency(tossKrw, 'KRW', targetCurrency);
   const totalConverted = convertCurrency(hanaKrw + tossKrw, 'KRW', targetCurrency);

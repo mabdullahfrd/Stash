@@ -3,9 +3,19 @@ import { describe, it } from 'node:test';
 import {
   DEFAULT_SW_UPDATE_CHECK_INTERVAL_MS,
   getUpdateOutcomeFromRegistration,
+  isUserVisibleSwUpdate,
   shouldCheckForSwUpdate,
   shouldReloadOnControllerChange,
 } from './pwaUpdate.ts';
+
+describe('isUserVisibleSwUpdate', () => {
+  it('stays quiet on a first visit (no controlling worker yet)', () => {
+    assert.equal(isUserVisibleSwUpdate(false), false);
+  });
+  it('shows the update banner when an installed version is being replaced', () => {
+    assert.equal(isUserVisibleSwUpdate(true), true);
+  });
+});
 
 describe('shouldCheckForSwUpdate', () => {
   it('skips checks while offline', () => {

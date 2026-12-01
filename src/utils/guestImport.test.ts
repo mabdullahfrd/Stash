@@ -29,6 +29,22 @@ test('buildGuestImportPlan returns null for missing or untouched demo data', () 
   assert.equal(buildGuestImportPlan(roundTripped, SEED), null);
 });
 
+test('buildGuestImportPlan treats demo accounts saved with the previous demo balances as untouched', () => {
+  const legacyBalances: Record<string, number> = { 'acc-krw-hana': 4999000, 'acc-krw-toss': 620000 };
+  const stored: FinanceSnapshot = {
+    ...SEED,
+    accounts: SEED.accounts.map((a) => ({ ...a, balance: legacyBalances[a.id] ?? a.balance })),
+  };
+  assert.equal(buildGuestImportPlan(stored, SEED), null);
+
+  // A balance the guest actually changed still counts as their edit
+  const edited: FinanceSnapshot = {
+    ...SEED,
+    accounts: SEED.accounts.map((a, i) => (i === 0 ? { ...a, balance: 123 } : a)),
+  };
+  assert.equal(buildGuestImportPlan(edited, SEED)?.userRecordCount, 1);
+});
+
 test('buildGuestImportPlan ignores demo records saved on an earlier day (dates are relative)', () => {
   const storedYesterday: FinanceSnapshot = {
     ...SEED,

@@ -43,6 +43,15 @@ export function shouldReloadOnControllerChange(
 }
 
 /**
+ * Whether a newly found service worker is an *update* the user should hear about.
+ * On a first visit there is no controlling worker yet: the worker being installed is
+ * just offline support being set up, so no "Updating…" banner should appear.
+ */
+export function isUserVisibleSwUpdate(hasControllingWorker: boolean): boolean {
+  return hasControllingWorker;
+}
+
+/**
  * Classifies whether a ServiceWorkerRegistration already has a new worker
  * downloading (`installing`) or ready (`waiting`) after `registration.update()`.
  */

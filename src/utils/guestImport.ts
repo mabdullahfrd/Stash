@@ -39,11 +39,27 @@ function withoutSeedDates(record: object): Record<string, unknown> {
   return Object.fromEntries(Object.entries(record).filter(([k]) => !SEED_DATE_FIELDS.has(k)));
 }
 
+// Opening balances used by earlier versions of the demo data. Guests who tried the demo
+// before a change still have these stored; they are demo values, not the guest's edits.
+const PREVIOUS_SEED_BALANCES: Record<string, number[]> = {
+  'acc-krw-hana': [4999000],
+  'acc-krw-toss': [620000],
+};
+
+function normalizeLegacySeed<T extends { id: string }>(record: T, seed: T): T {
+  const legacy = PREVIOUS_SEED_BALANCES[record.id];
+  const r = record as unknown as { balance?: unknown };
+  if (legacy && typeof r.balance === 'number' && legacy.includes(r.balance)) {
+    return { ...record, balance: (seed as unknown as { balance: number }).balance };
+  }
+  return record;
+}
+
 function isUntouchedSeed<T extends { id: string }>(record: T, seedById: Map<string, T>): boolean {
   const seed = seedById.get(record.id);
   return (
     seed !== undefined &&
-    stableStringify(withoutSeedDates(seed)) === stableStringify(withoutSeedDates(record))
+    stableStringify(withoutSeedDates(seed)) === stableStringify(withoutSeedDates(normalizeLegacySeed(record, seed)))
   );
 }
 

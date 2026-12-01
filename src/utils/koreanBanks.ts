@@ -3,6 +3,19 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import type { CurrencyCode } from '../types/finance';
+
+/**
+ * Sensible starting currency when linking an account: Korean banks hold won, a
+ * "Global Pocket" holds a foreign currency, and cash / custom accounts follow the
+ * currency the app is currently showing.
+ */
+export function defaultCurrencyForPreset(presetId: string, activeCurrency: CurrencyCode): CurrencyCode {
+  if (presetId === 'global') return activeCurrency === 'KRW' ? 'USD' : activeCurrency;
+  if (presetId === 'cash' || presetId === 'custom') return activeCurrency;
+  return 'KRW';
+}
+
 export interface KoreanBankPreset {
   id: string;
   name: string;

@@ -15,8 +15,18 @@ const demoToday = new Date();
 function demoDate(daysAgo: number): string {
   return localDateString(shiftLocalDate(demoToday, daysAgo));
 }
+/**
+ * Demo transaction dates never fall before the 1st of the current month, so the
+ * month summary, budgets and "This month" stats show activity even early in a month
+ * (on the 1st, every demo entry is dated today).
+ */
+function demoTxDate(daysAgo: number): string {
+  const monthStart = new Date(demoToday.getFullYear(), demoToday.getMonth(), 1);
+  const date = shiftLocalDate(demoToday, daysAgo);
+  return localDateString(date < monthStart ? monthStart : date);
+}
 function demoTimestamp(daysAgo: number, time: string): string {
-  return `${demoDate(daysAgo)}T${time}:00`;
+  return `${demoTxDate(daysAgo)}T${time}:00`;
 }
 
 export const INITIAL_ACCOUNTS: Account[] = [
@@ -25,7 +35,7 @@ export const INITIAL_ACCOUNTS: Account[] = [
     name: 'Hana 1Q Checking',
     type: 'checking',
     currency: 'KRW',
-    balance: 4999000,
+    balance: 412500,
     institution: 'Hana Bank (하나은행)',
     accountNumber: '•••• 4921',
     bankCode: 'hana',
@@ -37,7 +47,7 @@ export const INITIAL_ACCOUNTS: Account[] = [
     name: 'Toss Bank Account',
     type: 'checking',
     currency: 'KRW',
-    balance: 620000,
+    balance: 268000,
     institution: 'Toss Bank (토스뱅크)',
     accountNumber: '•••• 1044',
     bankCode: 'toss',
@@ -133,7 +143,7 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     type: 'income',
     amount: 2100000,
     currency: 'KRW',
-    date: demoDate(20),
+    date: demoTxDate(20),
     categoryId: 'cat-placement',
     accountId: 'acc-krw-hana',
     merchant: 'Engineering Placement Stipend',
@@ -147,7 +157,7 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     type: 'expense',
     amount: 18000,
     currency: 'KRW',
-    date: demoDate(5),
+    date: demoTxDate(5),
     categoryId: 'cat-groceries',
     accountId: 'acc-krw-toss',
     merchant: 'Emart Everyday (이마트 에브리데이)',
@@ -167,7 +177,7 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     type: 'expense',
     amount: 4500,
     currency: 'KRW',
-    date: demoDate(3),
+    date: demoTxDate(3),
     categoryId: 'cat-coffee',
     accountId: 'acc-krw-toss',
     merchant: 'Mega Coffee Vanilla Latte (메가커피)',
@@ -181,7 +191,7 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     type: 'expense',
     amount: 5200,
     currency: 'KRW',
-    date: demoDate(1),
+    date: demoTxDate(1),
     categoryId: 'cat-icecream',
     accountId: 'acc-krw-toss',
     merchant: 'Baskin Robbins (배스킨라빈스)',
@@ -195,7 +205,7 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     type: 'income',
     amount: 120000,
     currency: 'KRW',
-    date: demoDate(4),
+    date: demoTxDate(4),
     categoryId: 'cat-tutoring',
     accountId: 'acc-krw-hana',
     merchant: 'Peer Tutoring (2 hrs)',
@@ -209,7 +219,7 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
     type: 'expense',
     amount: 100000,
     currency: 'KRW',
-    date: demoDate(2),
+    date: demoTxDate(2),
     categoryId: 'cat-charity',
     accountId: 'acc-krw-hana',
     merchant: 'Student Zakat Tranche',

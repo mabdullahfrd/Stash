@@ -8,7 +8,7 @@ import { useFinanceData, useFinanceUI } from '../../context/FinanceContext';
 import { X, Check } from 'lucide-react';
 import { AccountType, CurrencyCode } from '../../types/finance';
 import { CURRENCY_REGISTRY, roundCurrencyAmount } from '../../utils/currencies';
-import { KOREAN_BANKS, KoreanBankPreset } from '../../utils/koreanBanks';
+import { defaultCurrencyForPreset, KOREAN_BANKS, KoreanBankPreset } from '../../utils/koreanBanks';
 import { BankLogo } from '../common/BankLogo';
 import { getFallbackCategory } from '../../utils/autoCategorize';
 import { localDateString } from '../../utils/dates';
@@ -81,7 +81,7 @@ export const AccountModal: React.FC = () => {
     setSelectedPreset(preset);
     setName(defaultNicknameForPreset(preset));
     setType(preset.defaultType);
-    setCurrency(activeCurrency);
+    setCurrency(defaultCurrencyForPreset(preset.id, activeCurrency));
     setLast4Digits('');
     setBalance('');
     setCreditLimit('');
@@ -97,6 +97,7 @@ export const AccountModal: React.FC = () => {
     if (!editingAccount) {
       setName(defaultNicknameForPreset(preset));
       setType(preset.defaultType);
+      setCurrency(defaultCurrencyForPreset(preset.id, activeCurrency));
     }
     if (preset.id === 'cash') {
       setLast4Digits('');

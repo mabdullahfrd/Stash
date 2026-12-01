@@ -14,6 +14,7 @@ import React, {
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import {
   getUpdateOutcomeFromRegistration,
+  isUserVisibleSwUpdate,
   PERIODIC_SW_UPDATE_CHECK_MS,
   shouldCheckForSwUpdate,
   shouldReloadOnControllerChange,
@@ -69,10 +70,15 @@ export const PWAUpdateProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       const handleUpdateFound = () => {
         const installingWorker = registration.installing;
         if (!installingWorker) return;
+        // First visit: this is just offline support installing, not an update.
+        if (!isUserVisibleSwUpdate(Boolean(navigator.serviceWorker.controller))) return;
         setUpdateStatus('updating');
         installingWorker.addEventListener('statechange', () => {
           if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
             setUpdateStatus('ready');
+          } else if (installingWorker.state === 'redundant') {
+            // The update was abandoned; don't leave the banner spinning.
+            setUpdateStatus('idle');
           }
         });
       };
