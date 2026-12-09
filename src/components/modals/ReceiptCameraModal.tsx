@@ -134,10 +134,10 @@ export const ReceiptCameraModal: React.FC<ReceiptCameraModalProps> = ({
       <div className="p-5 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h3 id={titleId} className="text-base font-bold text-[#111315] dark:text-[#F4F5F0]">
+            <h3 id={titleId} className="text-base font-bold text-ink dark:text-paper">
               Scan Receipt
             </h3>
-            <p className="text-xs text-[#6B7268] dark:text-[#8E9689]">
+            <p className="text-xs text-sage-500 dark:text-sage-400">
               Point your camera directly at the receipt to extract items
             </p>
           </div>
@@ -145,14 +145,14 @@ export const ReceiptCameraModal: React.FC<ReceiptCameraModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close camera"
-            className="w-8 h-8 rounded-full bg-[#F4F5F0] dark:bg-white/[0.06] flex items-center justify-center text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition"
+            className="w-8 h-8 rounded-full bg-paper dark:bg-white/[0.06] flex items-center justify-center text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {/* Live Viewfinder */}
-        <div className="relative rounded-2xl overflow-hidden bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.08] aspect-[3/4] max-h-[54vh] w-full flex items-center justify-center">
+        <div className="relative rounded-2xl overflow-hidden bg-night-deep border border-black/[0.08] dark:border-white/[0.08] aspect-[3/4] max-h-[54vh] w-full flex items-center justify-center">
           <video
             ref={videoRef}
             playsInline
@@ -164,10 +164,10 @@ export const ReceiptCameraModal: React.FC<ReceiptCameraModalProps> = ({
           {/* Receipt Framing Corners */}
           {isReady && !cameraError && (
             <div className="pointer-events-none absolute inset-5">
-              <span className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#C8EC45] rounded-tl-lg" />
-              <span className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-[#C8EC45] rounded-tr-lg" />
-              <span className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-[#C8EC45] rounded-bl-lg" />
-              <span className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#C8EC45] rounded-br-lg" />
+              <span className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-lime rounded-tl-lg" />
+              <span className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-lime rounded-tr-lg" />
+              <span className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-lime rounded-bl-lg" />
+              <span className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-lime rounded-br-lg" />
               <div className="absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-1 rounded-md bg-black/65 text-[11px] font-medium text-white whitespace-nowrap">
                 Align store name, items &amp; total
               </div>
@@ -176,7 +176,7 @@ export const ReceiptCameraModal: React.FC<ReceiptCameraModalProps> = ({
 
           {isStarting && !cameraError && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-white/80 text-xs">
-              <Loader2 className="w-6 h-6 animate-spin text-[#C8EC45]" />
+              <Loader2 className="w-6 h-6 animate-spin text-lime" />
               <span>Starting camera…</span>
             </div>
           )}
@@ -193,7 +193,7 @@ export const ReceiptCameraModal: React.FC<ReceiptCameraModalProps> = ({
                   onClose();
                   onFallbackUpload();
                 }}
-                className="px-4 py-2.5 rounded-xl bg-[#C8EC45] hover:bg-[#B8DE35] text-[#111315] text-xs font-semibold flex items-center gap-2 transition"
+                className="px-4 py-2.5 rounded-xl bg-lime hover:bg-lime-press text-ink text-xs font-semibold flex items-center gap-2 transition"
               >
                 <ImagePlus className="w-4 h-4" />
                 <span>Upload Receipt Photo</span>
@@ -209,7 +209,7 @@ export const ReceiptCameraModal: React.FC<ReceiptCameraModalProps> = ({
             onClick={() => setFacingMode((prev) => (prev === 'environment' ? 'user' : 'environment'))}
             disabled={isStarting || Boolean(cameraError)}
             aria-label="Switch camera"
-            className="h-11 px-3.5 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.06] text-[#111315] dark:text-[#F4F5F0] text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition disabled:opacity-40 shrink-0"
+            className="h-11 px-3.5 rounded-xl bg-paper dark:bg-white/[0.06] text-ink dark:text-paper text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition disabled:opacity-40 shrink-0"
           >
             <SwitchCamera className="w-4 h-4" />
             <span>Flip</span>
@@ -219,7 +219,7 @@ export const ReceiptCameraModal: React.FC<ReceiptCameraModalProps> = ({
             type="button"
             onClick={handleCaptureFrame}
             disabled={!isReady || Boolean(cameraError)}
-            className="flex-1 h-11 px-4 rounded-xl bg-[#C8EC45] hover:bg-[#B8DE35] text-[#111315] text-xs font-bold flex items-center justify-center gap-2 transition disabled:opacity-40"
+            className="flex-1 h-11 px-4 rounded-xl bg-lime hover:bg-lime-press text-ink text-xs font-bold flex items-center justify-center gap-2 transition disabled:opacity-40"
           >
             <Camera className="w-4 h-4" />
             <span>Capture &amp; Scan Receipt</span>
@@ -231,7 +231,7 @@ export const ReceiptCameraModal: React.FC<ReceiptCameraModalProps> = ({
               onClose();
               onFallbackUpload();
             }}
-            className="h-11 px-3.5 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.06] text-[#5E655A] dark:text-[#A4AC9E] text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition shrink-0"
+            className="h-11 px-3.5 rounded-xl bg-paper dark:bg-white/[0.06] text-sage-600 dark:text-sage-300 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition shrink-0"
           >
             <ImagePlus className="w-4 h-4" />
             <span className="hidden sm:inline">Upload</span>

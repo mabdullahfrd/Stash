@@ -90,10 +90,10 @@ export const ActivityView: React.FC = () => {
         {/* Title Row */}
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+            <h1 className="text-xl font-bold tracking-tight text-ink dark:text-paper">
               Activity Ledger
             </h1>
-            <p className="text-xs text-[#6B7268] dark:text-[#8E9689] mt-0.5">
+            <p className="text-xs text-sage-500 dark:text-sage-400 mt-0.5">
               {filteredTransactions.length} entries across {activeAccounts.length} linked banks
             </p>
           </div>
@@ -101,7 +101,7 @@ export const ActivityView: React.FC = () => {
           <div className="flex items-center gap-2">
             <button
               onClick={exportTransactionsCSV}
-              className="w-10 h-10 rounded-xl bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] text-[#4B5248] dark:text-[#B4BCB0] hover:text-[#111315] dark:hover:text-white transition flex items-center justify-center"
+              className="w-10 h-10 rounded-xl bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] text-sage-700 dark:text-sage-200 hover:text-ink dark:hover:text-white transition flex items-center justify-center"
               title="Export CSV"
               aria-label="Export CSV"
             >
@@ -110,7 +110,7 @@ export const ActivityView: React.FC = () => {
 
             <button
               onClick={() => openTransactionModal()}
-              className="h-10 px-3.5 rounded-xl bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-xs font-semibold flex items-center gap-1.5 transition active:scale-95"
+              className="h-10 px-3.5 rounded-xl bg-night dark:bg-lime text-white dark:text-ink text-xs font-semibold flex items-center gap-1.5 transition active:scale-95"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>New Entry</span>
@@ -120,14 +120,14 @@ export const ActivityView: React.FC = () => {
 
         {/* Search Input */}
         <div className="relative">
-          <Search className="w-4 h-4 text-[#8E9689] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-sage-500 dark:text-sage-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             aria-label="Search transactions, merchants, notes, or receipt items"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search merchants, notes, or receipt items..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] text-xs text-[#111315] dark:text-[#F4F5F0] placeholder-[#8E9689] focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] text-xs text-ink dark:text-paper placeholder-sage-500 dark:placeholder-sage-400 focus:border-night dark:focus:border-lime"
           />
         </div>
 
@@ -135,10 +135,11 @@ export const ActivityView: React.FC = () => {
         <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-xs">
           <button
             onClick={() => setSelectedBankFilter(null)}
+            aria-pressed={!selectedBankFilter}
             className={`min-h-[36px] px-3 py-1.5 rounded-xl font-semibold whitespace-nowrap border transition ${
               !selectedBankFilter
-                ? 'bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] border-transparent'
-                : 'bg-white dark:bg-[#161915] text-[#5E655A] dark:text-[#A4AC9E] border-black/[0.07] dark:border-white/[0.08]'
+                ? 'bg-night dark:bg-lime text-white dark:text-ink border-transparent'
+                : 'bg-white dark:bg-night-card text-sage-600 dark:text-sage-300 border-black/[0.07] dark:border-white/[0.08]'
             }`}
           >
             All Banks
@@ -152,10 +153,11 @@ export const ActivityView: React.FC = () => {
               <button
                 key={acc.id}
                 onClick={() => setSelectedBankFilter(isSelected ? null : acc.id)}
+                aria-pressed={isSelected}
                 className={`min-h-[36px] px-3 py-1.5 rounded-xl font-semibold whitespace-nowrap border transition flex items-center gap-2 ${
                   isSelected
-                    ? 'bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] border-transparent'
-                    : 'bg-white dark:bg-[#161915] text-[#5E655A] dark:text-[#A4AC9E] border-black/[0.07] dark:border-white/[0.08]'
+                    ? 'bg-night dark:bg-lime text-white dark:text-ink border-transparent'
+                    : 'bg-white dark:bg-night-card text-sage-600 dark:text-sage-300 border-black/[0.07] dark:border-white/[0.08]'
                 }`}
               >
                 <BankLogo bank={bankInfo} size="xs" />
@@ -169,10 +171,11 @@ export const ActivityView: React.FC = () => {
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar text-[11px]">
           <button
             onClick={() => setSelectedCategory('all')}
+            aria-pressed={selectedCategory === 'all'}
             className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold whitespace-nowrap transition ${
               selectedCategory === 'all'
-                ? 'bg-black/[0.08] dark:bg-white/[0.12] text-[#111315] dark:text-white'
-                : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                ? 'bg-black/[0.08] dark:bg-white/[0.12] text-ink dark:text-white'
+                : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
             }`}
           >
             All Categories
@@ -180,10 +183,11 @@ export const ActivityView: React.FC = () => {
 
           <button
             onClick={() => setSelectedCategory('income')}
+            aria-pressed={selectedCategory === 'income'}
             className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold whitespace-nowrap transition ${
               selectedCategory === 'income'
-                ? 'bg-black/[0.08] dark:bg-white/[0.12] text-[#111315] dark:text-white'
-                : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                ? 'bg-black/[0.08] dark:bg-white/[0.12] text-ink dark:text-white'
+                : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
             }`}
           >
             Inflow
@@ -191,10 +195,11 @@ export const ActivityView: React.FC = () => {
 
           <button
             onClick={() => setSelectedCategory('charity')}
+            aria-pressed={selectedCategory === 'charity'}
             className={`min-h-[36px] px-2.5 py-1 rounded-lg font-semibold whitespace-nowrap transition inline-flex items-center gap-1 ${
               selectedCategory === 'charity'
-                ? 'bg-black/[0.08] dark:bg-white/[0.12] text-[#111315] dark:text-white'
-                : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                ? 'bg-black/[0.08] dark:bg-white/[0.12] text-ink dark:text-white'
+                : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
             }`}
           >
             <Heart className="w-3 h-3" />
@@ -207,10 +212,11 @@ export const ActivityView: React.FC = () => {
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
+                aria-pressed={selectedCategory === cat.id}
                 className={`min-h-[36px] px-2.5 py-1 rounded-lg font-medium whitespace-nowrap transition ${
                   selectedCategory === cat.id
-                    ? 'bg-black/[0.08] dark:bg-white/[0.12] text-[#111315] dark:text-white font-semibold'
-                    : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                    ? 'bg-black/[0.08] dark:bg-white/[0.12] text-ink dark:text-white font-semibold'
+                    : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
                 }`}
               >
                 {cat.name}
@@ -221,12 +227,12 @@ export const ActivityView: React.FC = () => {
         {/* Transactions Ledger */}
         <div className="flex-1 pb-4">
           {filteredTransactions.length === 0 ? (
-            <div className="text-center py-14 rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-6 space-y-1.5">
-              <Search className="w-6 h-6 mx-auto text-[#8E9689] stroke-[1.5]" />
-              <h3 className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0]">
+            <div className="text-center py-14 rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-6 space-y-1.5">
+              <Search className="w-6 h-6 mx-auto text-sage-500 dark:text-sage-400 stroke-[1.5]" />
+              <h3 className="text-xs font-semibold text-ink dark:text-paper">
                 {hasActiveFilters ? 'No matching transactions' : 'No transactions yet'}
               </h3>
-              <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+              <p className="text-[11px] text-sage-500 dark:text-sage-400">
                 {hasActiveFilters
                   ? 'Your search, bank, or category filter is hiding every entry.'
                   : 'Tap New Entry to log your first one.'}
@@ -235,7 +241,7 @@ export const ActivityView: React.FC = () => {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="mt-3 h-8 px-3.5 rounded-xl bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-xs font-semibold transition active:scale-95"
+                  className="mt-3 h-8 px-3.5 rounded-xl bg-night dark:bg-lime text-white dark:text-ink text-xs font-semibold transition active:scale-95"
                 >
                   Clear filters
                 </button>
@@ -245,10 +251,10 @@ export const ActivityView: React.FC = () => {
             <div className="space-y-4">
               {dayGroups.map((group) => (
                 <section key={group.date} aria-label={formatDayHeading(group.date)}>
-                  <h2 className="px-1 pb-2 text-[13px] font-semibold text-[#4B5248] dark:text-[#B4BCB0]">
+                  <h2 className="px-1 pb-2 text-[13px] font-semibold text-sage-700 dark:text-sage-200">
                     {formatDayHeading(group.date)}
                   </h2>
-                  <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] divide-y divide-black/[0.05] dark:divide-white/[0.06] overflow-hidden">
+                  <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] divide-y divide-black/[0.05] dark:divide-white/[0.06] overflow-hidden">
                     {group.items.map((tx) => {
                       const category = categoryById.get(tx.categoryId);
                       const account = accountById.get(tx.accountId);
@@ -280,18 +286,18 @@ export const ActivityView: React.FC = () => {
 
                                 <div className="min-w-0">
                                   <div className="flex items-center gap-1.5">
-                                    <span className="text-sm font-semibold leading-snug text-[#111315] dark:text-[#F4F5F0] line-clamp-2 break-words break-keep">
+                                    <span className="text-sm font-semibold leading-snug text-ink dark:text-paper line-clamp-2 break-words break-keep">
                                       {tx.merchant || category?.name || 'Transaction'}
                                     </span>
                                     {tx.isCharity && (
-                                      <Heart className="w-3 h-3 text-[#6B7268] dark:text-[#C8EC45] shrink-0" />
+                                      <Heart className="w-3 h-3 text-sage-500 dark:text-lime shrink-0" />
                                     )}
                                   </div>
 
-                                  <div className="text-xs text-[#6B7268] dark:text-[#8E9689] flex items-center gap-1.5 mt-0.5 truncate">
+                                  <div className="text-xs text-sage-500 dark:text-sage-400 flex items-center gap-1.5 mt-0.5 truncate">
                                     {bankInfo && account && (
                                       <>
-                                        <span className="inline-flex items-center gap-1.5 text-[#111315] dark:text-[#D5DCD0] font-medium shrink-0">
+                                        <span className="inline-flex items-center gap-1.5 text-ink dark:text-sage-100 font-medium shrink-0">
                                           <BankLogo bank={bankInfo} size="xs" />
                                           {account.name}
                                           {account.isArchived ? ' (Archived)' : ''}
@@ -320,7 +326,7 @@ export const ActivityView: React.FC = () => {
                                 onClick={() => toggleReceipt(tx.id)}
                                 aria-expanded={isExpanded}
                                 aria-controls={`receipt-${tx.id}`}
-                                className="min-h-[36px] inline-flex items-center gap-1 text-[11px] font-semibold text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition"
+                                className="min-h-[36px] inline-flex items-center gap-1 text-[11px] font-semibold text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition"
                               >
                                 <ChevronDown
                                   className={`w-3.5 h-3.5 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
@@ -331,12 +337,12 @@ export const ActivityView: React.FC = () => {
                               {isExpanded && (
                                 <div
                                   id={`receipt-${tx.id}`}
-                                  className="mt-2 p-3 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.05] dark:border-white/[0.06] text-[11px] space-y-1"
+                                  className="mt-2 p-3 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.05] dark:border-white/[0.06] text-[11px] space-y-1"
                                 >
                                   {tx.receiptItems!.map((it) => (
                                     <div
                                       key={it.id}
-                                      className="flex items-center justify-between text-[#3E443C] dark:text-[#C8CFC4]"
+                                      className="flex items-center justify-between text-sage-800 dark:text-sage-150"
                                     >
                                       <span className="truncate pr-2">
                                         {it.name} · {it.category}

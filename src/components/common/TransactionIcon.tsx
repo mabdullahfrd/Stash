@@ -230,10 +230,10 @@ export const TransactionIcon: React.FC<TransactionIconProps> = ({
   const iconSize = size === 'sm' ? 'w-3.5 h-3.5' : 'w-4 h-4';
 
   const surfaceClass = isIncome
-    ? 'bg-[#C8EC45] text-[#111315]'
+    ? 'bg-lime text-ink'
     : isCharity
-    ? 'bg-[#141617] text-[#C8EC45] dark:bg-[#232820] dark:text-[#C8EC45]'
-    : 'bg-[#F4F5F0] dark:bg-white/[0.06] text-[#111315] dark:text-[#F4F5F0]';
+    ? 'bg-night text-lime dark:bg-night-line dark:text-lime'
+    : 'bg-paper dark:bg-white/[0.06] text-ink dark:text-paper';
 
   return (
     <div

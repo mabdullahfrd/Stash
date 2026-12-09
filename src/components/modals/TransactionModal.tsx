@@ -296,17 +296,17 @@ export const TransactionModal: React.FC = () => {
         {/* Header */}
         <div className="px-6 pt-5 pb-3.5 flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.07] shrink-0">
           <div>
-            <h2 id={titleId} className="text-base font-bold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+            <h2 id={titleId} className="text-base font-bold tracking-tight text-ink dark:text-paper">
               {editingTransaction ? 'Edit Transaction' : 'New Transaction'}
             </h2>
-            <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+            <p className="text-[11px] text-sage-500 dark:text-sage-400">
               Assign bank account, category, and amount
             </p>
           </div>
           <button
             type="button"
             onClick={closeTransactionModal}
-            className="w-8 h-8 rounded-full bg-[#F4F5F0] dark:bg-white/[0.06] flex items-center justify-center text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition"
+            className="w-8 h-8 rounded-full bg-paper dark:bg-white/[0.06] flex items-center justify-center text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
@@ -322,7 +322,7 @@ export const TransactionModal: React.FC = () => {
           )}
 
           {/* Type Switcher */}
-          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C]">
+          <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-paper dark:bg-night-deep">
             <button
               type="button"
               onClick={() => {
@@ -341,8 +341,8 @@ export const TransactionModal: React.FC = () => {
               }}
               className={`py-2 rounded-lg font-semibold text-xs transition flex items-center justify-center gap-1.5 ${
                 type === 'expense'
-                  ? 'bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315]'
-                  : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                  ? 'bg-night dark:bg-lime text-white dark:text-ink'
+                  : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
               }`}
             >
               <ArrowDownRight className="w-3.5 h-3.5" />
@@ -367,8 +367,8 @@ export const TransactionModal: React.FC = () => {
               }}
               className={`py-2 rounded-lg font-semibold text-xs transition flex items-center justify-center gap-1.5 ${
                 type === 'income'
-                  ? 'bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315]'
-                  : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                  ? 'bg-night dark:bg-lime text-white dark:text-ink'
+                  : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
               }`}
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -383,8 +383,8 @@ export const TransactionModal: React.FC = () => {
               }}
               className={`py-2 rounded-lg font-semibold text-xs transition flex items-center justify-center gap-1.5 ${
                 type === 'transfer'
-                  ? 'bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315]'
-                  : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                  ? 'bg-night dark:bg-lime text-white dark:text-ink'
+                  : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
               }`}
             >
               <ArrowLeftRight className="w-3.5 h-3.5" />
@@ -395,7 +395,7 @@ export const TransactionModal: React.FC = () => {
           {/* Amount & Currency */}
           <div className="flex items-center gap-2">
             <div className="relative flex-1">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono font-semibold text-[#8E9689] text-xl">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono font-semibold text-sage-500 dark:text-sage-400 text-xl">
                 {CURRENCY_REGISTRY[currency]?.symbol || '₩'}
               </span>
               <input
@@ -408,7 +408,7 @@ export const TransactionModal: React.FC = () => {
                 onChange={(e) => setAmount(cleanAmountText(e.target.value, amountAllowsDecimals))}
                 placeholder="0"
                 autoFocus
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] font-mono text-2xl font-bold tabular-nums focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper font-mono text-2xl font-bold tabular-nums focus:border-night dark:focus:border-lime"
               />
             </div>
 
@@ -416,7 +416,7 @@ export const TransactionModal: React.FC = () => {
               aria-label="Transaction currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              className="py-3.5 px-3 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] font-semibold text-xs focus:outline-none"
+              className="py-3.5 px-3 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper font-semibold text-xs"
             >
               {(['KRW', 'USD', 'EUR', 'PKR'] as CurrencyCode[]).map((curr) => (
                 <option key={curr} value={curr}>
@@ -429,7 +429,7 @@ export const TransactionModal: React.FC = () => {
           {/* Specific Item & Date */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div className="sm:col-span-2 space-y-1">
-              <label htmlFor="tx-merchant" className="font-semibold text-[#111315] dark:text-[#F4F5F0] text-xs block">
+              <label htmlFor="tx-merchant" className="font-semibold text-ink dark:text-paper text-xs block">
                 Specific Item / Merchant
               </label>
               <input
@@ -451,12 +451,12 @@ export const TransactionModal: React.FC = () => {
                   }
                 }}
                 placeholder="e.g. Eggs, Coffee, Subway, Zakat..."
-                className="w-full p-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] text-xs focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper text-xs focus:border-night dark:focus:border-lime"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="tx-date" className="font-semibold text-[#4B5248] dark:text-[#B4BCB0] text-xs block">
+              <label htmlFor="tx-date" className="font-semibold text-sage-700 dark:text-sage-200 text-xs block">
                 Date
               </label>
               <input
@@ -464,7 +464,7 @@ export const TransactionModal: React.FC = () => {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full p-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] text-xs focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper text-xs focus:border-night dark:focus:border-lime"
               />
             </div>
           </div>
@@ -473,11 +473,11 @@ export const TransactionModal: React.FC = () => {
           {type !== 'transfer' && (
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <label className="font-semibold text-[#111315] dark:text-[#F4F5F0] text-xs block">
+                <label className="font-semibold text-ink dark:text-paper text-xs block">
                   Category
                 </label>
                 {autoMatchedLabel && (
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-[#C8EC45]/35 dark:bg-[#C8EC45]/20 text-[#111315] dark:text-[#C8EC45] truncate">
+                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-lime/35 dark:bg-lime/20 text-ink dark:text-lime truncate">
                     Auto · {autoMatchedLabel}
                   </span>
                 )}
@@ -503,8 +503,8 @@ export const TransactionModal: React.FC = () => {
                       }}
                       className={`p-2 rounded-xl text-left font-medium text-[11px] border transition flex items-center gap-2 ${
                         isSelected
-                          ? 'border-[#141617] dark:border-[#C8EC45] bg-[#F9FAF6] dark:bg-[#1E231C] text-[#111315] dark:text-white font-semibold'
-                          : 'border-black/[0.06] dark:border-white/[0.06] bg-[#F4F5F0] dark:bg-[#0D0F0C] text-[#5E655A] dark:text-[#A4AC9E]'
+                          ? 'border-night dark:border-lime bg-paper-soft dark:bg-night-raised text-ink dark:text-white font-semibold'
+                          : 'border-black/[0.06] dark:border-white/[0.06] bg-paper dark:bg-night-deep text-sage-600 dark:text-sage-300'
                       }`}
                     >
                       <CatIcon className="w-3.5 h-3.5 shrink-0 stroke-[1.9]" />
@@ -518,7 +518,7 @@ export const TransactionModal: React.FC = () => {
                   type="button"
                   onClick={() => setShowAllCategories((v) => !v)}
                   aria-expanded={showAllCategories}
-                  className="min-h-[36px] w-full rounded-xl text-[11px] font-semibold text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition"
+                  className="min-h-[36px] w-full rounded-xl text-[11px] font-semibold text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.04] transition"
                 >
                   {showAllCategories ? 'Show fewer categories' : `More categories (${hiddenCategoryCount})`}
                 </button>
@@ -526,7 +526,7 @@ export const TransactionModal: React.FC = () => {
               {budgetHint && (
                 <p
                   className={`text-[11px] font-medium px-1 ${
-                    budgetHint.overAfter ? 'text-rose-600 dark:text-rose-400' : 'text-[#5E655A] dark:text-[#A4AC9E]'
+                    budgetHint.overAfter ? 'text-rose-600 dark:text-rose-400' : 'text-sage-600 dark:text-sage-300'
                   }`}
                 >
                   {budgetHint.text}
@@ -537,13 +537,13 @@ export const TransactionModal: React.FC = () => {
 
           {/* Bank Account Selector */}
           <div className="space-y-2">
-            <label className="font-semibold text-[#111315] dark:text-[#F4F5F0] text-xs block">
+            <label className="font-semibold text-ink dark:text-paper text-xs block">
               {type === 'transfer' ? 'From Account' : 'Bank Account Used'}
             </label>
 
             {selectableAccounts.length === 0 ? (
-              <div className="p-3.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-dashed border-black/[0.14] dark:border-white/[0.14] flex items-center justify-between gap-3">
-                <span className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+              <div className="p-3.5 rounded-xl bg-paper dark:bg-night-deep border border-dashed border-black/[0.14] dark:border-white/[0.14] flex items-center justify-between gap-3">
+                <span className="text-[11px] text-sage-500 dark:text-sage-400">
                   Link a bank account first to log transactions.
                 </span>
                 <button
@@ -552,7 +552,7 @@ export const TransactionModal: React.FC = () => {
                     closeTransactionModal();
                     openAccountModal();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-[11px] font-semibold shrink-0"
+                  className="px-3 py-1.5 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-[11px] font-semibold shrink-0"
                 >
                   Link Bank
                 </button>
@@ -571,22 +571,22 @@ export const TransactionModal: React.FC = () => {
                     onClick={() => setAccountId(acc.id)}
                     className={`p-3 rounded-xl border text-left transition flex flex-col justify-between gap-2 ${
                       isSelected
-                        ? 'bg-[#F9FAF6] dark:bg-[#1E231C] border-[#141617] dark:border-[#C8EC45]'
-                        : 'bg-[#F4F5F0] dark:bg-[#0D0F0C] border-black/[0.06] dark:border-white/[0.06] opacity-80'
+                        ? 'bg-paper-soft dark:bg-night-raised border-night dark:border-lime'
+                        : 'bg-paper dark:bg-night-deep border-black/[0.06] dark:border-white/[0.06] opacity-80'
                     }`}
                   >
                     <div className="flex items-center justify-between w-full">
                       <BankLogo bank={bankInfo} size="sm" />
                       {isSelected && (
-                        <Check className="w-3.5 h-3.5 text-[#141617] dark:text-[#C8EC45]" />
+                        <Check className="w-3.5 h-3.5 text-night dark:text-lime" />
                       )}
                     </div>
 
                     <div>
-                      <span className="font-semibold text-[#111315] dark:text-[#F4F5F0] block text-[11px] truncate">
+                      <span className="font-semibold text-ink dark:text-paper block text-[11px] truncate">
                         {acc.name}
                       </span>
-                      <span className="text-[10px] font-mono text-[#6B7268] dark:text-[#8E9689] block truncate tabular-nums">
+                      <span className="text-[10px] font-mono text-sage-500 dark:text-sage-400 block truncate tabular-nums">
                         {formatCurrency(bal, acc.currency)}
                       </span>
                     </div>
@@ -597,7 +597,7 @@ export const TransactionModal: React.FC = () => {
             )}
 
             {selectedAccount && selectedBankInfo && (
-              <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689] flex items-center gap-1.5">
+              <p className="text-[11px] text-sage-500 dark:text-sage-400 flex items-center gap-1.5">
                 <BankLogo bank={selectedBankInfo} size="xs" />
                 <span>
                   {type === 'expense'
@@ -614,7 +614,7 @@ export const TransactionModal: React.FC = () => {
           {type === 'transfer' && (
             <div className="space-y-3">
               <div className="space-y-1.5">
-                <label htmlFor="tx-dest-account" className="font-semibold text-[#111315] dark:text-[#F4F5F0] text-xs block">
+                <label htmlFor="tx-dest-account" className="font-semibold text-ink dark:text-paper text-xs block">
                   Destination Bank Account
                 </label>
                 <select
@@ -624,7 +624,7 @@ export const TransactionModal: React.FC = () => {
                     setToAccountId(e.target.value);
                     setToAmountEdited(false);
                   }}
-                  className="w-full p-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] text-xs font-medium focus:outline-none"
+                  className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper text-xs font-medium"
                 >
                   {selectableAccounts
                     .filter((a) => a.id !== accountId)
@@ -639,15 +639,15 @@ export const TransactionModal: React.FC = () => {
               {isCrossCurrencyTransfer && destAccount && (
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <label htmlFor="tx-to-amount" className="font-semibold text-[#111315] dark:text-[#F4F5F0] text-xs block">
+                    <label htmlFor="tx-to-amount" className="font-semibold text-ink dark:text-paper text-xs block">
                       Received Amount ({destAccount.currency})
                     </label>
-                    <span className="text-[10px] font-mono text-[#6B7268] dark:text-[#8E9689]">
+                    <span className="text-[10px] font-mono text-sage-500 dark:text-sage-400">
                       Est. {formatCurrency(defaultConvertedToAmount, destAccount.currency)}
                     </span>
                   </div>
                   <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 font-mono font-semibold text-[#8E9689] text-sm">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 font-mono font-semibold text-sage-500 dark:text-sage-400 text-sm">
                       {CURRENCY_REGISTRY[destAccount.currency]?.symbol || '$'}
                     </span>
                     <input
@@ -667,7 +667,7 @@ export const TransactionModal: React.FC = () => {
                         setToAmount(cleanAmountText(e.target.value, destAllowsDecimals));
                       }}
                       placeholder={defaultConvertedToAmount > 0 ? defaultConvertedToAmount.toString() : '0'}
-                      className="w-full pl-8 pr-3 py-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] font-mono font-semibold text-xs tabular-nums focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                      className="w-full pl-8 pr-3 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper font-mono font-semibold text-xs tabular-nums focus:border-night dark:focus:border-lime"
                     />
                   </div>
                 </div>
@@ -677,13 +677,13 @@ export const TransactionModal: React.FC = () => {
 
           {/* 10% Charity Notice on Income */}
           {type === 'income' && amount && parseFloat(amount) > 0 && (
-            <div className="p-3 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#C8EC45] text-[#111315] flex items-center justify-center shrink-0">
+            <div className="p-3 rounded-xl bg-paper dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-lime text-ink flex items-center justify-center shrink-0">
                 <Heart className="w-4 h-4" />
               </div>
-              <p className="text-[11px] text-[#4B5248] dark:text-[#B4BCB0]">
+              <p className="text-[11px] text-sage-700 dark:text-sage-200">
                 After saving, you will be prompted to allocate 10% (
-                <span className="font-mono font-semibold text-[#111315] dark:text-white">
+                <span className="font-mono font-semibold text-ink dark:text-white">
                   {CURRENCY_REGISTRY[currency]?.symbol || '₩'}
                   {Math.round(parseFloat(amount) * 0.1).toLocaleString()}
                 </span>
@@ -693,7 +693,7 @@ export const TransactionModal: React.FC = () => {
           )}
 
           {/* Actions: pinned to the bottom of the sheet so Save is always reachable */}
-          <div className="sticky bottom-0 z-10 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 bg-white dark:bg-[#161915] border-t border-black/[0.06] dark:border-white/[0.07] flex items-center gap-2.5">
+          <div className="sticky bottom-0 z-10 -mx-5 sm:-mx-6 -mb-5 sm:-mb-6 px-5 sm:px-6 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-6 bg-white dark:bg-night-card border-t border-black/[0.06] dark:border-white/[0.07] flex items-center gap-2.5">
             {editingTransaction && (
               <button
                 type="button"
@@ -708,7 +708,7 @@ export const TransactionModal: React.FC = () => {
 
             <button
               type="submit"
-              className="flex-1 py-3.5 px-4 rounded-xl bg-[#141617] hover:bg-[#23272A] dark:bg-[#C8EC45] dark:hover:bg-[#B8DE35] text-white dark:text-[#111315] font-semibold text-xs transition"
+              className="flex-1 py-3.5 px-4 rounded-xl bg-night hover:bg-graphite dark:bg-lime dark:hover:bg-lime-press text-white dark:text-ink font-semibold text-xs transition"
             >
               {editingTransaction ? 'Save Changes' : 'Record Transaction'}
             </button>

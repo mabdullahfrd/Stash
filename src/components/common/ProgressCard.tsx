@@ -23,19 +23,19 @@ export const ProgressCard: React.FC = () => {
   return (
     <section
       aria-label="Your progress"
-      className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4"
+      className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 rounded-2xl bg-[#C8EC45] text-[#111315] flex flex-col items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-lime text-ink flex flex-col items-center justify-center shrink-0">
             <Trophy className="w-4 h-4" />
             <span className="text-[9px] font-bold leading-none mt-0.5">{levelInfo.badge}</span>
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-bold tracking-tight text-[#111315] dark:text-[#F4F5F0] truncate">
+            <p className="text-sm font-bold tracking-tight text-ink dark:text-paper truncate">
               {englishTitle}
             </p>
-            <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689] tabular-nums">
+            <p className="text-[11px] text-sage-500 dark:text-sage-400 tabular-nums">
               {xp.toLocaleString()} XP total
             </p>
           </div>
@@ -68,11 +68,11 @@ export const ProgressCard: React.FC = () => {
           aria-valuenow={levelInfo.progressPercent}
         >
           <div
-            className="h-full rounded-full bg-[#C8EC45] transition-all duration-500"
+            className="h-full rounded-full bg-lime"
             style={{ width: `${levelInfo.progressPercent}%` }}
           />
         </div>
-        <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689] tabular-nums">
+        <p className="text-[11px] text-sage-500 dark:text-sage-400 tabular-nums">
           {Math.max(0, levelInfo.nextLevelXp - levelInfo.currentLevelXp)} XP to Level {levelInfo.level + 1} · up to{' '}
           {DAILY_XP_CAP} XP a day
         </p>
@@ -83,12 +83,12 @@ export const ProgressCard: React.FC = () => {
           type="button"
           onClick={() => setShowQuests((v) => !v)}
           aria-expanded={showQuests}
-          className="w-full min-h-[36px] flex items-center justify-between text-xs font-semibold text-[#111315] dark:text-[#F4F5F0]"
+          className="w-full min-h-[36px] flex items-center justify-between text-xs font-semibold text-ink dark:text-paper"
         >
           <span>
             Today&apos;s quests · {done}/{quests.length} done
             {claimable > 0 && (
-              <span className="ml-2 px-1.5 py-0.5 rounded-md bg-[#C8EC45] text-[#111315] text-[10px]">
+              <span className="ml-2 px-1.5 py-0.5 rounded-md bg-lime text-ink text-[10px]">
                 {claimable} to claim
               </span>
             )}
@@ -101,25 +101,25 @@ export const ProgressCard: React.FC = () => {
             {quests.map((q) => (
               <li key={q.id} className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] truncate">{q.title}</p>
-                  <p className="text-[10px] text-[#6B7268] dark:text-[#8E9689]">
+                  <p className="text-xs font-semibold text-ink dark:text-paper truncate">{q.title}</p>
+                  <p className="text-[10px] text-sage-500 dark:text-sage-400">
                     +{q.rewardXp} XP · +{q.rewardGems} gems
                   </p>
                 </div>
                 {q.claimed ? (
-                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-[#C8EC45] shrink-0">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 dark:text-lime shrink-0">
                     <Check className="w-3.5 h-3.5" /> Claimed
                   </span>
                 ) : q.completed ? (
                   <button
                     type="button"
                     onClick={() => claimQuest(q.id)}
-                    className="min-h-[36px] px-3 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-[11px] font-semibold shrink-0"
+                    className="min-h-[36px] px-3 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-[11px] font-semibold shrink-0"
                   >
                     Claim
                   </button>
                 ) : (
-                  <span className="text-[11px] text-[#8E9689] shrink-0">Not done yet</span>
+                  <span className="text-[11px] text-sage-500 dark:text-sage-400 shrink-0">Not done yet</span>
                 )}
               </li>
             ))}

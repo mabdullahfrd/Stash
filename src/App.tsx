@@ -40,11 +40,11 @@ const OnboardingFlow = lazy(() =>
 );
 
 const ScreenFallback: React.FC = () => (
-  <div className="min-h-dvh flex-1 flex items-center justify-center bg-[#F4F5F0] dark:bg-[#0D0F0C]">
+  <div className="min-h-dvh flex-1 flex items-center justify-center bg-paper dark:bg-night-deep">
     <div
       role="status"
       aria-label="Loading view"
-      className="w-7 h-7 rounded-full border-2 border-[#141617]/20 dark:border-white/20 border-t-[#141617] dark:border-t-[#C8EC45] animate-spin"
+      className="w-7 h-7 rounded-full border-2 border-night/20 dark:border-white/20 border-t-night dark:border-t-lime animate-spin"
     />
   </div>
 );

@@ -63,7 +63,7 @@ export const GuestImportDialog: React.FC = () => {
           type="button"
           onClick={dismissGuestImport}
           disabled={isImporting}
-          className="text-[11px] font-medium text-[#6B7268] dark:text-[#8E9689] underline underline-offset-2 hover:text-[#111315] dark:hover:text-white disabled:opacity-50"
+          className="text-[11px] font-medium text-sage-500 dark:text-sage-400 underline underline-offset-2 hover:text-ink dark:hover:text-white disabled:opacity-50"
         >
           Discard guest entries from this device
         </button>

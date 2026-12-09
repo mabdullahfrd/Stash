@@ -25,10 +25,10 @@ export const MinimalHeader: React.FC = () => {
         <StashLogo size="md" />
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <span className="text-[15px] font-bold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+            <span className="text-[15px] font-bold tracking-tight text-ink dark:text-paper">
               Stash
             </span>
-            <span className="text-[11px] font-medium text-[#6B7268] dark:text-[#8E9689] truncate">
+            <span className="text-[11px] font-medium text-sage-500 dark:text-sage-400 truncate">
               · {displayName}
             </span>
           </div>
@@ -41,10 +41,10 @@ export const MinimalHeader: React.FC = () => {
         <button
           type="button"
           onClick={() => openHoldConvertModal(netWorth.netWorth, activeCurrency)}
-          className="h-9 px-3 rounded-xl bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] hover:bg-black/[0.02] dark:hover:bg-white/[0.04] transition tabular-nums flex items-center gap-1.5"
+          className="h-9 px-3 rounded-xl bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] text-xs font-semibold text-ink dark:text-paper hover:bg-black/[0.02] dark:hover:bg-white/[0.04] transition tabular-nums flex items-center gap-1.5"
           title="Switch or convert currency"
         >
-          <span className="text-[#5E655A] dark:text-[#98A093] font-mono">
+          <span className="text-sage-600 dark:text-sage-350 font-mono">
             {CURRENCY_REGISTRY[activeCurrency]?.symbol}
           </span>
           <span>{activeCurrency}</span>
@@ -53,7 +53,7 @@ export const MinimalHeader: React.FC = () => {
         <button
           type="button"
           onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-          className="w-9 h-9 rounded-xl bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition flex items-center justify-center"
+          className="w-9 h-9 rounded-xl bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition flex items-center justify-center"
           aria-label="Toggle theme"
           title="Toggle appearance"
         >
@@ -63,7 +63,7 @@ export const MinimalHeader: React.FC = () => {
         <button
           type="button"
           onClick={openSettingsModal}
-          className="w-9 h-9 rounded-xl bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition flex items-center justify-center"
+          className="w-9 h-9 rounded-xl bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition flex items-center justify-center"
           aria-label="Settings"
           title="Settings & Account"
         >

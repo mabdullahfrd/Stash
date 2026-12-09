@@ -662,10 +662,10 @@ export const ScannerView: React.FC = () => {
       <div className="px-4 sm:px-6 pt-2 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+            <h1 className="text-xl font-bold tracking-tight text-ink dark:text-paper">
               Import & Receipt Scan
             </h1>
-            <p className="text-xs text-[#6B7268] dark:text-[#8E9689] mt-0.5">
+            <p className="text-xs text-sage-500 dark:text-sage-400 mt-0.5">
               Auto-add past spending from a Toss / Hana screenshot or itemize a store receipt.
             </p>
           </div>
@@ -675,10 +675,11 @@ export const ScannerView: React.FC = () => {
             <button
               type="button"
               onClick={() => setImportMode('bank')}
+              aria-pressed={importMode === 'bank'}
               className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
                 importMode === 'bank'
-                  ? 'bg-white dark:bg-[#1E221C] text-[#111315] dark:text-[#F4F5F0] shadow-xs'
-                  : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                  ? 'bg-white dark:bg-night-raised text-ink dark:text-paper shadow-xs'
+                  : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
               }`}
             >
               Toss / Bank Screenshot
@@ -686,10 +687,11 @@ export const ScannerView: React.FC = () => {
             <button
               type="button"
               onClick={() => setImportMode('receipt')}
+              aria-pressed={importMode === 'receipt'}
               className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
                 importMode === 'receipt'
-                  ? 'bg-white dark:bg-[#1E221C] text-[#111315] dark:text-[#F4F5F0] shadow-xs'
-                  : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                  ? 'bg-white dark:bg-night-raised text-ink dark:text-paper shadow-xs'
+                  : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
               }`}
             >
               Store Receipt
@@ -701,21 +703,21 @@ export const ScannerView: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Left: Screenshot Upload & Presets */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-6 text-center space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#F4F5F0] dark:bg-white/[0.06] text-[#111315] dark:text-[#C8EC45] flex items-center justify-center mx-auto">
+              <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-6 text-center space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-paper dark:bg-white/[0.06] text-ink dark:text-lime flex items-center justify-center mx-auto">
                   <ImagePlus className="w-5 h-5 stroke-[1.8]" />
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-[#111315] dark:text-[#F4F5F0]">
+                  <h3 className="text-sm font-bold text-ink dark:text-paper">
                     Upload Toss or Hana Screenshot
                   </h3>
-                  <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689] mt-1">
+                  <p className="text-[11px] text-sage-500 dark:text-sage-400 mt-1">
                     Extracts every payment row, date, amount, and auto-assigns categories.
                   </p>
                 </div>
 
-                <label className="w-full py-3 px-4 rounded-xl bg-[#141617] hover:bg-[#23272A] dark:bg-[#C8EC45] dark:hover:bg-[#B8DE35] text-white dark:text-[#111315] font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+                <label className="w-full py-3 px-4 rounded-xl bg-night hover:bg-graphite dark:bg-lime dark:hover:bg-lime-press text-white dark:text-ink font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
                   {isParsingScreenshot ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
@@ -738,24 +740,24 @@ export const ScannerView: React.FC = () => {
                   />
                 </label>
 
-                <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                <p className="text-[11px] text-sage-500 dark:text-sage-400">
                   Scanning a paper store receipt?{' '}
                   <button
                     type="button"
                     onClick={() => setImportMode('receipt')}
-                    className="font-semibold text-[#111315] dark:text-[#C8EC45] underline"
+                    className="font-semibold text-ink dark:text-lime underline"
                   >
                     Switch to Store Receipt
                   </button>
                 </p>
 
                 {isGuestMode && (
-                  <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                  <p className="text-[11px] text-sage-500 dark:text-sage-400">
                     Demo Mode previews sample data locally.{' '}
                     <button
                       type="button"
                       onClick={openAuthModal}
-                      className="font-semibold text-[#111315] dark:text-[#C8EC45] underline"
+                      className="font-semibold text-ink dark:text-lime underline"
                     >
                       Sign in
                     </button>{' '}
@@ -768,7 +770,7 @@ export const ScannerView: React.FC = () => {
                     <img
                       src={screenshotPreview}
                       alt="Uploaded payment screenshot preview"
-                      className="w-full max-h-48 object-contain rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-[#F4F5F0] dark:bg-[#0D0F0C]"
+                      className="w-full max-h-48 object-contain rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-paper dark:bg-night-deep"
                     />
                   </div>
                 )}
@@ -785,7 +787,7 @@ export const ScannerView: React.FC = () => {
               {isGuestMode && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-[#6B7268] dark:text-[#8E9689]">
+                    <span className="text-[11px] font-semibold text-sage-500 dark:text-sage-400">
                       Or load sample history
                     </span>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300">
@@ -798,7 +800,7 @@ export const ScannerView: React.FC = () => {
                         key={idx}
                         type="button"
                         onClick={() => loadSampleBankScreenshot(sample)}
-                        className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] text-[#111315] dark:text-[#F4F5F0] text-xs font-medium hover:border-black/20 dark:hover:border-white/20 transition"
+                        className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] text-ink dark:text-paper text-xs font-medium hover:border-black/20 dark:hover:border-white/20 transition"
                       >
                         {sample.label}
                       </button>
@@ -809,14 +811,14 @@ export const ScannerView: React.FC = () => {
             </div>
 
             {/* Right: Review Extracted Rows & Batch Add */}
-            <div className="lg:col-span-7 rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-5">
+            <div className="lg:col-span-7 rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-5">
               <div className="flex items-center justify-between gap-4 pb-4 border-b border-black/[0.06] dark:border-white/[0.07]">
                 <div>
-                  <span className="text-[11px] font-medium text-[#6B7268] dark:text-[#8E9689] block">
+                  <span className="text-[11px] font-medium text-sage-500 dark:text-sage-400 block">
                     Detected Source
                   </span>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-sm text-[#111315] dark:text-[#F4F5F0]">
+                    <span className="font-bold text-sm text-ink dark:text-paper">
                       {detectedBankLabel} · {selectedEntries.length} selected
                     </span>
                     {isBankSampleData && parsedEntries.length > 0 && (
@@ -828,10 +830,10 @@ export const ScannerView: React.FC = () => {
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-[11px] font-medium text-[#6B7268] dark:text-[#8E9689] block">
+                  <span className="text-[11px] font-medium text-sage-500 dark:text-sage-400 block">
                     Selected Outflow
                   </span>
-                  <span className="font-mono font-bold text-lg text-[#111315] dark:text-[#F4F5F0] tabular-nums">
+                  <span className="font-mono font-bold text-lg text-ink dark:text-paper tabular-nums">
                     {formatCurrency(selectedNetExpense, selectedAccount?.currency || activeCurrency)}
                   </span>
                 </div>
@@ -839,18 +841,18 @@ export const ScannerView: React.FC = () => {
 
               {/* Bank Account Target */}
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] block">
+                <label className="text-xs font-semibold text-ink dark:text-paper block">
                   Assign to Bank Account
                 </label>
                 {activeAccounts.length === 0 ? (
-                  <div className="p-3.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-dashed border-black/[0.14] dark:border-white/[0.14] flex items-center justify-between gap-3">
-                    <span className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                  <div className="p-3.5 rounded-xl bg-paper dark:bg-night-deep border border-dashed border-black/[0.14] dark:border-white/[0.14] flex items-center justify-between gap-3">
+                    <span className="text-[11px] text-sage-500 dark:text-sage-400">
                       Link a bank account first to assign imported entries.
                     </span>
                     <button
                       type="button"
                       onClick={() => openAccountModal()}
-                      className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-[11px] font-semibold shrink-0"
+                      className="min-h-[40px] px-3 py-1.5 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-[11px] font-semibold shrink-0"
                     >
                       Link Bank
                     </button>
@@ -865,14 +867,15 @@ export const ScannerView: React.FC = () => {
                         key={acc.id}
                         type="button"
                         onClick={() => setSelectedAccountId(acc.id)}
+                        aria-pressed={selectedAccountId === acc.id}
                         className={`p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 ${
                           isSelected
-                            ? 'bg-[#F9FAF6] dark:bg-[#1E231C] border-[#141617] dark:border-[#C8EC45]'
-                            : 'bg-[#F4F5F0] dark:bg-[#0D0F0C] border-black/[0.06] dark:border-white/[0.06] opacity-80'
+                            ? 'bg-paper-soft dark:bg-night-raised border-night dark:border-lime'
+                            : 'bg-paper dark:bg-night-deep border-black/[0.06] dark:border-white/[0.06] opacity-80'
                         }`}
                       >
                         <BankLogo bank={bankInfo} size="sm" />
-                        <span className="font-semibold text-xs text-[#111315] dark:text-[#F4F5F0] truncate">
+                        <span className="font-semibold text-xs text-ink dark:text-paper truncate">
                           {acc.name}
                         </span>
                       </button>
@@ -885,22 +888,22 @@ export const ScannerView: React.FC = () => {
               {/* Extracted Transaction Rows */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0]">
+                  <span className="text-xs font-semibold text-ink dark:text-paper">
                     Extracted Payments ({parsedEntries.length})
                   </span>
-                  <span className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                  <span className="text-[11px] text-sage-500 dark:text-sage-400">
                     Auto-categorized
                   </span>
                 </div>
 
                 {parsedEntries.length === 0 ? (
-                  <p className="text-xs text-[#8E9689] py-6 text-center border border-dashed border-black/10 dark:border-white/10 rounded-xl">
+                  <p className="text-xs text-sage-500 dark:text-sage-400 py-6 text-center border border-dashed border-black/10 dark:border-white/10 rounded-xl">
                     {isGuestMode
                       ? 'Upload a screenshot or load a sample history to review items.'
                       : 'Upload a Toss or Hana screenshot to extract and review payment rows.'}
                   </p>
                 ) : (
-                  <div className="divide-y divide-black/[0.05] dark:divide-white/[0.06] border border-black/[0.06] dark:border-white/[0.06] rounded-xl overflow-hidden bg-[#F9FAF7] dark:bg-[#121511]">
+                  <div className="divide-y divide-black/[0.05] dark:divide-white/[0.06] border border-black/[0.06] dark:border-white/[0.06] rounded-xl overflow-hidden bg-paper-soft dark:bg-night-sunk">
                     {parsedEntries.map((entry) => (
                       <div key={entry.id} className="p-3 space-y-2">
                         <div className="flex items-center justify-between gap-2.5">
@@ -916,8 +919,8 @@ export const ScannerView: React.FC = () => {
                               <span
                                 className={`w-5 h-5 rounded-md border flex items-center justify-center transition ${
                                   entry.selected
-                                    ? 'bg-[#141617] dark:bg-[#C8EC45] border-[#141617] dark:border-[#C8EC45] text-white dark:text-[#111315]'
-                                    : 'bg-white dark:bg-[#161915] border-black/20 dark:border-white/20 text-transparent'
+                                    ? 'bg-night dark:bg-lime border-night dark:border-lime text-white dark:text-ink'
+                                    : 'bg-white dark:bg-night-card border-black/20 dark:border-white/20 text-transparent'
                                 }`}
                               >
                                 <Check className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -934,7 +937,7 @@ export const ScannerView: React.FC = () => {
                                   aria-invalid={!entry.merchant.trim() || undefined}
                                   placeholder="Merchant name"
                                   title={entry.merchant}
-                                  className={`w-full min-w-0 min-h-[32px] -ml-1 px-1 rounded-md bg-transparent border font-semibold text-xs text-[#111315] dark:text-[#F4F5F0] hover:border-black/[0.08] dark:hover:border-white/[0.1] focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45] focus:bg-white dark:focus:bg-[#161915] ${
+                                  className={`w-full min-w-0 min-h-[32px] -ml-1 px-1 rounded-md bg-transparent border font-semibold text-xs text-ink dark:text-paper hover:border-black/[0.08] dark:hover:border-white/[0.1] focus:border-night dark:focus:border-lime focus:bg-white dark:focus:bg-night-card ${
                                     entry.merchant.trim() ? 'border-transparent' : 'border-rose-400 dark:border-rose-500'
                                   }`}
                                 />
@@ -944,7 +947,7 @@ export const ScannerView: React.FC = () => {
                                   </span>
                                 )}
                               </div>
-                              <span className="text-[10px] font-mono text-[#6B7268] dark:text-[#8E9689]">
+                              <span className="text-[10px] font-mono text-sage-500 dark:text-sage-400">
                                 {entry.date}
                                 {entry.notes ? ` · ${entry.notes}` : ''}
                               </span>
@@ -955,7 +958,7 @@ export const ScannerView: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => removeParsedEntry(entry.id)}
-                              className="w-11 h-11 -m-3 flex items-center justify-center shrink-0 text-[#8E9689] hover:text-rose-500 transition"
+                              className="w-11 h-11 -m-3 flex items-center justify-center shrink-0 text-sage-500 dark:text-sage-400 hover:text-rose-500 transition"
                               aria-label={`Remove ${entry.merchant}`}
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -978,7 +981,7 @@ export const ScannerView: React.FC = () => {
                             onChange={(e) =>
                               updateEntryType(entry.id, e.target.value as 'expense' | 'income')
                             }
-                            className="px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[11px] font-medium text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                            className="px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-[11px] font-medium text-ink dark:text-paper"
                           >
                             <option value="expense">Expense</option>
                             <option value="income">Income</option>
@@ -988,7 +991,7 @@ export const ScannerView: React.FC = () => {
                             aria-label={`Category for ${entry.merchant}`}
                             value={entry.categoryId}
                             onChange={(e) => updateEntryCategory(entry.id, e.target.value)}
-                            className="basis-full sm:basis-0 flex-1 min-w-0 px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[11px] font-medium text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                            className="basis-full sm:basis-0 flex-1 min-w-0 px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-[11px] font-medium text-ink dark:text-paper"
                           >
                             {categories
                               .filter((c) => c.type === entry.type)
@@ -1015,7 +1018,7 @@ export const ScannerView: React.FC = () => {
                   batchSuccessCount !== null ||
                   invalidSelectedCount > 0
                 }
-                className="w-full py-3.5 px-4 rounded-xl bg-[#C8EC45] hover:bg-[#B8DE35] text-[#111315] font-semibold text-xs transition flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3.5 px-4 rounded-xl bg-lime hover:bg-lime-press text-ink font-semibold text-xs transition flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {invalidSelectedCount > 0 && batchSuccessCount === null ? (
                   <span>
@@ -1044,16 +1047,16 @@ export const ScannerView: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* Left: Capture & Samples */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-6 text-center space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#F4F5F0] dark:bg-white/[0.06] text-[#111315] dark:text-[#C8EC45] flex items-center justify-center mx-auto">
+              <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-6 text-center space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-paper dark:bg-white/[0.06] text-ink dark:text-lime flex items-center justify-center mx-auto">
                   <Camera className="w-5 h-5 stroke-[1.8]" />
                 </div>
 
                 <div>
-                  <h3 className="text-sm font-bold text-[#111315] dark:text-[#F4F5F0]">
+                  <h3 className="text-sm font-bold text-ink dark:text-paper">
                     Scan or Upload Store Receipt
                   </h3>
-                  <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689] mt-1">
+                  <p className="text-[11px] text-sage-500 dark:text-sage-400 mt-1">
                     Emart, Mega Coffee, CU, GS25, Paris Baguette, Olive Young
                   </p>
                 </div>
@@ -1063,7 +1066,7 @@ export const ScannerView: React.FC = () => {
                     type="button"
                     onClick={handleOpenDirectCamera}
                     disabled={isScanningReceipt}
-                    className="w-full py-3 px-4 rounded-xl bg-[#141617] hover:bg-[#23272A] dark:bg-[#C8EC45] dark:hover:bg-[#B8DE35] text-white dark:text-[#111315] font-semibold text-xs transition flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="w-full py-3 px-4 rounded-xl bg-night hover:bg-graphite dark:bg-lime dark:hover:bg-lime-press text-white dark:text-ink font-semibold text-xs transition flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {isScanningReceipt ? (
                       <>
@@ -1078,7 +1081,7 @@ export const ScannerView: React.FC = () => {
                     )}
                   </button>
 
-                  <label className="w-full py-2.5 px-4 rounded-xl bg-[#F4F5F0] hover:bg-black/[0.06] dark:bg-white/[0.06] dark:hover:bg-white/[0.1] border border-black/[0.07] dark:border-white/[0.08] text-[#111315] dark:text-[#F4F5F0] font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
+                  <label className="w-full py-2.5 px-4 rounded-xl bg-paper hover:bg-black/[0.06] dark:bg-white/[0.06] dark:hover:bg-white/[0.1] border border-black/[0.07] dark:border-white/[0.08] text-ink dark:text-paper font-semibold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
                     <ImagePlus className="w-4 h-4" />
                     <span>Upload Receipt Photo</span>
                     <input
@@ -1094,12 +1097,12 @@ export const ScannerView: React.FC = () => {
                 </div>
 
                 {isGuestMode && (
-                  <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                  <p className="text-[11px] text-sage-500 dark:text-sage-400">
                     Demo Mode previews sample data locally.{' '}
                     <button
                       type="button"
                       onClick={openAuthModal}
-                      className="font-semibold text-[#111315] dark:text-[#C8EC45] underline"
+                      className="font-semibold text-ink dark:text-lime underline"
                     >
                       Sign in
                     </button>{' '}
@@ -1112,7 +1115,7 @@ export const ScannerView: React.FC = () => {
                     <img
                       src={receiptImage}
                       alt="Uploaded store receipt preview"
-                      className="w-full max-h-48 object-contain rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-[#F4F5F0] dark:bg-[#0D0F0C]"
+                      className="w-full max-h-48 object-contain rounded-xl border border-black/[0.06] dark:border-white/[0.08] bg-paper dark:bg-night-deep"
                     />
                   </div>
                 )}
@@ -1129,7 +1132,7 @@ export const ScannerView: React.FC = () => {
               {isGuestMode && (
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold text-[#6B7268] dark:text-[#8E9689]">
+                    <span className="text-[11px] font-semibold text-sage-500 dark:text-sage-400">
                       Load sample receipt
                     </span>
                     <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300">
@@ -1142,7 +1145,7 @@ export const ScannerView: React.FC = () => {
                         key={idx}
                         type="button"
                         onClick={() => loadSampleReceipt(sample)}
-                        className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] text-[#111315] dark:text-[#F4F5F0] text-xs font-medium hover:border-black/20 dark:hover:border-white/20 transition"
+                        className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] text-ink dark:text-paper text-xs font-medium hover:border-black/20 dark:hover:border-white/20 transition"
                       >
                         {sample.name}
                       </button>
@@ -1153,14 +1156,14 @@ export const ScannerView: React.FC = () => {
             </div>
 
             {/* Right: Itemized Ledger & Allotment */}
-            <div className="lg:col-span-7 rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-5">
+            <div className="lg:col-span-7 rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-5">
               {/* Merchant & Live Total */}
               <div className="flex items-center justify-between gap-4 pb-4 border-b border-black/[0.06] dark:border-white/[0.07]">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     <label
                       htmlFor="receipt-merchant"
-                      className="text-[11px] font-medium text-[#6B7268] dark:text-[#8E9689]"
+                      className="text-[11px] font-medium text-sage-500 dark:text-sage-400"
                     >
                       Merchant
                     </label>
@@ -1176,15 +1179,15 @@ export const ScannerView: React.FC = () => {
                     value={merchant}
                     onChange={(e) => setMerchant(e.target.value)}
                     placeholder="e.g. Emart Everyday"
-                    className="w-full font-bold text-sm text-[#111315] dark:text-[#F4F5F0] bg-transparent border-b border-dashed border-black/15 dark:border-white/15 focus:outline-none py-0.5 mt-0.5"
+                    className="w-full font-bold text-sm text-ink dark:text-paper bg-transparent border-b border-dashed border-black/15 dark:border-white/15 py-0.5 mt-0.5"
                   />
                 </div>
 
                 <div className="text-right shrink-0">
-                  <span className="text-[11px] font-medium text-[#6B7268] dark:text-[#8E9689] block">
+                  <span className="text-[11px] font-medium text-sage-500 dark:text-sage-400 block">
                     Total ({receiptDate})
                   </span>
-                  <span className="font-mono font-bold text-lg text-[#111315] dark:text-[#F4F5F0] tabular-nums">
+                  <span className="font-mono font-bold text-lg text-ink dark:text-paper tabular-nums">
                     {formatCurrency(calculateReceiptTotal, receiptCurrency)}
                   </span>
                 </div>
@@ -1202,19 +1205,19 @@ export const ScannerView: React.FC = () => {
 
               {/* Bank Account Selector */}
               <div className="space-y-2">
-                <label className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] block">
+                <label className="text-xs font-semibold text-ink dark:text-paper block">
                   Bank Account Used
                 </label>
 
                 {activeAccounts.length === 0 ? (
-                  <div className="p-3.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-dashed border-black/[0.14] dark:border-white/[0.14] flex items-center justify-between gap-3">
-                    <span className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                  <div className="p-3.5 rounded-xl bg-paper dark:bg-night-deep border border-dashed border-black/[0.14] dark:border-white/[0.14] flex items-center justify-between gap-3">
+                    <span className="text-[11px] text-sage-500 dark:text-sage-400">
                       Link a bank account first before allotting receipt items.
                     </span>
                     <button
                       type="button"
                       onClick={() => openAccountModal()}
-                      className="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-[11px] font-semibold shrink-0"
+                      className="min-h-[40px] px-3 py-1.5 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-[11px] font-semibold shrink-0"
                     >
                       Link Bank
                     </button>
@@ -1230,14 +1233,15 @@ export const ScannerView: React.FC = () => {
                         key={acc.id}
                         type="button"
                         onClick={() => setSelectedAccountId(acc.id)}
+                        aria-pressed={selectedAccountId === acc.id}
                         className={`p-2.5 rounded-xl border text-left transition flex items-center gap-2.5 ${
                           isSelected
-                            ? 'bg-[#F9FAF6] dark:bg-[#1E231C] border-[#141617] dark:border-[#C8EC45]'
-                            : 'bg-[#F4F5F0] dark:bg-[#0D0F0C] border-black/[0.06] dark:border-white/[0.06] opacity-80'
+                            ? 'bg-paper-soft dark:bg-night-raised border-night dark:border-lime'
+                            : 'bg-paper dark:bg-night-deep border-black/[0.06] dark:border-white/[0.06] opacity-80'
                         }`}
                       >
                         <BankLogo bank={bankInfo} size="sm" />
-                        <span className="font-semibold text-xs text-[#111315] dark:text-[#F4F5F0] truncate">
+                        <span className="font-semibold text-xs text-ink dark:text-paper truncate">
                           {acc.name}
                         </span>
                       </button>
@@ -1250,13 +1254,13 @@ export const ScannerView: React.FC = () => {
               {/* Line Items */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0]">
+                  <span className="text-xs font-semibold text-ink dark:text-paper">
                     Line Items ({items.length})
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsAddingItem((v) => !v)}
-                    className="text-xs font-semibold text-[#4B5248] dark:text-[#C8EC45] flex items-center gap-1 hover:underline"
+                    className="text-xs font-semibold text-sage-700 dark:text-lime flex items-center gap-1 hover:underline"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     {isAddingItem ? 'Cancel' : 'Add item'}
@@ -1264,7 +1268,7 @@ export const ScannerView: React.FC = () => {
                 </div>
 
                 {isAddingItem && (
-                  <div className="p-3 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.08] space-y-2">
+                  <div className="p-3 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.08] space-y-2">
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
                       <input
                         aria-label="Item name"
@@ -1279,7 +1283,7 @@ export const ScannerView: React.FC = () => {
                           }
                         }}
                         placeholder="Item (e.g. Eggs, Coffee, Subway)"
-                        className="sm:col-span-6 px-3 py-2 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-xs text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                        className="sm:col-span-6 px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper"
                       />
                       <input
                         aria-label="Item price"
@@ -1288,25 +1292,25 @@ export const ScannerView: React.FC = () => {
                         value={newItemPrice}
                         onChange={(e) => setNewItemPrice(e.target.value)}
                         placeholder="Amount"
-                        className="sm:col-span-3 px-3 py-2 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-xs font-mono text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                        className="sm:col-span-3 px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-xs font-mono text-ink dark:text-paper"
                       />
                       <button
                         type="button"
                         onClick={handleAddReceiptItem}
-                        className="sm:col-span-3 px-3 py-2 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-xs font-semibold hover:opacity-90 transition"
+                        className="sm:col-span-3 px-3 py-2 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-xs font-semibold hover:opacity-90 transition"
                       >
                         Add
                       </button>
                     </div>
                     <div className="flex items-center justify-between gap-2 text-[11px]">
-                      <label htmlFor="new-item-category" className="text-[#6B7268] dark:text-[#8E9689]">
+                      <label htmlFor="new-item-category" className="text-sage-500 dark:text-sage-400">
                         Category (auto-matched):
                       </label>
                       <select
                         id="new-item-category"
                         value={newItemCategory}
                         onChange={(e) => setNewItemCategory(e.target.value)}
-                        className="px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[11px] font-medium text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                        className="px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-[11px] font-medium text-ink dark:text-paper"
                       >
                         {categories
                           .filter((c) => c.type === 'expense')
@@ -1321,30 +1325,30 @@ export const ScannerView: React.FC = () => {
                 )}
 
                 {items.length === 0 ? (
-                  <p className="text-xs text-[#8E9689] py-6 text-center border border-dashed border-black/10 dark:border-white/10 rounded-xl">
+                  <p className="text-xs text-sage-500 dark:text-sage-400 py-6 text-center border border-dashed border-black/10 dark:border-white/10 rounded-xl">
                     Upload a store receipt or click &ldquo;Add item&rdquo; to itemize purchases.
                   </p>
                 ) : (
-                <div className="divide-y divide-black/[0.05] dark:divide-white/[0.06] border border-black/[0.06] dark:border-white/[0.06] rounded-xl overflow-hidden bg-[#F9FAF7] dark:bg-[#121511]">
+                <div className="divide-y divide-black/[0.05] dark:divide-white/[0.06] border border-black/[0.06] dark:border-white/[0.06] rounded-xl overflow-hidden bg-paper-soft dark:bg-night-sunk">
                   {items.map((it) => (
                     <div key={it.id} className="px-3.5 py-2.5 flex items-center justify-between gap-2">
                       <div className="flex-1 min-w-0">
-                        <span className="font-medium text-xs text-[#111315] dark:text-[#F4F5F0] block truncate">
+                        <span className="font-medium text-xs text-ink dark:text-paper block truncate">
                           {it.name}
                         </span>
-                        <span className="text-[10px] text-[#6B7268] dark:text-[#8E9689]">
+                        <span className="text-[10px] text-sage-500 dark:text-sage-400">
                           {it.category}
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2.5 shrink-0">
-                        <span className="font-mono font-semibold text-xs text-[#111315] dark:text-[#F4F5F0] tabular-nums">
+                        <span className="font-mono font-semibold text-xs text-ink dark:text-paper tabular-nums">
                           {formatCurrency(it.price, receiptCurrency)}
                         </span>
                         <button
                           type="button"
                           onClick={() => handleRemoveReceiptItem(it.id)}
-                          className="w-11 h-11 -m-3 flex items-center justify-center shrink-0 text-[#8E9689] hover:text-rose-500 transition"
+                          className="w-11 h-11 -m-3 flex items-center justify-center shrink-0 text-sage-500 dark:text-sage-400 hover:text-rose-500 transition"
                           aria-label={`Remove ${it.name}`}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1361,7 +1365,7 @@ export const ScannerView: React.FC = () => {
                 type="button"
                 onClick={handleSaveAndAllotAll}
                 disabled={items.length === 0 || !selectedAccount}
-                className="w-full py-3.5 px-4 rounded-xl bg-[#C8EC45] hover:bg-[#B8DE35] text-[#111315] font-semibold text-xs transition flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3.5 px-4 rounded-xl bg-lime hover:bg-lime-press text-ink font-semibold text-xs transition flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {allotSuccess ? (
                   <>

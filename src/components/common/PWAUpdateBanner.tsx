@@ -19,10 +19,10 @@ export const PWAUpdateBanner: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-[#141617] dark:bg-[#1E231C] text-white border border-white/10 dark:border-[#C8EC45]/30 shadow-2xl px-4 py-3 flex items-center justify-between gap-3"
+      className="fixed bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-sm rounded-2xl bg-night dark:bg-night-raised text-white border border-white/10 dark:border-lime/30 shadow-2xl px-4 py-3 flex items-center justify-between gap-3"
     >
       <div className="flex items-center gap-2.5 min-w-0">
-        <div className="w-8 h-8 rounded-xl bg-[#C8EC45] text-[#111315] flex items-center justify-center shrink-0">
+        <div className="w-8 h-8 rounded-xl bg-lime text-ink flex items-center justify-center shrink-0">
           <RefreshCw className={`w-4 h-4 ${isUpdating ? 'animate-spin' : ''}`} />
         </div>
         <div className="min-w-0">
@@ -41,7 +41,7 @@ export const PWAUpdateBanner: React.FC = () => {
             <button
               type="button"
               onClick={() => void applyUpdate()}
-              className="px-3 py-1.5 rounded-xl bg-[#C8EC45] hover:bg-[#B8DE35] text-[#111315] text-xs font-bold transition"
+              className="px-3 py-1.5 rounded-xl bg-lime hover:bg-lime-press text-ink text-xs font-bold transition"
             >
               Refresh
             </button>

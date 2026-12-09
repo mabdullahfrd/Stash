@@ -104,7 +104,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby={labelledBy}
-        className={`w-full ${maxWidthClass} bg-white dark:bg-[#161915] ${panelRadius} shadow-2xl border border-black/[0.08] dark:border-white/[0.08] max-h-[92vh] flex flex-col overflow-hidden`}
+        className={`w-full ${maxWidthClass} bg-white dark:bg-night-card ${panelRadius} shadow-2xl border border-black/[0.08] dark:border-white/[0.08] max-h-[92vh] flex flex-col overflow-hidden`}
       >
         {children}
       </div>

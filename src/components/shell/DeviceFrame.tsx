@@ -30,14 +30,14 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children, footer }) =>
   );
 
   return (
-    <div className="min-h-dvh w-full pt-[env(safe-area-inset-top)] bg-[#F4F5F0] dark:bg-[#0D0F0C] text-[#111315] dark:text-[#F4F5F0] flex flex-col font-['Plus_Jakarta_Sans',-apple-system,BlinkMacSystemFont,sans-serif] transition-colors">
+    <div className="min-h-dvh w-full pt-[env(safe-area-inset-top)] bg-paper dark:bg-night-deep text-ink dark:text-paper flex flex-col font-sans transition-colors">
       {xpFloatingNotice && (
         <div
           role="status"
           aria-live="polite"
           className="fixed top-[calc(1rem+env(safe-area-inset-top))] inset-x-0 z-50 flex justify-center pointer-events-none px-4"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#141617] dark:bg-[#C8EC45] text-[#C8EC45] dark:text-[#111315] text-xs font-semibold shadow-lg border border-white/10 dark:border-black/10 animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-night dark:bg-lime text-lime dark:text-ink text-xs font-semibold shadow-lg border border-white/10 dark:border-black/10 animate-in fade-in slide-in-from-top-2 duration-150">
             <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span className="font-mono font-bold">+{xpFloatingNotice.amount} XP</span>
             <span className="opacity-85">· {xpFloatingNotice.reason}</span>
@@ -65,7 +65,7 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children, footer }) =>
                     setVerifyNoticeStatus('Could not send email right now. Try again shortly.');
                   }
                 }}
-                className="px-2.5 py-1 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-[11px] font-semibold"
+                className="px-2.5 py-1 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-[11px] font-semibold"
               >
                 Resend
               </button>
@@ -98,17 +98,17 @@ export const DeviceFrame: React.FC<DeviceFrameProps> = ({ children, footer }) =>
         <div className="w-full max-w-[1040px] mx-auto px-4 sm:px-6 pt-3">
           <div
             role="status"
-            className="rounded-2xl bg-[#C8EC45]/25 dark:bg-[#C8EC45]/10 border border-[#C8EC45]/70 dark:border-[#C8EC45]/30 pl-3.5 pr-1.5 py-1.5 flex items-center justify-between gap-2 text-xs text-[#111315] dark:text-[#F4F5F0]"
+            className="rounded-2xl bg-lime/25 dark:bg-lime/10 border border-lime/70 dark:border-lime/30 pl-3.5 pr-1.5 py-1.5 flex items-center justify-between gap-2 text-xs text-ink dark:text-paper"
           >
             <span className="min-w-0">
               <span className="font-bold">Demo mode</span>
-              <span className="text-[#4B5248] dark:text-[#B4BCB0]"> · entries stay on this device</span>
+              <span className="text-sage-700 dark:text-sage-200"> · entries stay on this device</span>
             </span>
             <span className="flex items-center gap-1 shrink-0">
               <button
                 type="button"
                 onClick={openAuthModal}
-                className="min-h-[36px] px-3 rounded-xl bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-[11px] font-semibold"
+                className="min-h-[36px] px-3 rounded-xl bg-night dark:bg-lime text-white dark:text-ink text-[11px] font-semibold"
               >
                 Sign up to save
               </button>

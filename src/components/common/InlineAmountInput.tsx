@@ -42,11 +42,11 @@ export const InlineAmountInput: React.FC<{
 
   return (
     <span
-      className={`inline-flex items-center gap-0.5 rounded-md border px-1.5 min-h-[36px] bg-white dark:bg-[#161915] focus-within:border-[#141617] dark:focus-within:border-[#C8EC45] ${
+      className={`inline-flex items-center gap-0.5 rounded-md border px-1.5 min-h-[36px] bg-white dark:bg-night-card focus-within:border-night dark:focus-within:border-lime ${
         invalid ? 'border-rose-400 dark:border-rose-500' : 'border-black/[0.08] dark:border-white/[0.1]'
       } ${className}`}
     >
-      <span className="font-mono text-[11px] text-[#8E9689]">
+      <span className="font-mono text-[11px] text-sage-500 dark:text-sage-400">
         {sign ?? ''}
         {CURRENCY_REGISTRY[currency]?.symbol ?? ''}
       </span>
@@ -64,7 +64,7 @@ export const InlineAmountInput: React.FC<{
           const parsed = parseFloat(next);
           onChange(Number.isFinite(parsed) && parsed > 0 ? parsed : 0);
         }}
-        className="w-[5.5rem] bg-transparent text-right font-mono font-bold text-xs tabular-nums text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+        className="w-[5.5rem] bg-transparent text-right font-mono font-bold text-xs tabular-nums text-ink dark:text-paper"
       />
     </span>
   );

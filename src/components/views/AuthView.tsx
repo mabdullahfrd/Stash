@@ -105,14 +105,14 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
   return (
     <div
-      className="min-h-screen w-full bg-[#F4F5F0] dark:bg-[#0D0F0C] text-[#111315] dark:text-[#F4F5F0] flex flex-col justify-between px-5 sm:px-8 py-5 sm:py-7 anim-stash-fade-up"
+      className="min-h-screen w-full bg-paper dark:bg-night-deep text-ink dark:text-paper flex flex-col justify-between px-5 sm:px-8 py-5 sm:py-7 anim-stash-fade-up"
       data-testid="auth-view"
     >
       {/* Top Bar */}
       <header className="w-full max-w-5xl mx-auto flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5 whitespace-nowrap shrink-0">
           <StashLogo size="sm" />
-          <span className="text-base font-bold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+          <span className="text-base font-bold tracking-tight text-ink dark:text-paper">
             Stash
           </span>
         </div>
@@ -122,7 +122,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
             <button
               type="button"
               onClick={onBackToHighlights}
-              className="min-h-[44px] px-3.5 rounded-xl text-xs font-semibold text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-[#F4F5F0] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="min-h-[44px] px-3.5 rounded-xl text-xs font-semibold text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-paper hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>App highlights</span>
@@ -138,14 +138,14 @@ export const AuthView: React.FC<AuthViewProps> = ({
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
               <StashLogo size="lg" />
-              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#111315] dark:text-[#F4F5F0] text-balance leading-[1.15]">
+              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-ink dark:text-paper text-balance leading-[1.15]">
                 {mode === 'reset'
                   ? 'Reset your password'
                   : mode === 'signup'
                   ? 'Create your Stash account'
                   : 'Sign in to Stash'}
               </h1>
-              <p className="text-sm sm:text-base text-[#5E655A] dark:text-[#A4AC9E] leading-relaxed max-w-md">
+              <p className="text-sm sm:text-base text-sage-600 dark:text-sage-300 leading-relaxed max-w-md">
                 Korean Won banking, instant Toss screenshot imports, and item-level spending clarity in one workspace.
               </p>
             </div>
@@ -153,26 +153,26 @@ export const AuthView: React.FC<AuthViewProps> = ({
             {/* Clean Hairline Feature Ledger (Hidden on compact phones to keep Sign-In front & center) */}
             <div className="hidden sm:block border-t border-black/[0.08] dark:border-white/[0.08] divide-y divide-black/[0.08] dark:divide-white/[0.08] max-w-md">
               <div className="py-3.5 flex items-center justify-between gap-4">
-                <span className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0]">
+                <span className="text-xs font-semibold text-ink dark:text-paper">
                   Linked Korean Accounts
                 </span>
-                <span className="text-xs text-[#6B7268] dark:text-[#8E9689]">
+                <span className="text-xs text-sage-500 dark:text-sage-400">
                   Hana Bank · Toss Bank
                 </span>
               </div>
               <div className="py-3.5 flex items-center justify-between gap-4">
-                <span className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0]">
+                <span className="text-xs font-semibold text-ink dark:text-paper">
                   Receipt & History Import
                 </span>
-                <span className="text-xs text-[#6B7268] dark:text-[#8E9689]">
+                <span className="text-xs text-sage-500 dark:text-sage-400">
                   Auto-categorized items
                 </span>
               </div>
               <div className="py-3.5 flex items-center justify-between gap-4">
-                <span className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0]">
+                <span className="text-xs font-semibold text-ink dark:text-paper">
                   Multi-Currency View
                 </span>
-                <span className="text-xs font-mono tabular-nums text-[#6B7268] dark:text-[#8E9689]">
+                <span className="text-xs font-mono tabular-nums text-sage-500 dark:text-sage-400">
                   KRW · USD · EUR · PKR
                 </span>
               </div>
@@ -183,7 +183,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 <button
                   type="button"
                   onClick={onReplaySplash}
-                  className="min-h-[44px] inline-flex items-center gap-2 text-xs font-medium text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-[#F4F5F0] transition-colors whitespace-nowrap shrink-0"
+                  className="min-h-[44px] inline-flex items-center gap-2 text-xs font-medium text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-paper transition-colors whitespace-nowrap shrink-0"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Replay launch animation</span>
@@ -194,7 +194,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
           {/* Right Auth Card Column */}
           <div className="lg:col-span-6 w-full max-w-[440px] lg:max-w-none mx-auto space-y-4">
-            <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-6 sm:p-7 space-y-4">
+            <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-6 sm:p-7 space-y-4">
               {mode !== 'reset' && (
                 <>
                   {/* Google Sign In */}
@@ -202,7 +202,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     onClick={handleGoogle}
                     disabled={isSubmitting}
                     type="button"
-                    className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.09] text-[#111315] dark:text-[#F4F5F0] font-semibold text-xs transition flex items-center justify-center gap-2.5 border border-black/[0.06] dark:border-white/[0.08] whitespace-nowrap"
+                    className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-paper dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.09] text-ink dark:text-paper font-semibold text-xs transition flex items-center justify-center gap-2.5 border border-black/[0.06] dark:border-white/[0.08] whitespace-nowrap"
                   >
                     <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                       <path
@@ -227,7 +227,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
                   <div className="flex items-center gap-3">
                     <div className="flex-1 h-px bg-black/[0.07] dark:bg-white/[0.08]" />
-                    <span className="text-[11px] font-medium text-[#8E9689]">or email</span>
+                    <span className="text-[11px] font-medium text-sage-500 dark:text-sage-400">or email</span>
                     <div className="flex-1 h-px bg-black/[0.07] dark:bg-white/[0.08]" />
                   </div>
                 </>
@@ -241,7 +241,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
               )}
 
               {resetMessage && (
-                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-[#C8EC45] text-xs flex items-center gap-2 border border-emerald-200/70 dark:border-emerald-900/40">
+                <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-lime text-xs flex items-center gap-2 border border-emerald-200/70 dark:border-emerald-900/40">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{resetMessage}</span>
                 </div>
@@ -251,20 +251,20 @@ export const AuthView: React.FC<AuthViewProps> = ({
               <form onSubmit={handleSubmit} className="space-y-3">
                 {mode === 'signup' && (
                   <div className="relative">
-                    <User className="w-4 h-4 text-[#8E9689] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <User className="w-4 h-4 text-sage-500 dark:text-sage-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       aria-label="Full name"
                       placeholder="Full name"
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
-                      className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-xs text-[#111315] dark:text-[#F4F5F0] placeholder:text-[#8E9689] focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                      className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper placeholder:text-sage-500 dark:placeholder:text-sage-400 focus:border-night dark:focus:border-lime"
                     />
                   </div>
                 )}
 
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#8E9689] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-sage-500 dark:text-sage-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
                     required
@@ -272,13 +272,13 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     placeholder="name@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-xs text-[#111315] dark:text-[#F4F5F0] placeholder:text-[#8E9689] focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                    className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper placeholder:text-sage-500 dark:placeholder:text-sage-400 focus:border-night dark:focus:border-lime"
                   />
                 </div>
 
                 {mode !== 'reset' && (
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-[#8E9689] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Lock className="w-4 h-4 text-sage-500 dark:text-sage-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="password"
                       required
@@ -291,7 +291,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       }
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-xs text-[#111315] dark:text-[#F4F5F0] placeholder:text-[#8E9689] focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                      className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper placeholder:text-sage-500 dark:placeholder:text-sage-400 focus:border-night dark:focus:border-lime"
                     />
                   </div>
                 )}
@@ -305,7 +305,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                         setAuthError(null);
                         setResetMessage(null);
                       }}
-                      className="text-[11px] font-medium text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-[#F4F5F0] transition"
+                      className="text-[11px] font-medium text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-paper transition"
                     >
                       Forgot password?
                     </button>
@@ -315,7 +315,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-[#141617] hover:bg-[#23272A] dark:bg-[#C8EC45] dark:hover:bg-[#B8DE35] text-white dark:text-[#111315] font-semibold text-xs transition flex items-center justify-center gap-2 disabled:opacity-60 whitespace-nowrap"
+                  className="w-full min-h-[46px] py-3 px-4 rounded-xl bg-night hover:bg-graphite dark:bg-lime dark:hover:bg-lime-press text-white dark:text-ink font-semibold text-xs transition flex items-center justify-center gap-2 disabled:opacity-60 whitespace-nowrap"
                 >
                   <span>
                     {isSubmitting
@@ -339,7 +339,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       setAuthError(null);
                       setResetMessage(null);
                     }}
-                    className="min-h-[44px] px-3 text-xs font-medium text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition"
+                    className="min-h-[44px] px-3 text-xs font-medium text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition"
                   >
                     Back to sign in
                   </button>
@@ -351,7 +351,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       setAuthError(null);
                       setResetMessage(null);
                     }}
-                    className="min-h-[44px] px-3 text-xs font-medium text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition"
+                    className="min-h-[44px] px-3 text-xs font-medium text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition"
                   >
                     {mode === 'signin'
                       ? "Don't have an account? Create one"
@@ -363,7 +363,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
 
             {/* Demo Mode Entry */}
             <div className="space-y-3">
-              <div className="flex items-center gap-3 text-[11px] text-[#8E9689]" aria-hidden="true">
+              <div className="flex items-center gap-3 text-[11px] text-sage-500 dark:text-sage-400" aria-hidden="true">
                 <span className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.1]" />
                 not ready to sign up?
                 <span className="h-px flex-1 bg-black/[0.08] dark:bg-white/[0.1]" />
@@ -371,21 +371,21 @@ export const AuthView: React.FC<AuthViewProps> = ({
               <button
                 onClick={continueAsGuest}
                 type="button"
-                className="w-full min-h-[56px] py-3 px-4 rounded-2xl bg-[#C8EC45]/25 dark:bg-[#C8EC45]/10 hover:bg-[#C8EC45]/40 dark:hover:bg-[#C8EC45]/15 text-[#111315] dark:text-[#F4F5F0] border border-[#C8EC45]/70 dark:border-[#C8EC45]/40 transition flex items-center gap-3 text-left"
+                className="w-full min-h-[56px] py-3 px-4 rounded-2xl bg-lime/25 dark:bg-lime/10 hover:bg-lime/40 dark:hover:bg-lime/15 text-ink dark:text-paper border border-lime/70 dark:border-lime/40 transition flex items-center gap-3 text-left"
               >
-                <span className="w-9 h-9 rounded-xl bg-[#C8EC45] text-[#111315] flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-xl bg-lime text-ink flex items-center justify-center shrink-0">
                   <PlayCircle className="w-[18px] h-[18px]" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold">Try Stash without an account</span>
-                  <span className="block text-[11px] text-[#5E655A] dark:text-[#A4AC9E]">
+                  <span className="block text-[11px] text-sage-600 dark:text-sage-300">
                     Explore with sample data — sign up anytime to keep your entries
                   </span>
                 </span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
-              <p className="text-center text-[11px] text-[#8E9689]">
+              <p className="text-center text-[11px] text-sage-500 dark:text-sage-400">
                 {isOnline ? 'Cloud sync ready' : 'Offline local storage active'} · KRW / USD / EUR / PKR
               </p>
             </div>
@@ -393,13 +393,13 @@ export const AuthView: React.FC<AuthViewProps> = ({
         </div>
       </main>
 
-      <footer className="w-full max-w-5xl mx-auto flex items-center justify-between text-[11px] text-[#8E9689] pt-2">
+      <footer className="w-full max-w-5xl mx-auto flex items-center justify-between text-[11px] text-sage-500 dark:text-sage-400 pt-2">
         <span>Stash Personal Finance</span>
         {onReplaySplash && (
           <button
             type="button"
             onClick={onReplaySplash}
-            className="lg:hidden min-h-[44px] px-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-[#F4F5F0]"
+            className="lg:hidden min-h-[44px] px-2 inline-flex items-center gap-1.5 text-xs font-medium text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-paper"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Replay intro</span>

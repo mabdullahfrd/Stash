@@ -120,11 +120,11 @@ export const AuthModal: React.FC = () => {
       <div className="p-6 max-h-[90vh] overflow-y-auto no-scrollbar">
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#141617] dark:bg-[#C8EC45] flex items-center justify-center text-[#C8EC45] dark:text-[#111315]">
+            <div className="w-9 h-9 rounded-xl bg-night dark:bg-lime flex items-center justify-center text-lime dark:text-ink">
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
-              <h3 id={titleId} className="text-base font-bold text-[#111315] dark:text-[#F4F5F0]">
+              <h3 id={titleId} className="text-base font-bold text-ink dark:text-paper">
                 {user
                   ? 'Cloud Account'
                   : mode === 'reset'
@@ -133,7 +133,7 @@ export const AuthModal: React.FC = () => {
                   ? 'Sign In'
                   : 'Create Account'}
               </h3>
-              <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+              <p className="text-[11px] text-sage-500 dark:text-sage-400">
                 {isOnline ? 'Cloud sync ready' : 'Offline local storage'}
               </p>
             </div>
@@ -141,7 +141,7 @@ export const AuthModal: React.FC = () => {
           <button
             type="button"
             onClick={closeAuthModal}
-            className="w-8 h-8 rounded-full bg-[#F4F5F0] dark:bg-white/[0.06] flex items-center justify-center text-[#5E655A] dark:text-[#A4AC9E]"
+            className="w-8 h-8 rounded-full bg-paper dark:bg-white/[0.06] flex items-center justify-center text-sage-600 dark:text-sage-300"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
@@ -150,7 +150,7 @@ export const AuthModal: React.FC = () => {
 
         {user ? (
           <div className="space-y-4">
-            <div className="p-4 rounded-2xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.06] dark:border-white/[0.06]">
+            <div className="p-4 rounded-2xl bg-paper dark:bg-night-deep border border-black/[0.06] dark:border-white/[0.06]">
               <div className="flex items-center gap-3">
                 {user.photoURL ? (
                   <img
@@ -159,18 +159,18 @@ export const AuthModal: React.FC = () => {
                     className="w-11 h-11 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-11 h-11 rounded-full bg-[#141617] dark:bg-[#C8EC45] text-[#C8EC45] dark:text-[#111315] font-bold flex items-center justify-center text-base">
+                  <div className="w-11 h-11 rounded-full bg-night dark:bg-lime text-lime dark:text-ink font-bold flex items-center justify-center text-base">
                     {(user.displayName || user.email || 'U')[0].toUpperCase()}
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-semibold text-sm text-[#111315] dark:text-[#F4F5F0] truncate">
+                  <h4 className="font-semibold text-sm text-ink dark:text-paper truncate">
                     {user.displayName || 'Personal Account'}
                   </h4>
-                  <p className="text-xs text-[#6B7268] dark:text-[#8E9689] truncate">
+                  <p className="text-xs text-sage-500 dark:text-sage-400 truncate">
                     {user.email}
                   </p>
-                  <div className="mt-1 flex items-center gap-1 text-[11px] text-emerald-700 dark:text-[#C8EC45] font-medium">
+                  <div className="mt-1 flex items-center gap-1 text-[11px] text-emerald-700 dark:text-lime font-medium">
                     <CheckCircle2 className="w-3 h-3" />
                     <span>Firestore sync active</span>
                   </div>
@@ -194,7 +194,7 @@ export const AuthModal: React.FC = () => {
                         setStatusMessage('Verification email resent. Check your inbox.');
                       } catch {}
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-[11px] font-semibold"
+                    className="px-3 py-1.5 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-[11px] font-semibold"
                   >
                     Resend verification
                   </button>
@@ -208,7 +208,7 @@ export const AuthModal: React.FC = () => {
                         setStatusMessage('Still awaiting verification. Click the link in your email first.');
                       }
                     }}
-                    className="px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.08] text-[#111315] dark:text-[#F4F5F0] text-[11px] font-semibold inline-flex items-center gap-1 border border-black/[0.08] dark:border-white/[0.1]"
+                    className="px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.08] text-ink dark:text-paper text-[11px] font-semibold inline-flex items-center gap-1 border border-black/[0.08] dark:border-white/[0.1]"
                   >
                     <RefreshCw className="w-3 h-3" />
                     I&apos;ve verified
@@ -218,7 +218,7 @@ export const AuthModal: React.FC = () => {
             )}
 
             {statusMessage && (
-              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-[#C8EC45] text-xs flex items-center gap-2 border border-emerald-200/70 dark:border-emerald-900/40">
+              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-lime text-xs flex items-center gap-2 border border-emerald-200/70 dark:border-emerald-900/40">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{statusMessage}</span>
               </div>
@@ -258,7 +258,7 @@ export const AuthModal: React.FC = () => {
                   onClick={handleGoogleSignIn}
                   disabled={isSubmitting}
                   type="button"
-                  className="w-full py-3 px-4 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.09] text-[#111315] dark:text-[#F4F5F0] font-semibold text-xs transition flex items-center justify-center gap-2.5 border border-black/[0.06] dark:border-white/[0.08]"
+                  className="w-full py-3 px-4 rounded-xl bg-paper dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.09] text-ink dark:text-paper font-semibold text-xs transition flex items-center justify-center gap-2.5 border border-black/[0.06] dark:border-white/[0.08]"
                 >
                   <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
                     <path
@@ -283,7 +283,7 @@ export const AuthModal: React.FC = () => {
 
                 <div className="flex items-center gap-3">
                   <div className="flex-1 h-px bg-black/[0.07] dark:bg-white/[0.08]" />
-                  <span className="text-[10px] uppercase font-semibold tracking-wider text-[#8E9689]">
+                  <span className="text-xs font-medium text-sage-500 dark:text-sage-400">
                     or email
                   </span>
                   <div className="flex-1 h-px bg-black/[0.07] dark:bg-white/[0.08]" />
@@ -299,7 +299,7 @@ export const AuthModal: React.FC = () => {
             )}
 
             {statusMessage && (
-              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-[#C8EC45] text-xs flex items-center gap-2 border border-emerald-200/70 dark:border-emerald-900/40">
+              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-lime text-xs flex items-center gap-2 border border-emerald-200/70 dark:border-emerald-900/40">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{statusMessage}</span>
               </div>
@@ -308,20 +308,20 @@ export const AuthModal: React.FC = () => {
             <form onSubmit={handleSubmit} className="space-y-3">
               {mode === 'signup' && (
                 <div className="relative">
-                  <User className="w-4 h-4 text-[#8E9689] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-sage-500 dark:text-sage-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     aria-label="Full name"
                     placeholder="Full name"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-xs text-[#111315] dark:text-[#F4F5F0] focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper focus:border-night dark:focus:border-lime"
                   />
                 </div>
               )}
 
               <div className="relative">
-                <Mail className="w-4 h-4 text-[#8E9689] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-sage-500 dark:text-sage-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
                   required
@@ -329,13 +329,13 @@ export const AuthModal: React.FC = () => {
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-xs text-[#111315] dark:text-[#F4F5F0] focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper focus:border-night dark:focus:border-lime"
                 />
               </div>
 
               {mode !== 'reset' && (
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#8E9689] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-sage-500 dark:text-sage-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
                     required
@@ -348,7 +348,7 @@ export const AuthModal: React.FC = () => {
                     }
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-xs text-[#111315] dark:text-[#F4F5F0] focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper focus:border-night dark:focus:border-lime"
                   />
                 </div>
               )}
@@ -362,7 +362,7 @@ export const AuthModal: React.FC = () => {
                       setAuthError(null);
                       setStatusMessage(null);
                     }}
-                    className="text-[11px] font-medium text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-[#F4F5F0] transition"
+                    className="text-[11px] font-medium text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-paper transition"
                   >
                     Forgot password?
                   </button>
@@ -372,7 +372,7 @@ export const AuthModal: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 px-4 rounded-xl bg-[#141617] hover:bg-[#23272A] dark:bg-[#C8EC45] dark:hover:bg-[#B8DE35] text-white dark:text-[#111315] font-semibold text-xs transition"
+                className="w-full py-3 px-4 rounded-xl bg-night hover:bg-graphite dark:bg-lime dark:hover:bg-lime-press text-white dark:text-ink font-semibold text-xs transition"
               >
                 {isSubmitting
                   ? 'Processing...'
@@ -393,7 +393,7 @@ export const AuthModal: React.FC = () => {
                     setAuthError(null);
                     setStatusMessage(null);
                   }}
-                  className="text-xs font-medium text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition"
+                  className="text-xs font-medium text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition"
                 >
                   Back to sign in
                 </button>
@@ -405,7 +405,7 @@ export const AuthModal: React.FC = () => {
                     setAuthError(null);
                     setStatusMessage(null);
                   }}
-                  className="text-xs font-medium text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition"
+                  className="text-xs font-medium text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition"
                 >
                   {mode === 'signin' ? "Don't have an account? Create one" : 'Already have an account? Sign in'}
                 </button>
