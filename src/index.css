@@ -35,6 +35,9 @@
   --color-sage-800: #3e443c;
   --color-graphite: #23272a;
 
+  /* Edge of text fields and selects: 3:1 against white and paper (dark mode uses sage-500) */
+  --color-field-edge: #878f82;
+
   /* Dark surfaces, deepest to most raised */
   --color-night-deep: #0d0f0c;
   --color-night-sunk: #121511;

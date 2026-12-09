@@ -286,7 +286,7 @@ export const AccountModal: React.FC = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Shinhan Checking"
-                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper text-xs focus:border-night dark:focus:border-lime"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper text-xs focus:border-night dark:focus:border-lime"
               />
             </div>
 
@@ -304,7 +304,7 @@ export const AccountModal: React.FC = () => {
                 value={isCashAccount ? 'Cash' : last4Digits}
                 onChange={(e) => setLast4Digits(e.target.value.replace(/\D/g, '').slice(0, 4))}
                 placeholder="4921"
-                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper font-mono text-xs focus:border-night dark:focus:border-lime disabled:opacity-60"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper font-mono text-xs focus:border-night dark:focus:border-lime disabled:opacity-60"
               />
             </div>
           </div>
@@ -342,7 +342,7 @@ export const AccountModal: React.FC = () => {
                 id="acc-currency"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper text-xs font-medium"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper text-xs font-medium"
               >
                 {(['KRW', 'USD', 'EUR', 'PKR'] as CurrencyCode[]).map((c) => (
                   <option key={c} value={c}>
@@ -363,7 +363,7 @@ export const AccountModal: React.FC = () => {
                 value={balance}
                 onChange={(e) => setBalance(e.target.value)}
                 placeholder="500000"
-                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper font-mono font-semibold text-xs tabular-nums focus:border-night dark:focus:border-lime"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper font-mono font-semibold text-xs tabular-nums focus:border-night dark:focus:border-lime"
               />
             </div>
           </div>
@@ -381,7 +381,7 @@ export const AccountModal: React.FC = () => {
                 value={creditLimit}
                 onChange={(e) => setCreditLimit(e.target.value)}
                 placeholder="2000000"
-                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper font-mono font-semibold text-xs tabular-nums focus:border-night dark:focus:border-lime"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper font-mono font-semibold text-xs tabular-nums focus:border-night dark:focus:border-lime"
               />
             </div>
           )}

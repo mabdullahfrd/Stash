@@ -698,7 +698,7 @@ export const PocketsView: React.FC = () => {
                         value={newGoalTitle}
                         onChange={(e) => setNewGoalTitle(e.target.value)}
                         placeholder="Goal title (e.g. Emergency Buffer)"
-                        className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                        className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                       />
                     </div>
                     <div className="grid grid-cols-3 gap-2">
@@ -712,7 +712,7 @@ export const PocketsView: React.FC = () => {
                           value={newGoalCategory}
                           onChange={(e) => setNewGoalCategory(e.target.value)}
                           placeholder="Category"
-                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         />
                       </div>
                       <div>
@@ -726,7 +726,7 @@ export const PocketsView: React.FC = () => {
                           value={newGoalAmount}
                           onChange={(e) => setNewGoalAmount(e.target.value)}
                           placeholder="Target"
-                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] font-mono text-ink dark:text-paper"
+                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 font-mono text-ink dark:text-paper"
                         />
                       </div>
                       <div>
@@ -737,7 +737,7 @@ export const PocketsView: React.FC = () => {
                           id="new-goal-currency"
                           value={newGoalCurrency}
                           onChange={(e) => setNewGoalCurrency(e.target.value as CurrencyCode)}
-                          className="w-full px-2 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                          className="w-full px-2 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         >
                           <option value="KRW">KRW</option>
                           <option value="USD">USD</option>
@@ -756,7 +756,7 @@ export const PocketsView: React.FC = () => {
                           type="date"
                           value={newGoalTargetDate}
                           onChange={(e) => setNewGoalTargetDate(e.target.value)}
-                          className="px-3 py-1.5 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                          className="px-3 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         />
                       </div>
                       <div className="flex items-center gap-2">
@@ -902,7 +902,7 @@ export const PocketsView: React.FC = () => {
                                       value={depositAmount}
                                       onChange={(e) => setDepositAmount(e.target.value)}
                                       placeholder="Amount"
-                                      className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] font-mono text-ink dark:text-paper"
+                                      className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 font-mono text-ink dark:text-paper"
                                     />
                                     <select
                                       aria-label={`Source account for ${goal.title}`}
@@ -914,7 +914,7 @@ export const PocketsView: React.FC = () => {
                                           setDepositToAccountId('');
                                         }
                                       }}
-                                      className="px-2 py-1.5 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                                      className="px-2 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                                     >
                                       {activeAccounts.map((acc) => (
                                         <option key={acc.id} value={acc.id}>
@@ -928,7 +928,7 @@ export const PocketsView: React.FC = () => {
                                       aria-label={`Destination pocket for ${goal.title}`}
                                       value={depositToAccountId}
                                       onChange={(e) => setDepositToAccountId(e.target.value)}
-                                      className="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                                      className="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                                     >
                                       <option value="">Set aside in Goal Vault (deduct from account)</option>
                                       {transferTargets.map((acc) => (
@@ -945,7 +945,7 @@ export const PocketsView: React.FC = () => {
                                       value={depositNotes}
                                       onChange={(e) => setDepositNotes(e.target.value)}
                                       placeholder="Optional notes"
-                                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                                     />
                                     <button
                                       type="submit"
@@ -1033,7 +1033,7 @@ export const PocketsView: React.FC = () => {
                         value={newPledgeTitle}
                         onChange={(e) => setNewPledgeTitle(e.target.value)}
                         placeholder="Pledge title (e.g. Monthly Zakat)"
-                        className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                        className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                       />
                     </div>
                     <div className="grid grid-cols-3 gap-2">
@@ -1047,7 +1047,7 @@ export const PocketsView: React.FC = () => {
                           value={newPledgeCause}
                           onChange={(e) => setNewPledgeCause(e.target.value)}
                           placeholder="Cause"
-                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         />
                       </div>
                       <div>
@@ -1061,7 +1061,7 @@ export const PocketsView: React.FC = () => {
                           value={newPledgeAmount}
                           onChange={(e) => setNewPledgeAmount(e.target.value)}
                           placeholder="Target"
-                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] font-mono text-ink dark:text-paper"
+                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 font-mono text-ink dark:text-paper"
                         />
                       </div>
                       <div>
@@ -1072,7 +1072,7 @@ export const PocketsView: React.FC = () => {
                           id="new-pledge-currency"
                           value={newPledgeCurrency}
                           onChange={(e) => setNewPledgeCurrency(e.target.value as CurrencyCode)}
-                          className="w-full px-2 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                          className="w-full px-2 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         >
                           <option value="KRW">KRW</option>
                           <option value="USD">USD</option>
@@ -1091,7 +1091,7 @@ export const PocketsView: React.FC = () => {
                           type="date"
                           value={newPledgeDueDate}
                           onChange={(e) => setNewPledgeDueDate(e.target.value)}
-                          className="px-3 py-1.5 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                          className="px-3 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         />
                       </div>
                       <div className="flex items-center gap-2">
@@ -1235,12 +1235,12 @@ export const PocketsView: React.FC = () => {
                                       value={fulfillAmount}
                                       onChange={(e) => setFulfillAmount(e.target.value)}
                                       placeholder="Amount"
-                                      className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] font-mono text-ink dark:text-paper"
+                                      className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 font-mono text-ink dark:text-paper"
                                     />
                                     <select
                                       value={fulfillAccountId}
                                       onChange={(e) => setFulfillAccountId(e.target.value)}
-                                      className="px-2 py-1.5 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                                      className="px-2 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                                     >
                                       {activeAccounts.map((acc) => (
                                         <option key={acc.id} value={acc.id}>
@@ -1255,7 +1255,7 @@ export const PocketsView: React.FC = () => {
                                       value={fulfillNotes}
                                       onChange={(e) => setFulfillNotes(e.target.value)}
                                       placeholder="Optional notes"
-                                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper"
+                                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                                     />
                                     <button
                                       type="submit"

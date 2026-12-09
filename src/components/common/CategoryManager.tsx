@@ -101,7 +101,7 @@ export const CategoryManager: React.FC = () => {
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
                         aria-label={`New name for ${cat.name}`}
-                        className="flex-1 min-w-0 min-h-[36px] px-2.5 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-xs focus:border-night dark:focus:border-lime"
+                        className="flex-1 min-w-0 min-h-[36px] px-2.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-xs focus:border-night dark:focus:border-lime"
                       />
                       <button type="submit" aria-label="Save name" className="w-9 h-9 rounded-lg bg-night dark:bg-lime text-white dark:text-ink flex items-center justify-center">
                         <Check className="w-4 h-4" />
@@ -170,13 +170,13 @@ export const CategoryManager: React.FC = () => {
             placeholder="New category name"
             aria-label="New category name"
             maxLength={60}
-            className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs focus:border-night dark:focus:border-lime"
+            className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs focus:border-night dark:focus:border-lime"
           />
           <select
             value={newType}
             onChange={(e) => setNewType(e.target.value as 'expense' | 'income')}
             aria-label="Category type"
-            className="min-h-[40px] px-2 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs font-semibold"
+            className="min-h-[40px] px-2 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs font-semibold"
           >
             <option value="expense">Expense</option>
             <option value="income">Income</option>

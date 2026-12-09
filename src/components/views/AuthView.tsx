@@ -258,7 +258,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       placeholder="Full name"
                       value={displayName}
                       onChange={(e) => setDisplayName(e.target.value)}
-                      className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper placeholder:text-sage-500 dark:placeholder:text-sage-400 focus:border-night dark:focus:border-lime"
+                      className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs text-ink dark:text-paper placeholder:text-sage-500 dark:placeholder:text-sage-400 focus:border-night dark:focus:border-lime"
                     />
                   </div>
                 )}
@@ -272,7 +272,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     placeholder="name@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper placeholder:text-sage-500 dark:placeholder:text-sage-400 focus:border-night dark:focus:border-lime"
+                    className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs text-ink dark:text-paper placeholder:text-sage-500 dark:placeholder:text-sage-400 focus:border-night dark:focus:border-lime"
                   />
                 </div>
 
@@ -291,7 +291,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                       }
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper placeholder:text-sage-500 dark:placeholder:text-sage-400 focus:border-night dark:focus:border-lime"
+                      className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs text-ink dark:text-paper placeholder:text-sage-500 dark:placeholder:text-sage-400 focus:border-night dark:focus:border-lime"
                     />
                   </div>
                 )}

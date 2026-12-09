@@ -315,7 +315,7 @@ export const AuthModal: React.FC = () => {
                     placeholder="Full name"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper focus:border-night dark:focus:border-lime"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs text-ink dark:text-paper focus:border-night dark:focus:border-lime"
                   />
                 </div>
               )}
@@ -329,7 +329,7 @@ export const AuthModal: React.FC = () => {
                   placeholder="name@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper focus:border-night dark:focus:border-lime"
+                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs text-ink dark:text-paper focus:border-night dark:focus:border-lime"
                 />
               </div>
 
@@ -348,7 +348,7 @@ export const AuthModal: React.FC = () => {
                     }
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper focus:border-night dark:focus:border-lime"
+                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs text-ink dark:text-paper focus:border-night dark:focus:border-lime"
                   />
                 </div>
               )}

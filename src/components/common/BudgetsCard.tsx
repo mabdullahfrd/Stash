@@ -94,7 +94,7 @@ export const BudgetsCard: React.FC = () => {
               value={newCategoryId}
               onChange={(e) => setNewCategoryId(e.target.value)}
               aria-label="Budget category"
-              className="flex-1 min-w-[140px] min-h-[36px] px-2 rounded-md bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-xs font-medium"
+              className="flex-1 min-w-[140px] min-h-[36px] px-2 rounded-md bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-xs font-medium"
             >
               {available.map((c) => (
                 <option key={c.id} value={c.id}>

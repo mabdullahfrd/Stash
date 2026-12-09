@@ -981,7 +981,7 @@ export const ScannerView: React.FC = () => {
                             onChange={(e) =>
                               updateEntryType(entry.id, e.target.value as 'expense' | 'income')
                             }
-                            className="px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-[11px] font-medium text-ink dark:text-paper"
+                            className="px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-[11px] font-medium text-ink dark:text-paper"
                           >
                             <option value="expense">Expense</option>
                             <option value="income">Income</option>
@@ -991,7 +991,7 @@ export const ScannerView: React.FC = () => {
                             aria-label={`Category for ${entry.merchant}`}
                             value={entry.categoryId}
                             onChange={(e) => updateEntryCategory(entry.id, e.target.value)}
-                            className="basis-full sm:basis-0 flex-1 min-w-0 px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-[11px] font-medium text-ink dark:text-paper"
+                            className="basis-full sm:basis-0 flex-1 min-w-0 px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-[11px] font-medium text-ink dark:text-paper"
                           >
                             {categories
                               .filter((c) => c.type === entry.type)
@@ -1179,7 +1179,7 @@ export const ScannerView: React.FC = () => {
                     value={merchant}
                     onChange={(e) => setMerchant(e.target.value)}
                     placeholder="e.g. Emart Everyday"
-                    className="w-full font-bold text-sm text-ink dark:text-paper bg-transparent border-b border-dashed border-black/15 dark:border-white/15 py-0.5 mt-0.5"
+                    className="w-full font-bold text-sm text-ink dark:text-paper bg-transparent border-b border-dashed border-field-edge dark:border-sage-500 py-0.5 mt-0.5"
                   />
                 </div>
 
@@ -1283,7 +1283,7 @@ export const ScannerView: React.FC = () => {
                           }
                         }}
                         placeholder="Item (e.g. Eggs, Coffee, Subway)"
-                        className="sm:col-span-6 px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper"
+                        className="sm:col-span-6 px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-xs text-ink dark:text-paper"
                       />
                       <input
                         aria-label="Item price"
@@ -1292,7 +1292,7 @@ export const ScannerView: React.FC = () => {
                         value={newItemPrice}
                         onChange={(e) => setNewItemPrice(e.target.value)}
                         placeholder="Amount"
-                        className="sm:col-span-3 px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-xs font-mono text-ink dark:text-paper"
+                        className="sm:col-span-3 px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-xs font-mono text-ink dark:text-paper"
                       />
                       <button
                         type="button"
@@ -1310,7 +1310,7 @@ export const ScannerView: React.FC = () => {
                         id="new-item-category"
                         value={newItemCategory}
                         onChange={(e) => setNewItemCategory(e.target.value)}
-                        className="px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] text-[11px] font-medium text-ink dark:text-paper"
+                        className="px-2 py-1 min-h-[36px] rounded-md bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-[11px] font-medium text-ink dark:text-paper"
                       >
                         {categories
                           .filter((c) => c.type === 'expense')

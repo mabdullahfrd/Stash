@@ -43,7 +43,7 @@ export const InlineAmountInput: React.FC<{
   return (
     <span
       className={`inline-flex items-center gap-0.5 rounded-md border px-1.5 min-h-[36px] bg-white dark:bg-night-card focus-within:border-night dark:focus-within:border-lime ${
-        invalid ? 'border-rose-400 dark:border-rose-500' : 'border-black/[0.08] dark:border-white/[0.1]'
+        invalid ? 'border-rose-400 dark:border-rose-500' : 'border-field-edge dark:border-sage-500'
       } ${className}`}
     >
       <span className="font-mono text-[11px] text-sage-500 dark:text-sage-400">

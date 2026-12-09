@@ -127,7 +127,7 @@ export const ActivityView: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search merchants, notes, or receipt items..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] text-xs text-ink dark:text-paper placeholder-sage-500 dark:placeholder-sage-400 focus:border-night dark:focus:border-lime"
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-xs text-ink dark:text-paper placeholder-sage-500 dark:placeholder-sage-400 focus:border-night dark:focus:border-lime"
           />
         </div>
 

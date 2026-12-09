@@ -408,7 +408,7 @@ export const TransactionModal: React.FC = () => {
                 onChange={(e) => setAmount(cleanAmountText(e.target.value, amountAllowsDecimals))}
                 placeholder="0"
                 autoFocus
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper font-mono text-2xl font-bold tabular-nums focus:border-night dark:focus:border-lime"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper font-mono text-2xl font-bold tabular-nums focus:border-night dark:focus:border-lime"
               />
             </div>
 
@@ -416,7 +416,7 @@ export const TransactionModal: React.FC = () => {
               aria-label="Transaction currency"
               value={currency}
               onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-              className="py-3.5 px-3 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper font-semibold text-xs"
+              className="py-3.5 px-3 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper font-semibold text-xs"
             >
               {(['KRW', 'USD', 'EUR', 'PKR'] as CurrencyCode[]).map((curr) => (
                 <option key={curr} value={curr}>
@@ -451,7 +451,7 @@ export const TransactionModal: React.FC = () => {
                   }
                 }}
                 placeholder="e.g. Eggs, Coffee, Subway, Zakat..."
-                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper text-xs focus:border-night dark:focus:border-lime"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper text-xs focus:border-night dark:focus:border-lime"
               />
             </div>
 
@@ -464,7 +464,7 @@ export const TransactionModal: React.FC = () => {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper text-xs focus:border-night dark:focus:border-lime"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper text-xs focus:border-night dark:focus:border-lime"
               />
             </div>
           </div>
@@ -624,7 +624,7 @@ export const TransactionModal: React.FC = () => {
                     setToAccountId(e.target.value);
                     setToAmountEdited(false);
                   }}
-                  className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper text-xs font-medium"
+                  className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper text-xs font-medium"
                 >
                   {selectableAccounts
                     .filter((a) => a.id !== accountId)
@@ -667,7 +667,7 @@ export const TransactionModal: React.FC = () => {
                         setToAmount(cleanAmountText(e.target.value, destAllowsDecimals));
                       }}
                       placeholder={defaultConvertedToAmount > 0 ? defaultConvertedToAmount.toString() : '0'}
-                      className="w-full pl-8 pr-3 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-ink dark:text-paper font-mono font-semibold text-xs tabular-nums focus:border-night dark:focus:border-lime"
+                      className="w-full pl-8 pr-3 py-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper font-mono font-semibold text-xs tabular-nums focus:border-night dark:focus:border-lime"
                     />
                   </div>
                 </div>

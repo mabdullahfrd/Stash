@@ -513,7 +513,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 value={deletePassword}
                 onChange={(e) => setDeletePassword(e.target.value)}
                 placeholder="Your current password"
-                className="w-full px-3 py-2 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.08] dark:border-white/[0.1] text-xs text-ink dark:text-paper"
+                className="w-full px-3 py-2 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs text-ink dark:text-paper"
               />
             </div>
           )}
