@@ -45,7 +45,7 @@ test('Respects word boundaries and specificity rules for Chocolate bar, Apple Mu
   assert.equal(appleMusic.name, 'Subscriptions');
 
   const cafeteria = categorizeItemOrUncategorized('Campus Cafeteria Lunch', INITIAL_CATEGORIES, 'expense');
-  assert.equal(cafeteria.name, 'Dining & Takeout');
+  assert.equal(cafeteria.name, 'Campus Cafeteria (학식)');
 
   const smartStore = categorizeItemOrUncategorized('Smart Store', INITIAL_CATEGORIES, 'expense');
   assert.equal(smartStore.name, 'Uncategorized');
@@ -87,4 +87,29 @@ test('Returns null for empty or unknown text without forcing category changes', 
   assert.equal(inferCategoryForItem('', INITIAL_CATEGORIES, 'expense'), null);
   assert.equal(inferCategoryForItem('a', INITIAL_CATEGORIES, 'expense'), null);
   assert.equal(inferCategoryForItem('Miscellaneous Item XYZ', INITIAL_CATEGORIES, 'expense'), null);
+});
+
+test('Student-life categories: tuition, dorm, convenience store, printing, courses, clubs, insurance, visa, remittance, part-time', () => {
+  const cases: Array<[string, 'expense' | 'income', string]> = [
+    ['2학기 등록금', 'expense', 'cat-tuition'],
+    ['Dormitory fee spring semester', 'expense', 'cat-dorm'],
+    ['고시원 월세', 'expense', 'cat-dorm'],
+    ['학생식당 점심', 'expense', 'cat-cafeteria'],
+    ['GS25 편의점 결제', 'expense', 'cat-convenience'],
+    ['GS25 삼각김밥', 'expense', 'cat-dining'],
+    ['CU', 'expense', 'cat-convenience'],
+    ['도서관 복사 제본', 'expense', 'cat-printing'],
+    ['TOPIK 응시료', 'expense', 'cat-courses'],
+    ['동아리 회비', 'expense', 'cat-clubs'],
+    ['국민건강보험 11월', 'expense', 'cat-insurance'],
+    ['출입국 외국인등록 수수료', 'expense', 'cat-visa'],
+    ['SentBe 해외송금', 'expense', 'cat-remittance'],
+    ['편의점 알바 급여', 'income', 'cat-parttime'],
+  ];
+  for (const [text, type, expected] of cases) {
+    assert.equal(categorizeItemOrUncategorized(text, INITIAL_CATEGORIES, type).id, expected, text);
+  }
+  // The broad rules still work for everyday items
+  assert.equal(categorizeItemOrUncategorized('Grade-A Eggs', INITIAL_CATEGORIES, 'expense').id, 'cat-groceries');
+  assert.equal(categorizeItemOrUncategorized('Kyobo textbook', INITIAL_CATEGORIES, 'expense').id, 'cat-study');
 });

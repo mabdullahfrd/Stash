@@ -224,12 +224,21 @@ Allowed category names:
 - "Ice Cream" (ice cream, gelato, bingsu, popsicles, soft serve, Baskin Robbins)
 - "Treats & Snacks" (cookies, chocolate, cake, macarons, donuts, pastries, candy, chips)
 - "Dining & Takeout" (meals, restaurant food, delivery, takeout)
+- "Campus Cafeteria (학식)" (university cafeteria, student restaurant, 학식, 학생식당)
+- "Convenience (편의점)" (CU, GS25, 7-Eleven, emart24 purchases when the item type is unclear)
 - "Study & Uni Gear" (stationery, books, notebooks, campus supplies)
+- "Tuition & Fees (등록금)" (tuition, semester or application fees)
+- "Printing & Copies" (printing, photocopies, binding, 복사, 제본)
+- "Courses & Exams" (어학당, Korean classes, TOPIK, IELTS, TOEIC exam fees)
+- "Clubs & MT (동아리)" (club dues, student council, MT trips, 회비)
 - "Transit & Metro" (subway, bus, taxi, T-money)
 - "Travel & Flights" (flights, hotels, KTX, airport rail, travel)
 - "Bills & Rent" (utilities, phone, internet, rent)
+- "Dorm & Housing (기숙사)" (dormitory, gosiwon, share house)
 - "Subscriptions" (software, music, streaming, memberships)
 - "Health" (pharmacy, clinic, medicine, doctor)
+- "Health Insurance (NHIS)" (national health insurance, 건강보험)
+- "Visa & ARC (외국인등록)" (visa, alien registration card, immigration office fees)
 - "Fitness & Sports" (gym, pilates, sports, workout gear)
 - "Beauty & Personal Care" (Olive Young, skincare, cosmetics, salon)
 - "Entertainment & Events" (movies, concerts, tickets, events)
@@ -237,6 +246,7 @@ Allowed category names:
 - "Tech & Software" (electronics, chargers, laptops, apps)
 - "Household & Laundry" (detergent, tissue, cleaning, home items)
 - "Gifts & Occasions" (gifts, flowers, presents)
+- "Sending Money Home" (international remittance, 해외송금)
 - "Savings & Goals" (savings transfers or goal deposits)
 - "Charity & Giving" (donations, zakat, charity)
 - "Uncategorized" (anything else)`;
@@ -345,8 +355,8 @@ Rules:
 - Amounts in banking apps may look like "-4,500원" or "4,500원 출금" (expense) or "+120,000원" or "입금" (income). Return "amount" as a positive number and set "type" to "expense" or "income".
 - Parse dates into YYYY-MM-DD (assume year ${today.slice(0, 4)} if month/day like "11.14" or "11월 14일" is shown; fallback to ${today} if no date appears).
 - Assign "category" from:
-  Expense: "Groceries (Eggs, Bread, Milk)", "Coffee", "Drinks & Beverages", "Ice Cream", "Treats & Snacks", "Dining & Takeout", "Study & Uni Gear", "Transit & Metro", "Travel & Flights", "Bills & Rent", "Subscriptions", "Health", "Fitness & Sports", "Beauty & Personal Care", "Entertainment & Events", "Shopping", "Tech & Software", "Household & Laundry", "Gifts & Occasions", "Savings & Goals", "Charity & Giving", "Uncategorized".
-  Income: "Work Placement & Salary", "Tutoring & Campus Job", "Allowance & Inflow", "Freelance & Side Gig", "Scholarship & Grants", "Interest & Dividends", "Refunds & Cashback", "Uncategorized".
+  Expense: "Groceries (Eggs, Bread, Milk)", "Coffee", "Drinks & Beverages", "Ice Cream", "Treats & Snacks", "Dining & Takeout", "Campus Cafeteria (학식)", "Convenience (편의점)", "Study & Uni Gear", "Tuition & Fees (등록금)", "Printing & Copies", "Courses & Exams", "Clubs & MT (동아리)", "Transit & Metro", "Travel & Flights", "Bills & Rent", "Dorm & Housing (기숙사)", "Subscriptions", "Health", "Health Insurance (NHIS)", "Visa & ARC (외국인등록)", "Fitness & Sports", "Beauty & Personal Care", "Entertainment & Events", "Shopping", "Tech & Software", "Household & Laundry", "Gifts & Occasions", "Sending Money Home", "Savings & Goals", "Charity & Giving", "Uncategorized".
+  Income: "Work Placement & Salary", "Tutoring & Campus Job", "Allowance & Inflow", "Freelance & Side Gig", "Scholarship & Grants", "Interest & Dividends", "Refunds & Cashback", "Part-time Job (알바)", "Uncategorized".
 - Primary currency fallback: ${targetCurrency}. Optional user hint: ${bankHint}.`;
 
     const response = await ai.models.generateContent({
