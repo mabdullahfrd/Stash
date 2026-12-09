@@ -142,17 +142,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
           {/* Header */}
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h3 id={titleId} className="text-base font-bold text-[#111315] dark:text-[#F4F5F0]">
+              <h2 id={titleId} className="text-base font-bold text-ink dark:text-paper">
                 Settings
-              </h3>
-              <p className="text-xs text-[#6B7268] dark:text-[#8E9689]">
+              </h2>
+              <p className="text-xs text-sage-500 dark:text-sage-400">
                 Currency, cloud account, and appearance
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-[#F4F5F0] dark:bg-white/[0.06] flex items-center justify-center text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition"
+              className="w-8 h-8 rounded-full bg-paper dark:bg-white/[0.06] flex items-center justify-center text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition"
               aria-label="Close"
             >
               <X className="w-4 h-4" />
@@ -162,48 +162,47 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
           <div className="space-y-5">
             {/* Cloud Account */}
             <div>
-              <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6B7268] dark:text-[#8E9689] mb-2">
-                Account & Sync
-              </span>
+              <h3 className="block text-[13px] font-semibold text-ink dark:text-paper mb-2">
+                Account & sync
+              </h3>
               <button
                 type="button"
                 onClick={() => {
                   onClose();
                   openAuthModal();
                 }}
-                className="w-full text-left p-3.5 rounded-2xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between hover:border-black/15 dark:hover:border-white/15 transition"
+                className="w-full text-left p-3.5 rounded-2xl bg-paper dark:bg-night-deep border border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between hover:border-black/15 dark:hover:border-white/15 transition"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-[#141617] dark:bg-[#C8EC45] flex items-center justify-center text-[#C8EC45] dark:text-[#111315] shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-night dark:bg-lime flex items-center justify-center text-lime dark:text-ink shrink-0">
                     {user ? <ShieldCheck className="w-4 h-4" /> : <User className="w-4 h-4" />}
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] truncate">
+                      <span className="text-xs font-semibold text-ink dark:text-paper truncate">
                         {user ? user.displayName || user.email : 'Sign In / Connect Account'}
                       </span>
-                      <span
-                        className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                          isOnline ? 'bg-emerald-500' : 'bg-amber-500'
-                        }`}
-                      />
                     </div>
-                    <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
-                      {user ? 'Real-time cloud sync active' : 'Sync data across devices'}
+                    <p className="text-[11px] text-sage-500 dark:text-sage-400">
+                      {!isOnline
+                        ? 'Offline. Changes sync when you reconnect.'
+                        : user
+                          ? 'Real-time cloud sync active'
+                          : 'Sync data across devices'}
                     </p>
                   </div>
                 </div>
-                <ChevronRight className="w-4 h-4 text-[#8E9689] shrink-0" />
+                <ChevronRight className="w-4 h-4 text-sage-500 dark:text-sage-400 shrink-0" />
               </button>
             </div>
 
             {/* Primary Currency & Live Rates */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7268] dark:text-[#8E9689]">
-                  Primary Currency
-                </span>
-                <span className="text-[11px] font-mono font-semibold text-[#111315] dark:text-[#C8EC45]">
+                <h3 className="text-[13px] font-semibold text-ink dark:text-paper">
+                  Primary currency
+                </h3>
+                <span className="text-[11px] font-mono font-semibold text-ink dark:text-lime">
                   {activeCurrency} ({CURRENCY_REGISTRY[activeCurrency].symbol})
                 </span>
               </div>
@@ -218,27 +217,27 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                       type="button"
                       className={`p-3 rounded-xl border text-left transition flex items-center justify-between ${
                         isSelected
-                          ? 'bg-[#F9FAF6] dark:bg-[#1E231C] border-[#141617] dark:border-[#C8EC45]'
-                          : 'bg-[#F4F5F0] dark:bg-[#0D0F0C] border-black/[0.06] dark:border-white/[0.06]'
+                          ? 'bg-paper-soft dark:bg-night-raised border-night dark:border-lime'
+                          : 'bg-paper dark:bg-night-deep border-black/[0.06] dark:border-white/[0.06]'
                       }`}
                     >
                       <div>
-                        <span className="font-semibold text-xs text-[#111315] dark:text-[#F4F5F0] block">
+                        <span className="font-semibold text-xs text-ink dark:text-paper block">
                           {meta.symbol} {code}
                         </span>
-                        <span className="text-[10px] text-[#6B7268] dark:text-[#8E9689] block truncate">
+                        <span className="text-[10px] text-sage-500 dark:text-sage-400 block truncate">
                           {meta.name}
                         </span>
                       </div>
                       {isSelected && (
-                        <Check className="w-3.5 h-3.5 text-[#141617] dark:text-[#C8EC45] shrink-0" />
+                        <Check className="w-3.5 h-3.5 text-night dark:text-lime shrink-0" />
                       )}
                     </button>
                   );
                 })}
               </div>
 
-              <div className="mt-2 flex items-center justify-between px-1 text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+              <div className="mt-2 flex items-center justify-between px-1 text-[11px] text-sage-500 dark:text-sage-400">
                 <span>
                   {ratesSource === 'live'
                     ? `Rates updated ${formattedRateDate}`
@@ -248,7 +247,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   type="button"
                   disabled={isRefreshingRates}
                   onClick={() => void refreshExchangeRates()}
-                  className="inline-flex items-center gap-1 font-semibold text-[#111315] dark:text-[#C8EC45] hover:underline disabled:opacity-50"
+                  className="inline-flex items-center gap-1 font-semibold text-ink dark:text-lime hover:underline disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3 h-3 ${isRefreshingRates ? 'animate-spin' : ''}`} />
                   <span>{isRefreshingRates ? 'Updating...' : 'Refresh rates'}</span>
@@ -262,9 +261,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             {/* Appearance & Sound */}
             <div className="space-y-3">
               <div>
-                <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6B7268] dark:text-[#8E9689] mb-2">
+                <h3 className="block text-[13px] font-semibold text-ink dark:text-paper mb-2">
                   Appearance
-                </span>
+                </h3>
                 <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Appearance">
                   {(
                     [
@@ -283,8 +282,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                         onClick={() => setThemePreference(id)}
                         className={`min-h-[40px] py-2.5 px-2 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                           active
-                            ? 'bg-[#141617] text-white border-[#141617] dark:bg-[#C8EC45] dark:text-[#111315] dark:border-[#C8EC45]'
-                            : 'bg-[#F4F5F0] dark:bg-[#0D0F0C] border-black/[0.06] dark:border-white/[0.06] text-[#5E655A] dark:text-[#A4AC9E]'
+                            ? 'bg-night text-white border-night dark:bg-lime dark:text-ink dark:border-lime'
+                            : 'bg-paper dark:bg-night-deep border-black/[0.06] dark:border-white/[0.06] text-sage-600 dark:text-sage-300'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -294,7 +293,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   })}
                 </div>
                 {themePreference === 'system' && (
-                  <p className="mt-1.5 text-[10px] text-[#6B7268] dark:text-[#8E9689]">
+                  <p className="mt-1.5 text-[10px] text-sage-500 dark:text-sage-400">
                     Following your device — currently {theme}.
                   </p>
                 )}
@@ -305,21 +304,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 role="switch"
                 aria-checked={soundEffectsEnabled}
                 onClick={() => setSoundEffectsEnabled(!soundEffectsEnabled)}
-                className="w-full p-3 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between text-xs transition"
+                className="w-full p-3 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between text-xs transition"
               >
-                <span className="flex items-center gap-2.5 font-semibold text-[#111315] dark:text-[#F4F5F0]">
+                <span className="flex items-center gap-2.5 font-semibold text-ink dark:text-paper">
                   {soundEffectsEnabled ? (
-                    <Volume2 className="w-4 h-4 text-[#141617] dark:text-[#C8EC45]" />
+                    <Volume2 className="w-4 h-4 text-night dark:text-lime" />
                   ) : (
-                    <VolumeX className="w-4 h-4 text-[#8E9689]" />
+                    <VolumeX className="w-4 h-4 text-sage-500 dark:text-sage-400" />
                   )}
                   <span>Sound effects</span>
                 </span>
                 <span
                   className={`px-2 py-0.5 rounded-md text-[10px] font-semibold ${
                     soundEffectsEnabled
-                      ? 'bg-[#C8EC45] text-[#111315]'
-                      : 'bg-black/[0.06] dark:bg-white/[0.08] text-[#6B7268] dark:text-[#8E9689]'
+                      ? 'bg-lime text-ink'
+                      : 'bg-black/[0.06] dark:bg-white/[0.08] text-sage-500 dark:text-sage-400'
                   }`}
                 >
                   {soundEffectsEnabled ? 'On' : 'Off'}
@@ -331,12 +330,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             <div className="pt-3 border-t border-black/[0.06] dark:border-white/[0.07] space-y-2">
               <PWAInstallButton variant="card" />
 
-              <div className="p-3 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between gap-3">
+              <div className="p-3 rounded-xl bg-paper dark:bg-night-deep border border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <span className="block text-xs font-semibold text-[#111315] dark:text-[#F4F5F0]">
+                  <span className="block text-xs font-semibold text-ink dark:text-paper">
                     App Updates
                   </span>
-                  <span className="block text-[11px] text-[#6B7268] dark:text-[#8E9689] truncate">
+                  <span className="block text-[11px] text-sage-500 dark:text-sage-400 truncate">
                     {updateStatus === 'checking'
                       ? 'Checking for updates…'
                       : updateStatus === 'updating'
@@ -358,7 +357,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   onClick={() =>
                     void (updateStatus === 'ready' ? applyUpdate() : checkForUpdates())
                   }
-                  className="shrink-0 px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.08] border border-black/[0.07] dark:border-white/[0.08] hover:border-black/15 dark:hover:border-white/20 text-[11px] font-semibold text-[#111315] dark:text-[#F4F5F0] flex items-center gap-1.5 transition disabled:opacity-50"
+                  className="shrink-0 px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.08] border border-black/[0.07] dark:border-white/[0.08] hover:border-black/15 dark:hover:border-white/20 text-[11px] font-semibold text-ink dark:text-paper flex items-center gap-1.5 transition disabled:opacity-50"
                 >
                   <RefreshCw
                     className={`w-3 h-3 ${
@@ -381,7 +380,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 <button
                   type="button"
                   onClick={exportTransactionsCSV}
-                  className="py-2.5 px-3 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] flex items-center justify-center gap-1.5 transition"
+                  className="py-2.5 px-3 rounded-xl bg-paper dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-ink dark:text-paper flex items-center justify-center gap-1.5 transition"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Export CSV
@@ -389,7 +388,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 <button
                   type="button"
                   onClick={exportDataJSON}
-                  className="py-2.5 px-3 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] flex items-center justify-center gap-1.5 transition"
+                  className="py-2.5 px-3 rounded-xl bg-paper dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-ink dark:text-paper flex items-center justify-center gap-1.5 transition"
                 >
                   <Download className="w-3.5 h-3.5" />
                   Backup JSON
@@ -399,7 +398,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="w-full py-2.5 px-3 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] flex items-center justify-center gap-1.5 transition"
+                className="w-full py-2.5 px-3 rounded-xl bg-paper dark:bg-white/[0.05] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-ink dark:text-paper flex items-center justify-center gap-1.5 transition"
               >
                 <Upload className="w-3.5 h-3.5" />
                 Restore from JSON
@@ -417,7 +416,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                   className={`p-2.5 rounded-xl text-[11px] flex items-start gap-2 border ${
                     restoreFeedback.type === 'error'
                       ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900/40 text-rose-600 dark:text-rose-400'
-                      : 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/40 text-emerald-700 dark:text-[#C8EC45]'
+                      : 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900/40 text-emerald-700 dark:text-lime'
                   }`}
                 >
                   <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
@@ -456,7 +455,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                     await resetToDefaultData();
                     onClose();
                   }}
-                  className="w-full py-2.5 px-3 rounded-xl border border-black/[0.07] dark:border-white/[0.08] hover:bg-black/[0.02] dark:hover:bg-white/[0.04] text-xs font-medium text-[#6B7268] dark:text-[#8E9689] flex items-center justify-center gap-1.5 transition"
+                  className="w-full py-2.5 px-3 rounded-xl border border-black/[0.07] dark:border-white/[0.08] hover:bg-black/[0.02] dark:hover:bg-white/[0.04] text-xs font-medium text-sage-500 dark:text-sage-400 flex items-center justify-center gap-1.5 transition"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Reset Demo Data (KRW)
@@ -504,7 +503,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
             <div>
               <label
                 htmlFor="delete-account-password"
-                className="block text-[11px] font-medium text-[#5E655A] dark:text-[#A4AC9E] mb-1"
+                className="block text-[11px] font-medium text-sage-600 dark:text-sage-300 mb-1"
               >
                 Enter your password to confirm deletion
               </label>
@@ -514,7 +513,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose })
                 value={deletePassword}
                 onChange={(e) => setDeletePassword(e.target.value)}
                 placeholder="Your current password"
-                className="w-full px-3 py-2 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-xs text-[#111315] dark:text-[#F4F5F0]"
+                className="w-full px-3 py-2 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs text-ink dark:text-paper"
               />
             </div>
           )}

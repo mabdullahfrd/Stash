@@ -13,17 +13,17 @@ export const TabBar: React.FC = () => {
   return (
     <nav
       aria-label="Primary Navigation"
-      className="w-full select-none"
+      className="w-full select-none surface-dark"
     >
-      <div className="flex items-center justify-between px-2.5 py-2 rounded-full bg-[#141617] dark:bg-[#1B1F19] border border-white/[0.08] shadow-[0_14px_34px_rgba(0,0,0,0.22)]">
+      <div className="flex items-center justify-between px-2.5 py-2 rounded-full bg-night dark:bg-night-bar border border-white/[0.08] shadow-[0_14px_34px_rgba(0,0,0,0.22)]">
         {/* Tab 1: Spending */}
         <button
           type="button"
           onClick={() => setActiveTab('pockets')}
           className={`flex-1 flex flex-col items-center justify-center py-1.5 rounded-full transition-colors ${
             activeTab === 'pockets'
-              ? 'text-[#C8EC45]'
-              : 'text-[#8E9689] hover:text-white'
+              ? 'text-lime'
+              : 'text-sage-400 hover:text-white'
           }`}
           aria-label="Spending"
           aria-current={activeTab === 'pockets' ? 'page' : undefined}
@@ -40,8 +40,8 @@ export const TabBar: React.FC = () => {
           onClick={() => setActiveTab('scanner')}
           className={`flex-1 flex flex-col items-center justify-center py-1.5 rounded-full transition-colors ${
             activeTab === 'scanner'
-              ? 'text-[#C8EC45]'
-              : 'text-[#8E9689] hover:text-white'
+              ? 'text-lime'
+              : 'text-sage-400 hover:text-white'
           }`}
           aria-label="Import"
           aria-current={activeTab === 'scanner' ? 'page' : undefined}
@@ -57,7 +57,7 @@ export const TabBar: React.FC = () => {
           <button
             type="button"
             onClick={() => openTransactionModal()}
-            className="w-11 h-11 rounded-full bg-[#C8EC45] hover:bg-[#B8DE35] text-[#111315] flex items-center justify-center transition-transform active:scale-95"
+            className="w-11 h-11 rounded-full bg-lime hover:bg-lime-press text-ink flex items-center justify-center transition-transform active:scale-95"
             aria-label="Add Transaction"
             title="Add Transaction"
           >
@@ -71,8 +71,8 @@ export const TabBar: React.FC = () => {
           onClick={() => setActiveTab('activity')}
           className={`flex-1 flex flex-col items-center justify-center py-1.5 rounded-full transition-colors ${
             activeTab === 'activity'
-              ? 'text-[#C8EC45]'
-              : 'text-[#8E9689] hover:text-white'
+              ? 'text-lime'
+              : 'text-sage-400 hover:text-white'
           }`}
           aria-label="Activity"
           aria-current={activeTab === 'activity' ? 'page' : undefined}

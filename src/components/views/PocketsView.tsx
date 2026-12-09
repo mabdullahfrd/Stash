@@ -177,6 +177,7 @@ export const PocketsView: React.FC = () => {
   return (
     <div className="flex-1 flex flex-col">
       <MinimalHeader />
+      <h1 className="sr-only">Spending</h1>
 
       <div className="px-4 sm:px-6 pt-2 space-y-5">
         {/* Clean Minimal Segment Switcher */}
@@ -184,27 +185,29 @@ export const PocketsView: React.FC = () => {
           <div className="inline-flex p-1 rounded-xl bg-black/[0.05] dark:bg-white/[0.06] border border-black/[0.04] dark:border-white/[0.05]">
             <button
               onClick={() => setViewMode('overview')}
+              aria-pressed={viewMode === 'overview'}
               className={`min-h-[40px] px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
                 viewMode === 'overview'
-                  ? 'bg-white dark:bg-[#1E221C] text-[#111315] dark:text-[#F4F5F0] shadow-xs'
-                  : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                  ? 'bg-white dark:bg-night-raised text-ink dark:text-paper shadow-xs'
+                  : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
               }`}
             >
               Overview
             </button>
             <button
               onClick={() => setViewMode('analytics')}
+              aria-pressed={viewMode === 'analytics'}
               className={`min-h-[40px] px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
                 viewMode === 'analytics'
-                  ? 'bg-white dark:bg-[#1E221C] text-[#111315] dark:text-[#F4F5F0] shadow-xs'
-                  : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                  ? 'bg-white dark:bg-night-raised text-ink dark:text-paper shadow-xs'
+                  : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
               }`}
             >
               Statistics
             </button>
           </div>
 
-          <span className="text-[11px] font-medium text-[#6B7268] dark:text-[#8E9689] hidden sm:inline">
+          <span className="text-[11px] font-medium text-sage-500 dark:text-sage-400 hidden sm:inline">
             Tap any amount to convert currency
           </span>
         </div>
@@ -212,9 +215,9 @@ export const PocketsView: React.FC = () => {
         {viewMode === 'overview' ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
             {/* LEFT COLUMN: Hero Balance + Quick Actions + Bank Accounts */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 space-y-5 lg:sticky lg:top-4">
               {/* Matte Obsidian Hero Balance Card */}
-              <div className="rounded-[28px] bg-[#141617] dark:bg-[#171A15] text-white p-6 border border-white/[0.08]">
+              <div className="surface-dark rounded-[28px] bg-night dark:bg-night-hero text-white p-6 border border-white/[0.08]">
                 <p className="text-sm text-white/65">
                   Total balance
                   {activeAccounts.length > 0 && (
@@ -239,7 +242,7 @@ export const PocketsView: React.FC = () => {
                     </div>
                     <div>
                       <dt className="text-xs text-white/55">Came in</dt>
-                      <dd className="mt-1 text-base font-semibold font-mono tabular-nums text-[#C8EC45]">
+                      <dd className="mt-1 text-base font-semibold font-mono tabular-nums text-lime">
                         <HoldAmount amount={monthCashFlow.totalIncome} currency={activeCurrency} showSign />
                       </dd>
                     </div>
@@ -253,10 +256,10 @@ export const PocketsView: React.FC = () => {
                   onClick={() => openTransactionModal({ type: 'expense' })}
                   className="flex flex-col items-center gap-2 group"
                 >
-                  <div className="w-12 h-12 rounded-full bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] flex items-center justify-center text-[#111315] dark:text-[#F4F5F0] group-hover:border-black/20 dark:group-hover:border-white/20 transition active:scale-95">
+                  <div className="w-12 h-12 rounded-full bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] flex items-center justify-center text-ink dark:text-paper group-hover:border-black/20 dark:group-hover:border-white/20 transition active:scale-95">
                     <ArrowDownRight className="w-5 h-5 stroke-[1.8]" />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#4B5248] dark:text-[#B4BCB0]">
+                  <span className="text-[11px] font-semibold text-sage-700 dark:text-sage-200">
                     Expense
                   </span>
                 </button>
@@ -265,10 +268,10 @@ export const PocketsView: React.FC = () => {
                   onClick={() => openTransactionModal({ type: 'income' })}
                   className="flex flex-col items-center gap-2 group"
                 >
-                  <div className="w-12 h-12 rounded-full bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] flex items-center justify-center text-[#111315] dark:text-[#F4F5F0] group-hover:border-black/20 dark:group-hover:border-white/20 transition active:scale-95">
+                  <div className="w-12 h-12 rounded-full bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] flex items-center justify-center text-ink dark:text-paper group-hover:border-black/20 dark:group-hover:border-white/20 transition active:scale-95">
                     <ArrowUpRight className="w-5 h-5 stroke-[1.8]" />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#4B5248] dark:text-[#B4BCB0]">
+                  <span className="text-[11px] font-semibold text-sage-700 dark:text-sage-200">
                     Inflow
                   </span>
                 </button>
@@ -277,10 +280,10 @@ export const PocketsView: React.FC = () => {
                   onClick={() => setActiveTab('scanner')}
                   className="flex flex-col items-center gap-2 group"
                 >
-                  <div className="w-12 h-12 rounded-full bg-[#C8EC45] hover:bg-[#B8DE35] flex items-center justify-center text-[#111315] transition active:scale-95">
+                  <div className="w-12 h-12 rounded-full bg-lime hover:bg-lime-press flex items-center justify-center text-ink transition active:scale-95">
                     <ScanLine className="w-5 h-5 stroke-[2]" />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#111315] dark:text-[#F4F5F0]">
+                  <span className="text-[11px] font-semibold text-ink dark:text-paper">
                     Import
                   </span>
                 </button>
@@ -289,23 +292,23 @@ export const PocketsView: React.FC = () => {
                   onClick={() => openAccountModal()}
                   className="flex flex-col items-center gap-2 group"
                 >
-                  <div className="w-12 h-12 rounded-full bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] flex items-center justify-center text-[#111315] dark:text-[#F4F5F0] group-hover:border-black/20 dark:group-hover:border-white/20 transition active:scale-95">
+                  <div className="w-12 h-12 rounded-full bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] flex items-center justify-center text-ink dark:text-paper group-hover:border-black/20 dark:group-hover:border-white/20 transition active:scale-95">
                     <Building2 className="w-5 h-5 stroke-[1.8]" />
                   </div>
-                  <span className="text-[11px] font-semibold text-[#4B5248] dark:text-[#B4BCB0]">
+                  <span className="text-[11px] font-semibold text-sage-700 dark:text-sage-200">
                     Add Bank
                   </span>
                 </button>
               </div>
 
               {/* Linked Bank Accounts */}
-              <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
+              <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <h2 className="text-[15px] font-semibold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+                    <h2 className="text-[15px] font-semibold tracking-tight text-ink dark:text-paper">
                       Bank Accounts
                     </h2>
-                    <p className="text-xs text-[#6B7268] dark:text-[#8E9689] mt-0.5">
+                    <p className="text-xs text-sage-500 dark:text-sage-400 mt-0.5">
                       {activeAccounts.length === 0
                         ? 'Link your own bank accounts to begin tracking balances and spending'
                         : 'Tap an account to see only its activity'}
@@ -314,7 +317,7 @@ export const PocketsView: React.FC = () => {
                   {activeAccounts.length > 0 && (
                     <button
                       onClick={() => openAccountModal()}
-                      className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.06] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] transition flex items-center gap-1 whitespace-nowrap shrink-0"
+                      className="min-h-[40px] px-3 py-1.5 rounded-xl bg-paper dark:bg-white/[0.06] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-ink dark:text-paper transition flex items-center gap-1 whitespace-nowrap shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5 shrink-0" />
                       <span className="whitespace-nowrap">Link Bank</span>
@@ -323,15 +326,15 @@ export const PocketsView: React.FC = () => {
                 </div>
 
                 {activeAccounts.length === 0 ? (
-                  <div className="rounded-2xl bg-[#F9FAF7] dark:bg-[#121511] border border-dashed border-black/[0.12] dark:border-white/[0.12] p-5 text-center space-y-4">
-                    <div className="w-11 h-11 rounded-2xl bg-[#141617] dark:bg-[#C8EC45] text-[#C8EC45] dark:text-[#111315] flex items-center justify-center mx-auto">
+                  <div className="rounded-2xl bg-paper-soft dark:bg-night-sunk border border-dashed border-black/[0.12] dark:border-white/[0.12] p-5 text-center space-y-4">
+                    <div className="w-11 h-11 rounded-2xl bg-night dark:bg-lime text-lime dark:text-ink flex items-center justify-center mx-auto">
                       <Building2 className="w-5 h-5 stroke-[1.8]" />
                     </div>
                     <div className="space-y-1">
-                      <h3 className="text-sm font-bold text-[#111315] dark:text-[#F4F5F0]">
+                      <h3 className="text-sm font-bold text-ink dark:text-paper">
                         Link your first bank account
                       </h3>
-                      <p className="text-xs text-[#6B7268] dark:text-[#8E9689] max-w-sm mx-auto">
+                      <p className="text-xs text-sage-500 dark:text-sage-400 max-w-sm mx-auto">
                         Your ledger starts cleanly at ₩0. Connect Hana Bank, Toss Bank, or any wallet you use.
                       </p>
                     </div>
@@ -339,7 +342,7 @@ export const PocketsView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openAccountModal('hana')}
-                        className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] hover:border-black/20 dark:hover:border-white/25 text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] flex items-center justify-center gap-2 transition"
+                        className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] hover:border-black/20 dark:hover:border-white/25 text-xs font-semibold text-ink dark:text-paper flex items-center justify-center gap-2 transition"
                       >
                         <BankLogo bank={findBankPreset('hana')} size="sm" />
                         <span>Link Hana Bank</span>
@@ -347,7 +350,7 @@ export const PocketsView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openAccountModal('toss')}
-                        className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] hover:border-black/20 dark:hover:border-white/25 text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] flex items-center justify-center gap-2 transition"
+                        className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-white dark:bg-night-card border border-black/[0.08] dark:border-white/[0.1] hover:border-black/20 dark:hover:border-white/25 text-xs font-semibold text-ink dark:text-paper flex items-center justify-center gap-2 transition"
                       >
                         <BankLogo bank={findBankPreset('toss')} size="sm" />
                         <span>Link Toss Bank</span>
@@ -355,7 +358,7 @@ export const PocketsView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openAccountModal()}
-                        className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-[#141617] hover:bg-[#23272A] dark:bg-[#C8EC45] dark:hover:bg-[#B8DE35] text-white dark:text-[#111315] text-xs font-semibold flex items-center justify-center gap-1.5 transition"
+                        className="w-full sm:w-auto min-h-[44px] px-4 py-2.5 rounded-xl bg-night hover:bg-graphite dark:bg-lime dark:hover:bg-lime-press text-white dark:text-ink text-xs font-semibold flex items-center justify-center gap-1.5 transition"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Other Bank</span>
@@ -377,20 +380,20 @@ export const PocketsView: React.FC = () => {
                           aria-pressed={isFiltered}
                           className={`flex-1 min-w-0 min-h-[60px] px-2 py-2.5 rounded-xl flex items-center gap-3 text-left transition ${
                             isFiltered
-                              ? 'bg-[#C8EC45]/25 dark:bg-[#C8EC45]/10'
+                              ? 'bg-lime/25 dark:bg-lime/10'
                               : 'hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                           }`}
                         >
                           <BankLogo bank={bankInfo} size="md" />
                           <span className="min-w-0 flex-1">
-                            <span className="block text-sm font-semibold text-[#111315] dark:text-[#F4F5F0] truncate">
+                            <span className="block text-sm font-semibold text-ink dark:text-paper truncate">
                               {acc.name}
                             </span>
-                            <span className="block text-xs text-[#6B7268] dark:text-[#8E9689] truncate">
+                            <span className="block text-xs text-sage-500 dark:text-sage-400 truncate">
                               {isFiltered ? 'Showing this account only' : acc.accountNumber || bankInfo.name}
                             </span>
                           </span>
-                          <span className="text-sm font-semibold font-mono text-[#111315] dark:text-[#F4F5F0] tabular-nums shrink-0">
+                          <span className="text-sm font-semibold font-mono text-ink dark:text-paper tabular-nums shrink-0">
                             <HoldAmount amount={balance} currency={acc.currency} interactive={false} />
                           </span>
                         </button>
@@ -399,7 +402,7 @@ export const PocketsView: React.FC = () => {
                           onClick={() => openTransactionModal({ type: 'expense', accountId: acc.id })}
                           title={`Add entry to ${acc.name}`}
                           aria-label={`Add entry to ${acc.name}`}
-                          className="w-10 h-10 rounded-xl flex items-center justify-center text-[#5E655A] dark:text-[#A4AC9E] hover:bg-[#C8EC45] hover:text-[#111315] transition shrink-0"
+                          className="w-10 h-10 rounded-xl flex items-center justify-center text-sage-600 dark:text-sage-300 hover:bg-lime hover:text-ink transition shrink-0"
                         >
                           <Plus className="w-4 h-4" />
                         </button>
@@ -410,14 +413,14 @@ export const PocketsView: React.FC = () => {
                 )}
 
                 {selectedFilteredAccount && (
-                  <div className="px-3.5 py-2.5 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.05] flex items-center justify-between gap-2 text-xs">
+                  <div className="px-3.5 py-2.5 rounded-xl bg-paper dark:bg-white/[0.05] flex items-center justify-between gap-2 text-xs">
                     <div className="flex items-center gap-2 min-w-0">
                       <BankLogo
                         bank={findBankPreset(selectedFilteredAccount.institution || selectedFilteredAccount.name)}
                         size="xs"
                       />
-                      <span className="text-[#4B5248] dark:text-[#B4BCB0] truncate">
-                        <span className="font-semibold text-[#111315] dark:text-white">
+                      <span className="text-sage-700 dark:text-sage-200 truncate">
+                        <span className="font-semibold text-ink dark:text-white">
                           {selectedFilteredAccount.name}
                         </span>
                       </span>
@@ -426,7 +429,7 @@ export const PocketsView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openTransactionModal({ type: 'expense', accountId: selectedFilteredAccount.id })}
-                        className="min-h-[36px] px-3 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-xs font-semibold flex items-center gap-1 hover:opacity-90 transition"
+                        className="min-h-[36px] px-3 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-xs font-semibold flex items-center gap-1 hover:opacity-90 transition"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add</span>
@@ -434,7 +437,7 @@ export const PocketsView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openEditAccountModal(selectedFilteredAccount)}
-                        className="w-9 h-9 rounded-lg flex items-center justify-center text-[#6B7268] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition"
+                        className="w-9 h-9 rounded-lg flex items-center justify-center text-sage-500 dark:text-sage-300 hover:text-ink dark:hover:text-white transition"
                         aria-label={`Edit ${selectedFilteredAccount.name}`}
                         title="Edit account"
                       >
@@ -448,7 +451,7 @@ export const PocketsView: React.FC = () => {
                           ).length;
                           setAccountPendingDelete({ account: selectedFilteredAccount, txCount });
                         }}
-                        className="w-9 h-9 rounded-lg flex items-center justify-center text-[#8E9689] hover:text-rose-500 transition"
+                        className="w-9 h-9 rounded-lg flex items-center justify-center text-sage-500 dark:text-sage-400 hover:text-rose-500 transition"
                         aria-label={`Remove ${selectedFilteredAccount.name}`}
                         title="Unlink account"
                       >
@@ -457,7 +460,7 @@ export const PocketsView: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setSelectedBankFilter(null)}
-                        className="min-h-[36px] px-1.5 text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white font-semibold flex items-center gap-1"
+                        className="min-h-[36px] px-1.5 text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white font-semibold flex items-center gap-1"
                       >
                         <X className="w-3.5 h-3.5" />
                         Clear
@@ -473,17 +476,17 @@ export const PocketsView: React.FC = () => {
               <ProgressCard />
 
               {/* 7-Day Spending Pace Card */}
-              <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
+              <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-medium text-[#6B7268] dark:text-[#8E9689] block">
+                    <span className="text-xs font-medium text-sage-500 dark:text-sage-400 block">
                       Spent in the last 7 days
                     </span>
-                    <div className="text-2xl font-bold font-mono tracking-tight text-[#111315] dark:text-[#F4F5F0] tabular-nums mt-0.5">
+                    <div className="text-2xl font-bold font-mono tracking-tight text-ink dark:text-paper tabular-nums mt-0.5">
                       <HoldAmount amount={weeklyChartData.total} currency={activeCurrency} />
                     </div>
                   </div>
-                  <span className="text-[11px] font-medium text-[#6B7268] dark:text-[#8E9689]">
+                  <span className="text-[11px] font-medium text-sage-500 dark:text-sage-400">
                     7-day pace
                   </span>
                 </div>
@@ -502,10 +505,10 @@ export const PocketsView: React.FC = () => {
                           <div className="w-full flex-1 flex items-end justify-center">
                             <div
                               style={{ height: `${heightPercent}%` }}
-                              className={`w-3.5 sm:w-4 rounded-full transition-all duration-300 ${
+                              className={`w-3.5 sm:w-4 rounded-full transition-colors duration-300 ${
                                 isHighlight
-                                  ? 'bg-[#C8EC45]'
-                                  : 'bg-[#141617]/15 dark:bg-white/15'
+                                  ? 'bg-lime'
+                                  : 'bg-night/15 dark:bg-white/15'
                               }`}
                               title={`${d.full}: ${formatCurrency(d.amount, activeCurrency)}`}
                             />
@@ -513,8 +516,8 @@ export const PocketsView: React.FC = () => {
                           <span
                             className={`text-[10px] font-semibold ${
                               isHighlight
-                                ? 'text-[#111315] dark:text-[#C8EC45]'
-                                : 'text-[#8E9689]'
+                                ? 'text-ink dark:text-lime'
+                                : 'text-sage-500 dark:text-sage-400'
                             }`}
                           >
                             {d.label}
@@ -524,7 +527,7 @@ export const PocketsView: React.FC = () => {
                     })}
                   </div>
 
-                  <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689] pt-3 border-t border-black/[0.05] dark:border-white/[0.06] mt-3">
+                  <p className="text-[11px] text-sage-500 dark:text-sage-400 pt-3 border-t border-black/[0.05] dark:border-white/[0.06] mt-3">
                     {weeklyChartData.highestDay.amount > 0
                       ? `Peak spending on ${weeklyChartData.highestDay.full} (${formatCurrency(weeklyChartData.highestDay.amount, activeCurrency)})`
                       : 'No expenses logged in the last 7 days.'}
@@ -535,21 +538,21 @@ export const PocketsView: React.FC = () => {
               <BudgetsCard />
 
               {/* Recent Activity Card */}
-              <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-3">
+              <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-[15px] font-semibold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+                  <h2 className="text-[15px] font-semibold tracking-tight text-ink dark:text-paper">
                     Recent Activity
                   </h2>
                   <button
                     onClick={() => setActiveTab('activity')}
-                    className="min-h-[40px] px-2 -mr-2 text-xs font-semibold text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition"
+                    className="min-h-[40px] px-2 -mr-2 text-xs font-semibold text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition"
                   >
                     See all
                   </button>
                 </div>
 
                 {recentTransactions.length === 0 ? (
-                  <p className="text-xs text-[#8E9689] py-6 text-center">
+                  <p className="text-xs text-sage-500 dark:text-sage-400 py-6 text-center">
                     {accounts.length === 0
                       ? 'No transactions yet. Link a bank account or add an entry.'
                       : selectedBankFilter
@@ -586,14 +589,14 @@ export const PocketsView: React.FC = () => {
 
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <span className="text-sm font-semibold leading-snug text-[#111315] dark:text-[#F4F5F0] line-clamp-2 break-words break-keep">
+                                <span className="text-sm font-semibold leading-snug text-ink dark:text-paper line-clamp-2 break-words break-keep">
                                   {tx.merchant || category?.name || 'Transaction'}
                                 </span>
                                 {tx.isCharity && (
-                                  <Heart className="w-3 h-3 text-[#6B7268] dark:text-[#C8EC45] shrink-0" />
+                                  <Heart className="w-3 h-3 text-sage-500 dark:text-lime shrink-0" />
                                 )}
                               </div>
-                              <div className="text-xs text-[#6B7268] dark:text-[#8E9689] truncate flex items-center gap-1.5 mt-0.5">
+                              <div className="text-xs text-sage-500 dark:text-sage-400 truncate flex items-center gap-1.5 mt-0.5">
                                 {tx.type === 'transfer' && account ? (
                                   <span className="truncate">
                                     {account.name}
@@ -611,7 +614,7 @@ export const PocketsView: React.FC = () => {
 
                           <div className="text-right shrink-0">
                             <TransactionAmount tx={tx} size="md" />
-                            <span className="block text-xs text-[#6B7268] dark:text-[#8E9689] mt-0.5">
+                            <span className="block text-xs text-sage-500 dark:text-sage-400 mt-0.5">
                               {formatRelativeShortDate(tx.date)}
                             </span>
                           </div>
@@ -623,16 +626,16 @@ export const PocketsView: React.FC = () => {
               </div>
 
               {/* Savings Goals Card */}
-              <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
+              <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <PiggyBank className="w-4 h-4 text-[#141617] dark:text-[#C8EC45] shrink-0" />
-                      <h2 className="text-[15px] font-semibold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+                      <PiggyBank className="w-4 h-4 text-night dark:text-lime shrink-0" />
+                      <h2 className="text-[15px] font-semibold tracking-tight text-ink dark:text-paper">
                         Savings Goals
                       </h2>
                     </div>
-                    <p className="text-xs text-[#6B7268] dark:text-[#8E9689] mt-0.5 truncate">
+                    <p className="text-xs text-sage-500 dark:text-sage-400 mt-0.5 truncate">
                       {savingsGoals.length > 0
                         ? `${formatCurrency(savingsStats.totalSaved, activeCurrency)} / ${formatCurrency(savingsStats.totalTarget, activeCurrency)} (${savingsStats.progressPercent}%)`
                         : 'Build reserves for tuition, travel, or emergencies'}
@@ -649,7 +652,7 @@ export const PocketsView: React.FC = () => {
                       setNewGoalError('');
                       setIsNewGoalOpen((v) => !v);
                     }}
-                    className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.06] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] transition flex items-center gap-1 shrink-0"
+                    className="min-h-[40px] px-3 py-1.5 rounded-xl bg-paper dark:bg-white/[0.06] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-ink dark:text-paper transition flex items-center gap-1 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>New Goal</span>
@@ -678,7 +681,7 @@ export const PocketsView: React.FC = () => {
                       });
                       setIsNewGoalOpen(false);
                     }}
-                    className="p-3.5 rounded-2xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.06] dark:border-white/[0.08] space-y-2.5 text-xs"
+                    className="p-3.5 rounded-2xl bg-paper dark:bg-night-deep border border-black/[0.06] dark:border-white/[0.08] space-y-2.5 text-xs"
                   >
                     {newGoalError && (
                       <p className="text-[11px] text-rose-600 dark:text-rose-400 font-medium">
@@ -695,7 +698,7 @@ export const PocketsView: React.FC = () => {
                         value={newGoalTitle}
                         onChange={(e) => setNewGoalTitle(e.target.value)}
                         placeholder="Goal title (e.g. Emergency Buffer)"
-                        className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                        className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                       />
                     </div>
                     <div className="grid grid-cols-3 gap-2">
@@ -709,7 +712,7 @@ export const PocketsView: React.FC = () => {
                           value={newGoalCategory}
                           onChange={(e) => setNewGoalCategory(e.target.value)}
                           placeholder="Category"
-                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         />
                       </div>
                       <div>
@@ -723,7 +726,7 @@ export const PocketsView: React.FC = () => {
                           value={newGoalAmount}
                           onChange={(e) => setNewGoalAmount(e.target.value)}
                           placeholder="Target"
-                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] font-mono text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 font-mono text-ink dark:text-paper"
                         />
                       </div>
                       <div>
@@ -734,7 +737,7 @@ export const PocketsView: React.FC = () => {
                           id="new-goal-currency"
                           value={newGoalCurrency}
                           onChange={(e) => setNewGoalCurrency(e.target.value as CurrencyCode)}
-                          className="w-full px-2 py-2 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                          className="w-full px-2 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         >
                           <option value="KRW">KRW</option>
                           <option value="USD">USD</option>
@@ -753,20 +756,20 @@ export const PocketsView: React.FC = () => {
                           type="date"
                           value={newGoalTargetDate}
                           onChange={(e) => setNewGoalTargetDate(e.target.value)}
-                          className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                          className="px-3 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         />
                       </div>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => setIsNewGoalOpen(false)}
-                          className="px-3 py-1.5 rounded-lg text-[#6B7268] dark:text-[#8E9689] font-medium"
+                          className="px-3 py-1.5 rounded-lg text-sage-500 dark:text-sage-400 font-medium"
                         >
                           Cancel
                         </button>
                         <button
                           type="submit"
-                          className="px-3.5 py-1.5 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] font-semibold"
+                          className="px-3.5 py-1.5 rounded-lg bg-night dark:bg-lime text-white dark:text-ink font-semibold"
                         >
                           Save Goal
                         </button>
@@ -776,7 +779,7 @@ export const PocketsView: React.FC = () => {
                 )}
 
                 {savingsGoals.length === 0 ? (
-                  <p className="text-xs text-[#8E9689] py-4 text-center">
+                  <p className="text-xs text-sage-500 dark:text-sage-400 py-4 text-center">
                     No savings goals yet. Create one to track your savings milestones.
                   </p>
                 ) : (
@@ -802,14 +805,14 @@ export const PocketsView: React.FC = () => {
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <span className="text-sm font-semibold text-[#111315] dark:text-[#F4F5F0] truncate">
+                                <span className="text-sm font-semibold text-ink dark:text-paper truncate">
                                   {goal.title}
                                 </span>
                                 {isCompleted && (
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-[#C8EC45] shrink-0" />
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-lime shrink-0" />
                                 )}
                               </div>
-                              <span className="text-xs text-[#6B7268] dark:text-[#8E9689]">
+                              <span className="text-xs text-sage-500 dark:text-sage-400">
                                 {goal.category}
                                 <DeadlineLabel date={goal.targetDate} prefix="Target" isComplete={isCompleted} />
                               </span>
@@ -826,7 +829,7 @@ export const PocketsView: React.FC = () => {
                                   setDepositNotes('');
                                   setDepositError('');
                                 }}
-                                className="min-h-[36px] px-3 py-1 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-[11px] font-semibold"
+                                className="min-h-[36px] px-3 py-1 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-[11px] font-semibold"
                               >
                                 {isCompleted ? 'Add More' : 'Add Savings'}
                               </button>
@@ -834,7 +837,7 @@ export const PocketsView: React.FC = () => {
                                 type="button"
                                 onClick={() => setGoalPendingDelete(goal)}
                                 aria-label={`Delete ${goal.title}`}
-                                className="w-9 h-9 ml-1 -mr-1.5 rounded-lg flex items-center justify-center text-[#8E9689] hover:text-rose-500 transition"
+                                className="w-9 h-9 ml-1 -mr-1.5 rounded-lg flex items-center justify-center text-sage-500 dark:text-sage-400 hover:text-rose-500 transition"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -843,17 +846,17 @@ export const PocketsView: React.FC = () => {
 
                           <div className="space-y-1">
                             <div className="flex items-center justify-between text-xs font-mono tabular-nums">
-                              <span className="text-[#6B7268] dark:text-[#8E9689]">
+                              <span className="text-sage-500 dark:text-sage-400">
                                 {formatCurrency(goal.savedAmount, goal.currency)} /{' '}
                                 {formatCurrency(goal.targetAmount, goal.currency)}
                               </span>
-                              <span className="font-semibold text-[#111315] dark:text-[#F4F5F0]">
+                              <span className="font-semibold text-ink dark:text-paper">
                                 {pct}%
                               </span>
                             </div>
                             <div className="h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
                               <div
-                                className="h-full rounded-full bg-[#C8EC45] transition-all duration-300"
+                                className="h-full rounded-full bg-lime"
                                 style={{ width: `${Math.max(goal.savedAmount > 0 ? 4 : 0, pct)}%` }}
                               />
                             </div>
@@ -886,7 +889,7 @@ export const PocketsView: React.FC = () => {
                                 </p>
                               )}
                               {activeAccounts.length === 0 ? (
-                                <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                                <p className="text-[11px] text-sage-500 dark:text-sage-400">
                                   Link a bank account first to add savings toward this goal.
                                 </p>
                               ) : (
@@ -899,7 +902,7 @@ export const PocketsView: React.FC = () => {
                                       value={depositAmount}
                                       onChange={(e) => setDepositAmount(e.target.value)}
                                       placeholder="Amount"
-                                      className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] font-mono text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                                      className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 font-mono text-ink dark:text-paper"
                                     />
                                     <select
                                       aria-label={`Source account for ${goal.title}`}
@@ -911,7 +914,7 @@ export const PocketsView: React.FC = () => {
                                           setDepositToAccountId('');
                                         }
                                       }}
-                                      className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                                      className="px-2 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                                     >
                                       {activeAccounts.map((acc) => (
                                         <option key={acc.id} value={acc.id}>
@@ -925,7 +928,7 @@ export const PocketsView: React.FC = () => {
                                       aria-label={`Destination pocket for ${goal.title}`}
                                       value={depositToAccountId}
                                       onChange={(e) => setDepositToAccountId(e.target.value)}
-                                      className="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                                      className="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                                     >
                                       <option value="">Set aside in Goal Vault (deduct from account)</option>
                                       {transferTargets.map((acc) => (
@@ -942,11 +945,11 @@ export const PocketsView: React.FC = () => {
                                       value={depositNotes}
                                       onChange={(e) => setDepositNotes(e.target.value)}
                                       placeholder="Optional notes"
-                                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                                     />
                                     <button
                                       type="submit"
-                                      className="px-3 py-1.5 rounded-lg bg-[#C8EC45] text-[#111315] font-semibold shrink-0"
+                                      className="px-3 py-1.5 rounded-lg bg-lime text-ink font-semibold shrink-0"
                                     >
                                       Confirm
                                     </button>
@@ -963,13 +966,13 @@ export const PocketsView: React.FC = () => {
               </div>
 
               {/* Charity Pledges Card */}
-              <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
+              <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <h2 className="text-[15px] font-semibold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+                    <h2 className="text-[15px] font-semibold tracking-tight text-ink dark:text-paper">
                       Charity Pledges
                     </h2>
-                    <p className="text-xs text-[#6B7268] dark:text-[#8E9689] mt-0.5">
+                    <p className="text-xs text-sage-500 dark:text-sage-400 mt-0.5">
                       Track Zakat, Sadaqah, and giving goals
                     </p>
                   </div>
@@ -984,7 +987,7 @@ export const PocketsView: React.FC = () => {
                       setNewPledgeError('');
                       setIsNewPledgeOpen((v) => !v);
                     }}
-                    className="min-h-[40px] px-3 py-1.5 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.06] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] transition flex items-center gap-1 shrink-0"
+                    className="min-h-[40px] px-3 py-1.5 rounded-xl bg-paper dark:bg-white/[0.06] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-xs font-semibold text-ink dark:text-paper transition flex items-center gap-1 shrink-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>New Pledge</span>
@@ -1013,7 +1016,7 @@ export const PocketsView: React.FC = () => {
                       });
                       setIsNewPledgeOpen(false);
                     }}
-                    className="p-3.5 rounded-2xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.06] dark:border-white/[0.08] space-y-2.5 text-xs"
+                    className="p-3.5 rounded-2xl bg-paper dark:bg-night-deep border border-black/[0.06] dark:border-white/[0.08] space-y-2.5 text-xs"
                   >
                     {newPledgeError && (
                       <p className="text-[11px] text-rose-600 dark:text-rose-400 font-medium">
@@ -1030,7 +1033,7 @@ export const PocketsView: React.FC = () => {
                         value={newPledgeTitle}
                         onChange={(e) => setNewPledgeTitle(e.target.value)}
                         placeholder="Pledge title (e.g. Monthly Zakat)"
-                        className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                        className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                       />
                     </div>
                     <div className="grid grid-cols-3 gap-2">
@@ -1044,7 +1047,7 @@ export const PocketsView: React.FC = () => {
                           value={newPledgeCause}
                           onChange={(e) => setNewPledgeCause(e.target.value)}
                           placeholder="Cause"
-                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         />
                       </div>
                       <div>
@@ -1058,7 +1061,7 @@ export const PocketsView: React.FC = () => {
                           value={newPledgeAmount}
                           onChange={(e) => setNewPledgeAmount(e.target.value)}
                           placeholder="Target"
-                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] font-mono text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                          className="w-full px-3 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 font-mono text-ink dark:text-paper"
                         />
                       </div>
                       <div>
@@ -1069,7 +1072,7 @@ export const PocketsView: React.FC = () => {
                           id="new-pledge-currency"
                           value={newPledgeCurrency}
                           onChange={(e) => setNewPledgeCurrency(e.target.value as CurrencyCode)}
-                          className="w-full px-2 py-2 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                          className="w-full px-2 py-2 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         >
                           <option value="KRW">KRW</option>
                           <option value="USD">USD</option>
@@ -1088,20 +1091,20 @@ export const PocketsView: React.FC = () => {
                           type="date"
                           value={newPledgeDueDate}
                           onChange={(e) => setNewPledgeDueDate(e.target.value)}
-                          className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                          className="px-3 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                         />
                       </div>
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => setIsNewPledgeOpen(false)}
-                          className="px-3 py-1.5 rounded-lg text-[#6B7268] dark:text-[#8E9689] font-medium"
+                          className="px-3 py-1.5 rounded-lg text-sage-500 dark:text-sage-400 font-medium"
                         >
                           Cancel
                         </button>
                         <button
                           type="submit"
-                          className="px-3.5 py-1.5 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] font-semibold"
+                          className="px-3.5 py-1.5 rounded-lg bg-night dark:bg-lime text-white dark:text-ink font-semibold"
                         >
                           Save Pledge
                         </button>
@@ -1111,7 +1114,7 @@ export const PocketsView: React.FC = () => {
                 )}
 
                 {charityPledges.length === 0 ? (
-                  <p className="text-xs text-[#8E9689] py-4 text-center">
+                  <p className="text-xs text-sage-500 dark:text-sage-400 py-4 text-center">
                     No charity pledges yet. Create one to track giving progress.
                   </p>
                 ) : (
@@ -1136,14 +1139,14 @@ export const PocketsView: React.FC = () => {
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <span className="text-sm font-semibold text-[#111315] dark:text-[#F4F5F0] truncate">
+                                <span className="text-sm font-semibold text-ink dark:text-paper truncate">
                                   {pledge.title}
                                 </span>
                                 {isFulfilled && (
-                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-[#C8EC45] shrink-0" />
+                                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-lime shrink-0" />
                                 )}
                               </div>
-                              <span className="text-xs text-[#6B7268] dark:text-[#8E9689]">
+                              <span className="text-xs text-sage-500 dark:text-sage-400">
                                 {pledge.cause}
                                 <DeadlineLabel date={pledge.dueDate} prefix="Due" isComplete={isFulfilled} />
                               </span>
@@ -1160,7 +1163,7 @@ export const PocketsView: React.FC = () => {
                                     setFulfillNotes('');
                                     setFulfillError('');
                                   }}
-                                  className="min-h-[36px] px-3 py-1 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-[11px] font-semibold"
+                                  className="min-h-[36px] px-3 py-1 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-[11px] font-semibold"
                                 >
                                   Fulfill
                                 </button>
@@ -1169,7 +1172,7 @@ export const PocketsView: React.FC = () => {
                                 type="button"
                                 onClick={() => setPledgePendingDelete(pledge)}
                                 aria-label={`Delete ${pledge.title}`}
-                                className="w-9 h-9 ml-1 -mr-1.5 rounded-lg flex items-center justify-center text-[#8E9689] hover:text-rose-500 transition"
+                                className="w-9 h-9 ml-1 -mr-1.5 rounded-lg flex items-center justify-center text-sage-500 dark:text-sage-400 hover:text-rose-500 transition"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -1178,17 +1181,17 @@ export const PocketsView: React.FC = () => {
 
                           <div className="space-y-1">
                             <div className="flex items-center justify-between text-xs font-mono tabular-nums">
-                              <span className="text-[#6B7268] dark:text-[#8E9689]">
+                              <span className="text-sage-500 dark:text-sage-400">
                                 {formatCurrency(pledge.fulfilledAmount, pledge.currency)} /{' '}
                                 {formatCurrency(pledge.pledgedAmount, pledge.currency)}
                               </span>
-                              <span className="font-semibold text-[#111315] dark:text-[#F4F5F0]">
+                              <span className="font-semibold text-ink dark:text-paper">
                                 {pct}%
                               </span>
                             </div>
                             <div className="h-1.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
                               <div
-                                className="h-full rounded-full bg-[#C8EC45]"
+                                className="h-full rounded-full bg-lime"
                                 style={{ width: `${Math.max(4, pct)}%` }}
                               />
                             </div>
@@ -1220,7 +1223,7 @@ export const PocketsView: React.FC = () => {
                                 </p>
                               )}
                               {activeAccounts.length === 0 ? (
-                                <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                                <p className="text-[11px] text-sage-500 dark:text-sage-400">
                                   Link a bank account first to fulfill this pledge.
                                 </p>
                               ) : (
@@ -1232,12 +1235,12 @@ export const PocketsView: React.FC = () => {
                                       value={fulfillAmount}
                                       onChange={(e) => setFulfillAmount(e.target.value)}
                                       placeholder="Amount"
-                                      className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] font-mono text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                                      className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 font-mono text-ink dark:text-paper"
                                     />
                                     <select
                                       value={fulfillAccountId}
                                       onChange={(e) => setFulfillAccountId(e.target.value)}
-                                      className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                                      className="px-2 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                                     >
                                       {activeAccounts.map((acc) => (
                                         <option key={acc.id} value={acc.id}>
@@ -1252,11 +1255,11 @@ export const PocketsView: React.FC = () => {
                                       value={fulfillNotes}
                                       onChange={(e) => setFulfillNotes(e.target.value)}
                                       placeholder="Optional notes"
-                                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] focus:outline-none"
+                                      className="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-ink dark:text-paper"
                                     />
                                     <button
                                       type="submit"
-                                      className="px-3 py-1.5 rounded-lg bg-[#C8EC45] text-[#111315] font-semibold shrink-0"
+                                      className="px-3 py-1.5 rounded-lg bg-lime text-ink font-semibold shrink-0"
                                     >
                                       Confirm
                                     </button>
@@ -1290,10 +1293,11 @@ export const PocketsView: React.FC = () => {
                     key={t.id}
                     type="button"
                     onClick={() => setTimeRange(t.id)}
+                    aria-pressed={timeRange === t.id}
                     className={`min-h-[36px] px-3 py-1 rounded-lg text-[11px] font-semibold transition ${
                       timeRange === t.id
-                        ? 'bg-white dark:bg-[#1E221C] text-[#111315] dark:text-[#F4F5F0] shadow-xs'
-                        : 'text-[#6B7268] dark:text-[#8E9689] hover:text-[#111315] dark:hover:text-white'
+                        ? 'bg-white dark:bg-night-raised text-ink dark:text-paper shadow-xs'
+                        : 'text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white'
                     }`}
                   >
                     {t.label}
@@ -1305,10 +1309,11 @@ export const PocketsView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setAnalyticsBankFilter(null)}
+                  aria-pressed={!analyticsBankFilter}
                   className={`min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition ${
                     analyticsBankFilter === null
-                      ? 'bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] border-transparent'
-                      : 'bg-white dark:bg-[#161915] border-black/[0.07] dark:border-white/[0.08] text-[#5E655A] dark:text-[#A4AC9E]'
+                      ? 'bg-night dark:bg-lime text-white dark:text-ink border-transparent'
+                      : 'bg-white dark:bg-night-card border-black/[0.07] dark:border-white/[0.08] text-sage-600 dark:text-sage-300'
                   }`}
                 >
                   All Banks
@@ -1321,10 +1326,11 @@ export const PocketsView: React.FC = () => {
                       key={acc.id}
                       type="button"
                       onClick={() => setAnalyticsBankFilter(active ? null : acc.id)}
+                      aria-pressed={active}
                       className={`min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition flex items-center gap-1.5 ${
                         active
-                          ? 'bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] border-transparent'
-                          : 'bg-white dark:bg-[#161915] border-black/[0.07] dark:border-white/[0.08] text-[#5E655A] dark:text-[#A4AC9E]'
+                          ? 'bg-night dark:bg-lime text-white dark:text-ink border-transparent'
+                          : 'bg-white dark:bg-night-card border-black/[0.07] dark:border-white/[0.08] text-sage-600 dark:text-sage-300'
                       }`}
                     >
                       <BankLogo bank={bankPreset} size="xs" />
@@ -1337,27 +1343,27 @@ export const PocketsView: React.FC = () => {
 
             {/* 2-Column Lime & Obsidian Summary Bento */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="rounded-[24px] bg-[#C8EC45] text-[#111315] p-6 space-y-3">
+              <div className="rounded-[24px] bg-lime text-ink p-6 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#111315]/70">
+                  <span className="text-xs font-semibold text-ink/70">
                     Total Inflow · {timeRangeLabel}
                   </span>
-                  <ArrowUpRight className="w-4 h-4 text-[#111315]" />
+                  <ArrowUpRight className="w-4 h-4 text-ink" />
                 </div>
                 <div className="text-3xl font-bold font-mono tracking-tight tabular-nums">
                   <HoldAmount amount={rangeCashFlow.totalIncome} currency={activeCurrency} showSign />
                 </div>
-                <p className="text-xs font-medium text-[#111315]/75">
+                <p className="text-xs font-medium text-ink/75">
                   Savings rate {rangeCashFlow.savingsRatePercent}% · Net {formatCurrency(rangeCashFlow.netFlow, activeCurrency)}
                 </p>
               </div>
 
-              <div className="rounded-[24px] bg-[#141617] dark:bg-[#171A15] text-white p-6 border border-white/[0.08] space-y-3">
+              <div className="rounded-[24px] bg-night dark:bg-night-hero text-white p-6 border border-white/[0.08] space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-white/60">
                     Filtered Item Spend
                   </span>
-                  <ArrowDownRight className="w-4 h-4 text-[#C8EC45]" />
+                  <ArrowDownRight className="w-4 h-4 text-lime" />
                 </div>
                 <div className="text-3xl font-bold font-mono tracking-tight tabular-nums">
                   <HoldAmount amount={itemAnalytics.totalSpent} currency={activeCurrency} prefix="-" />
@@ -1369,17 +1375,17 @@ export const PocketsView: React.FC = () => {
             </div>
 
             {/* Spending by Item Type (Granular Item Breakdown) */}
-            <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
+            <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-[15px] font-semibold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+                  <h3 className="text-[15px] font-semibold tracking-tight text-ink dark:text-paper">
                     Spending by Item Type
                   </h3>
-                  <p className="text-xs text-[#6B7268] dark:text-[#8E9689] mt-0.5">
+                  <p className="text-xs text-sage-500 dark:text-sage-400 mt-0.5">
                     Exact spend, frequency, and average cost per item type across receipts & bank logs
                   </p>
                 </div>
-                <span className="text-[11px] font-mono font-semibold text-[#5E655A] dark:text-[#A4AC9E]">
+                <span className="text-[11px] font-mono font-semibold text-sage-600 dark:text-sage-300">
                   {filteredItemGroups.length} item types
                 </span>
               </div>
@@ -1390,10 +1396,11 @@ export const PocketsView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedItemCategoryFilter(null)}
+                    aria-pressed={selectedItemCategoryFilter === null}
                     className={`min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
                       selectedItemCategoryFilter === null
-                        ? 'bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315]'
-                        : 'bg-[#F4F5F0] dark:bg-white/[0.06] text-[#5E655A] dark:text-[#A4AC9E]'
+                        ? 'bg-night dark:bg-lime text-white dark:text-ink'
+                        : 'bg-paper dark:bg-white/[0.06] text-sage-600 dark:text-sage-300'
                     }`}
                   >
                     All Items
@@ -1407,10 +1414,11 @@ export const PocketsView: React.FC = () => {
                           selectedItemCategoryFilter === cat.categoryId ? null : cat.categoryId
                         )
                       }
+                      aria-pressed={selectedItemCategoryFilter === cat.categoryId}
                       className={`min-h-[36px] px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${
                         selectedItemCategoryFilter === cat.categoryId
-                          ? 'bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315]'
-                          : 'bg-[#F4F5F0] dark:bg-white/[0.06] text-[#5E655A] dark:text-[#A4AC9E]'
+                          ? 'bg-night dark:bg-lime text-white dark:text-ink'
+                          : 'bg-paper dark:bg-white/[0.06] text-sage-600 dark:text-sage-300'
                       }`}
                     >
                       {cat.categoryName} ({cat.sharePercent}%)
@@ -1420,7 +1428,7 @@ export const PocketsView: React.FC = () => {
               )}
 
               {filteredItemGroups.length === 0 ? (
-                <p className="text-xs text-[#8E9689] py-6 text-center">
+                <p className="text-xs text-sage-500 dark:text-sage-400 py-6 text-center">
                   No spending items recorded for this filter.
                 </p>
               ) : (
@@ -1446,14 +1454,14 @@ export const PocketsView: React.FC = () => {
                             />
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
-                                <span className="text-sm font-semibold text-[#111315] dark:text-[#F4F5F0] truncate">
+                                <span className="text-sm font-semibold text-ink dark:text-paper truncate">
                                   {item.itemName}
                                 </span>
-                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-[#F4F5F0] dark:bg-white/[0.06] text-[#5E655A] dark:text-[#B4BCB0] shrink-0">
+                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-md bg-paper dark:bg-white/[0.06] text-sage-600 dark:text-sage-200 shrink-0">
                                   {item.count}×
                                 </span>
                               </div>
-                              <div className="text-[10px] text-[#6B7268] dark:text-[#8E9689] truncate mt-0.5">
+                              <div className="text-[10px] text-sage-500 dark:text-sage-400 truncate mt-0.5">
                                 {item.categoryName}
                                 {bankNames ? ` · ${bankNames}` : ''}
                                 {` · avg ${formatCurrency(item.avgAmount, activeCurrency)}`}
@@ -1462,10 +1470,10 @@ export const PocketsView: React.FC = () => {
                           </div>
 
                           <div className="text-right shrink-0 font-mono tabular-nums">
-                            <span className="text-xs font-bold text-[#111315] dark:text-[#F4F5F0] block">
+                            <span className="text-xs font-bold text-ink dark:text-paper block">
                               <HoldAmount amount={item.amount} currency={activeCurrency} />
                             </span>
-                            <span className="text-xs text-[#6B7268] dark:text-[#8E9689]">
+                            <span className="text-xs text-sage-500 dark:text-sage-400">
                               {item.sharePercent}% of spend
                             </span>
                           </div>
@@ -1473,7 +1481,7 @@ export const PocketsView: React.FC = () => {
 
                         <div className="h-1.5 w-full rounded-full bg-black/[0.05] dark:bg-white/[0.07] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-[#141617] dark:bg-[#C8EC45] transition-all duration-300"
+                            className="h-full rounded-full bg-night dark:bg-lime"
                             style={{ width: `${Math.max(4, item.sharePercent)}%` }}
                           />
                         </div>
@@ -1486,18 +1494,18 @@ export const PocketsView: React.FC = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {/* Spending by Bank Account */}
-              <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
+              <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-[15px] font-semibold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+                  <h3 className="text-[15px] font-semibold tracking-tight text-ink dark:text-paper">
                     Cash Flow by Bank
                   </h3>
-                  <span className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                  <span className="text-[11px] text-sage-500 dark:text-sage-400">
                     {activeAccounts.length} linked
                   </span>
                 </div>
 
                 {bankActivity.length === 0 ? (
-                  <p className="text-xs text-[#8E9689] py-6 text-center">
+                  <p className="text-xs text-sage-500 dark:text-sage-400 py-6 text-center">
                     Link a bank account to view per-bank cash flow.
                   </p>
                 ) : (
@@ -1510,20 +1518,20 @@ export const PocketsView: React.FC = () => {
                       <div className="flex items-center gap-3 min-w-0">
                         <BankLogo bank={b.bankPreset} size="md" />
                         <div className="min-w-0">
-                          <span className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] block truncate">
+                          <span className="text-xs font-semibold text-ink dark:text-paper block truncate">
                             {b.account.name}
                           </span>
-                          <span className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                          <span className="text-[11px] text-sage-500 dark:text-sage-400">
                             {b.txCount} transactions
                           </span>
                         </div>
                       </div>
 
                       <div className="text-right shrink-0 font-mono tabular-nums">
-                        <span className="text-xs font-bold text-[#111315] dark:text-[#F4F5F0] block">
+                        <span className="text-xs font-bold text-ink dark:text-paper block">
                           -{formatCurrency(b.spent, activeCurrency)}
                         </span>
-                        <span className="text-[10px] font-medium text-emerald-700 dark:text-[#C8EC45]">
+                        <span className="text-[10px] font-medium text-emerald-700 dark:text-lime">
                           +{formatCurrency(b.inflow, activeCurrency)}
                         </span>
                       </div>
@@ -1534,18 +1542,18 @@ export const PocketsView: React.FC = () => {
               </div>
 
               {/* Item-Weighted Spending by Category */}
-              <div className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
+              <div className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-[15px] font-semibold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+                  <h3 className="text-[15px] font-semibold tracking-tight text-ink dark:text-paper">
                     Categories (Item-Weighted)
                   </h3>
-                  <span className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                  <span className="text-[11px] text-sage-500 dark:text-sage-400">
                     Share of spending
                   </span>
                 </div>
 
                 {itemAnalytics.categoryBreakdowns.length === 0 ? (
-                  <p className="text-xs text-[#8E9689] py-6 text-center">
+                  <p className="text-xs text-sage-500 dark:text-sage-400 py-6 text-center">
                     No category expenses yet.
                   </p>
                 ) : (
@@ -1561,22 +1569,22 @@ export const PocketsView: React.FC = () => {
                               isCharity={Boolean(item.category?.isCharity)}
                               size="sm"
                             />
-                            <span className="font-medium text-[#111315] dark:text-[#F4F5F0] truncate">
+                            <span className="font-medium text-ink dark:text-paper truncate">
                               {item.categoryName}
                             </span>
                           </div>
                           <div className="flex items-center gap-2 font-mono tabular-nums shrink-0">
-                            <span className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+                            <span className="text-[11px] text-sage-500 dark:text-sage-400">
                               {item.sharePercent}%
                             </span>
-                            <span className="font-semibold text-[#111315] dark:text-[#F4F5F0]">
+                            <span className="font-semibold text-ink dark:text-paper">
                               {formatCurrency(item.totalAmount, activeCurrency)}
                             </span>
                           </div>
                         </div>
                         <div className="h-1.5 w-full rounded-full bg-black/[0.05] dark:bg-white/[0.07] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-[#141617] dark:bg-[#C8EC45]"
+                            className="h-full rounded-full bg-night dark:bg-lime"
                             style={{ width: `${Math.max(4, item.sharePercent)}%` }}
                           />
                         </div>

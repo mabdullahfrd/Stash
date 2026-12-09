@@ -87,7 +87,7 @@ export const BankLogo: React.FC<BankLogoProps> = ({
   const renderFallbackMark = () => {
     if (bank.id === 'cash') {
       return (
-        <svg width={iconPx} height={iconPx} viewBox="0 0 24 24" fill="none">
+        <svg width={iconPx} height={iconPx} viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path
             d="M5.5 7L8.5 17L12 8.5L15.5 17L18.5 7"
             stroke={bank.textColor}
@@ -102,7 +102,7 @@ export const BankLogo: React.FC<BankLogoProps> = ({
 
     if (bank.id === 'global') {
       return (
-        <svg width={iconPx} height={iconPx} viewBox="0 0 24 24" fill="none">
+        <svg width={iconPx} height={iconPx} viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <circle cx="12" cy="12" r="7.5" stroke={bank.textColor} strokeWidth="1.9" />
           <ellipse cx="12" cy="12" rx="3.4" ry="7.5" stroke={bank.textColor} strokeWidth="1.7" />
           <path d="M5 12H19" stroke={bank.textColor} strokeWidth="1.7" />
@@ -111,7 +111,7 @@ export const BankLogo: React.FC<BankLogoProps> = ({
     }
 
     return (
-      <svg width={iconPx} height={iconPx} viewBox="0 0 24 24" fill="none">
+      <svg width={iconPx} height={iconPx} viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M4.5 9.5L12 5L19.5 9.5H4.5Z" fill={bank.textColor} />
         <path
           d="M7 11.5V17M12 11.5V17M17 11.5V17M5 18.5H19"

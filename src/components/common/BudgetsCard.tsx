@@ -13,7 +13,7 @@ import { InlineAmountInput } from './InlineAmountInput';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const barClass: Record<BudgetProgress['status'], string> = {
-  ok: 'bg-[#C8EC45]',
+  ok: 'bg-lime',
   warning: 'bg-amber-400',
   over: 'bg-rose-500',
 };
@@ -65,21 +65,21 @@ export const BudgetsCard: React.FC = () => {
   return (
     <section
       aria-label="Monthly budgets"
-      className="rounded-[24px] bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4"
+      className="rounded-[24px] bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] p-5 space-y-4"
     >
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h2 className="text-[15px] font-semibold tracking-tight text-[#111315] dark:text-[#F4F5F0] flex items-center gap-1.5">
+          <h2 className="text-[15px] font-semibold tracking-tight text-ink dark:text-paper flex items-center gap-1.5">
             <Target className="w-4 h-4" />
             Monthly budgets
           </h2>
-          <p className="text-xs text-[#6B7268] dark:text-[#8E9689]">{monthName} spending against your limits</p>
+          <p className="text-xs text-sage-500 dark:text-sage-400">{monthName} spending against your limits</p>
         </div>
         {!isAdding && available.length > 0 && (
           <button
             type="button"
             onClick={startAdding}
-            className="min-h-[40px] px-3 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.06] text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] inline-flex items-center gap-1 shrink-0"
+            className="min-h-[40px] px-3 rounded-xl bg-paper dark:bg-white/[0.06] text-xs font-semibold text-ink dark:text-paper inline-flex items-center gap-1 shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             Set budget
@@ -88,13 +88,13 @@ export const BudgetsCard: React.FC = () => {
       </div>
 
       {isAdding && (
-        <form onSubmit={handleAdd} className="p-3 rounded-2xl bg-[#F4F5F0] dark:bg-[#0D0F0C] space-y-2">
+        <form onSubmit={handleAdd} className="p-3 rounded-2xl bg-paper dark:bg-night-deep space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <select
               value={newCategoryId}
               onChange={(e) => setNewCategoryId(e.target.value)}
               aria-label="Budget category"
-              className="flex-1 min-w-[140px] min-h-[36px] px-2 rounded-md bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-xs font-medium focus:outline-none"
+              className="flex-1 min-w-[140px] min-h-[36px] px-2 rounded-md bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-xs font-medium"
             >
               {available.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -114,13 +114,13 @@ export const BudgetsCard: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsAdding(false)}
-              className="min-h-[36px] px-3 rounded-lg text-xs font-semibold text-[#5E655A] dark:text-[#A4AC9E]"
+              className="min-h-[36px] px-3 rounded-lg text-xs font-semibold text-sage-600 dark:text-sage-300"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="min-h-[36px] px-3.5 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-xs font-semibold"
+              className="min-h-[36px] px-3.5 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-xs font-semibold"
             >
               Save budget
             </button>
@@ -129,7 +129,7 @@ export const BudgetsCard: React.FC = () => {
       )}
 
       {rows.length === 0 && !isAdding ? (
-        <p className="text-xs text-[#6B7268] dark:text-[#8E9689]">
+        <p className="text-xs text-sage-500 dark:text-sage-400">
           Set a monthly limit for a category — for example Coffee {formatCurrency(activeCurrency === 'KRW' ? 50000 : 40, activeCurrency)} — and see how much is left as you spend.
         </p>
       ) : (
@@ -140,7 +140,7 @@ export const BudgetsCard: React.FC = () => {
             return (
               <li key={budget.categoryId} className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold leading-snug text-[#111315] dark:text-[#F4F5F0] line-clamp-2 break-words break-keep min-w-0">
+                  <span className="text-sm font-semibold leading-snug text-ink dark:text-paper line-clamp-2 break-words break-keep min-w-0">
                     {category?.name ?? 'Removed category'}
                   </span>
                   {isEditing ? (
@@ -157,7 +157,7 @@ export const BudgetsCard: React.FC = () => {
                           if (editAmount > 0) await setBudget(budget.categoryId, editAmount, budget.currency);
                           setEditingId(null);
                         }}
-                        className="min-h-[36px] px-2.5 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-[11px] font-semibold"
+                        className="min-h-[36px] px-2.5 rounded-lg bg-night dark:bg-lime text-white dark:text-ink text-[11px] font-semibold"
                       >
                         Save
                       </button>
@@ -168,7 +168,7 @@ export const BudgetsCard: React.FC = () => {
                           setEditingId(null);
                         }}
                         aria-label={`Remove budget for ${category?.name ?? 'category'}`}
-                        className="w-9 h-9 rounded-lg text-[#8E9689] hover:text-rose-500 flex items-center justify-center"
+                        className="w-9 h-9 rounded-lg text-sage-500 dark:text-sage-400 hover:text-rose-500 flex items-center justify-center"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -181,7 +181,7 @@ export const BudgetsCard: React.FC = () => {
                             ? 'text-rose-600 dark:text-rose-400'
                             : status === 'warning'
                               ? 'text-amber-700 dark:text-amber-300'
-                              : 'text-[#111315] dark:text-[#F4F5F0]'
+                              : 'text-ink dark:text-paper'
                         }`}
                       >
                         {status === 'over'
@@ -195,7 +195,7 @@ export const BudgetsCard: React.FC = () => {
                           setEditAmount(budget.amount);
                         }}
                         aria-label={`Edit budget for ${category?.name ?? 'category'}`}
-                        className="w-9 h-9 -mr-2 rounded-lg text-[#8E9689] hover:text-[#111315] dark:hover:text-white flex items-center justify-center"
+                        className="w-9 h-9 -mr-2 rounded-lg text-sage-500 dark:text-sage-400 hover:text-ink dark:hover:text-white flex items-center justify-center"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
@@ -212,7 +212,7 @@ export const BudgetsCard: React.FC = () => {
                 >
                   <div className={`h-full rounded-full ${barClass[status]}`} style={{ width: `${Math.min(100, percent)}%` }} />
                 </div>
-                <p className="text-xs text-[#6B7268] dark:text-[#8E9689] tabular-nums">
+                <p className="text-xs text-sage-500 dark:text-sage-400 tabular-nums">
                   {formatCurrency(spent, budget.currency)} of {formatCurrency(budget.amount, budget.currency)} spent ({percent}%)
                 </p>
               </li>

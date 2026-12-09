@@ -29,7 +29,7 @@ export const LaunchSplash: React.FC<LaunchSplashProps> = ({
 
   return (
     <div
-      className="min-h-screen w-full bg-[#0D0F0C] text-[#F4F5F0] flex flex-col justify-between px-6 py-8 select-none overflow-hidden"
+      className="surface-dark min-h-screen w-full bg-night-deep text-paper flex flex-col justify-between px-6 py-8 select-none overflow-hidden"
       data-testid="launch-splash"
     >
       {/* Top quiet spacing row with skip affordance */}
@@ -37,7 +37,7 @@ export const LaunchSplash: React.FC<LaunchSplashProps> = ({
         <button
           type="button"
           onClick={onComplete}
-          className="min-h-[44px] px-4 rounded-xl text-xs font-medium text-[#8E9689] hover:text-[#F4F5F0] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5"
+          className="min-h-[44px] px-4 rounded-xl text-xs font-medium text-sage-400 hover:text-paper transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5"
         >
           <span>Skip intro</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -49,13 +49,13 @@ export const LaunchSplash: React.FC<LaunchSplashProps> = ({
         <div className="relative flex items-center justify-center anim-stash-badge">
           {/* Outer hairline geometric frame */}
           <div
-            className="absolute -inset-4 rounded-[28px] border border-[#C8EC45]/35 pointer-events-none anim-stash-ring"
+            className="absolute -inset-4 rounded-[28px] border border-lime/35 pointer-events-none anim-stash-ring"
             aria-hidden="true"
           />
 
           {/* Core Animated Stash Mark */}
           <div
-            className="w-20 h-20 rounded-[22px] bg-[#C8EC45] flex items-center justify-center shadow-[0_18px_48px_rgba(200,236,69,0.22)]"
+            className="w-20 h-20 rounded-[22px] bg-lime flex items-center justify-center shadow-[0_18px_48px_rgba(200,236,69,0.22)]"
             aria-hidden="true"
           >
             <svg
@@ -98,10 +98,10 @@ export const LaunchSplash: React.FC<LaunchSplashProps> = ({
 
         {/* Wordmark Reveal */}
         <div className="mt-7 space-y-1.5 anim-stash-wordmark">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#F4F5F0]">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-paper">
             Stash
           </h1>
-          <p className="text-xs sm:text-sm text-[#8E9689] tracking-normal">
+          <p className="text-xs sm:text-sm text-sage-400 tracking-normal">
             Korean Won Banking · Receipt Clarity
           </p>
         </div>
@@ -111,13 +111,13 @@ export const LaunchSplash: React.FC<LaunchSplashProps> = ({
           className="mt-8 w-40 h-0.5 rounded-full bg-white/[0.1] overflow-hidden"
           aria-hidden="true"
         >
-          <div className="w-full h-full bg-[#C8EC45] anim-stash-progress" />
+          <div className="w-full h-full bg-lime anim-stash-progress" />
         </div>
       </div>
 
       {/* Bottom quiet region indicator */}
       <div className="w-full max-w-5xl mx-auto text-center">
-        <p className="text-[11px] text-[#6B7268]">
+        <p className="text-[11px] text-sage-500">
           Hana Bank · Toss Bank · KRW / USD / EUR / PKR
         </p>
       </div>

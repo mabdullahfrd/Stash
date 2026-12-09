@@ -18,10 +18,10 @@ export const TransactionAmount: React.FC<{ tx: Transaction; size?: 'sm' | 'md' }
   const isTransfer = tx.type === 'transfer';
 
   const colorClass = isIncome
-    ? 'text-emerald-700 dark:text-[#C8EC45]'
+    ? 'text-emerald-700 dark:text-lime'
     : isTransfer
-      ? 'text-[#5E655A] dark:text-[#A4AC9E]'
-      : 'text-[#111315] dark:text-[#F4F5F0]';
+      ? 'text-sage-600 dark:text-sage-300'
+      : 'text-ink dark:text-paper';
 
   return (
     <span className={`${size === 'md' ? 'text-sm' : 'text-xs'} font-bold font-mono tabular-nums ${colorClass}`}>

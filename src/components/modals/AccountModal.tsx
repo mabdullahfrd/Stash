@@ -207,10 +207,10 @@ export const AccountModal: React.FC = () => {
       {/* Header */}
       <div className="px-6 pt-5 pb-3.5 flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.07] shrink-0">
         <div>
-          <h2 id={titleId} className="text-base font-bold tracking-tight text-[#111315] dark:text-[#F4F5F0]">
+          <h2 id={titleId} className="text-base font-bold tracking-tight text-ink dark:text-paper">
             {editingAccount ? 'Edit Bank Account' : 'Add Bank Account'}
           </h2>
-          <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+          <p className="text-[11px] text-sage-500 dark:text-sage-400">
             {editingAccount
               ? 'Update details or reconcile your current balance'
               : 'Link a Korean or multi-currency bank to track spending per account'}
@@ -219,7 +219,7 @@ export const AccountModal: React.FC = () => {
         <button
           type="button"
           onClick={closeAccountModal}
-          className="w-8 h-8 rounded-full bg-[#F4F5F0] dark:bg-white/[0.06] flex items-center justify-center text-[#5E655A] dark:text-[#A4AC9E] hover:text-[#111315] dark:hover:text-white transition"
+          className="w-8 h-8 rounded-full bg-paper dark:bg-white/[0.06] flex items-center justify-center text-sage-600 dark:text-sage-300 hover:text-ink dark:hover:text-white transition"
           aria-label="Close"
         >
           <X className="w-4 h-4" />
@@ -236,7 +236,7 @@ export const AccountModal: React.FC = () => {
 
           {/* Bank Presets */}
           <div className="space-y-2">
-            <label className="font-semibold text-[#111315] dark:text-[#F4F5F0] text-xs block">
+            <label className="font-semibold text-ink dark:text-paper text-xs block">
               Select Bank
             </label>
 
@@ -250,23 +250,23 @@ export const AccountModal: React.FC = () => {
                     onClick={() => handleSelectPreset(bank)}
                     className={`p-2.5 rounded-xl border text-left transition relative flex items-center gap-2.5 ${
                       isSelected
-                        ? 'bg-[#F9FAF6] dark:bg-[#1E231C] border-[#141617] dark:border-[#C8EC45]'
-                        : 'bg-[#F4F5F0] dark:bg-[#0D0F0C] border-black/[0.06] dark:border-white/[0.06] opacity-85'
+                        ? 'bg-paper-soft dark:bg-night-raised border-night dark:border-lime'
+                        : 'bg-paper dark:bg-night-deep border-black/[0.06] dark:border-white/[0.06] opacity-85'
                     }`}
                   >
                     <BankLogo bank={bank} size="md" />
 
                     <div className="min-w-0 flex-1">
-                      <span className="font-semibold text-[#111315] dark:text-[#F4F5F0] block text-[11px] truncate">
+                      <span className="font-semibold text-ink dark:text-paper block text-[11px] truncate">
                         {bank.name}
                       </span>
-                      <span className="text-[10px] text-[#6B7268] dark:text-[#8E9689] block truncate">
+                      <span className="text-[10px] text-sage-500 dark:text-sage-400 block truncate">
                         {bank.koreanName}
                       </span>
                     </div>
 
                     {isSelected && (
-                      <Check className="w-3.5 h-3.5 text-[#141617] dark:text-[#C8EC45] shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-night dark:text-lime shrink-0" />
                     )}
                   </button>
                 );
@@ -277,7 +277,7 @@ export const AccountModal: React.FC = () => {
           {/* Nickname & Digits */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label htmlFor="acc-nickname" className="font-semibold text-[#4B5248] dark:text-[#B4BCB0]">
+              <label htmlFor="acc-nickname" className="font-semibold text-sage-700 dark:text-sage-200">
                 Account Nickname
               </label>
               <input
@@ -286,12 +286,12 @@ export const AccountModal: React.FC = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Shinhan Checking"
-                className="w-full p-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] text-xs focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper text-xs focus:border-night dark:focus:border-lime"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="acc-last4" className="font-semibold text-[#4B5248] dark:text-[#B4BCB0]">
+              <label htmlFor="acc-last4" className="font-semibold text-sage-700 dark:text-sage-200">
                 Last 4 Digits
               </label>
               <input
@@ -304,17 +304,17 @@ export const AccountModal: React.FC = () => {
                 value={isCashAccount ? 'Cash' : last4Digits}
                 onChange={(e) => setLast4Digits(e.target.value.replace(/\D/g, '').slice(0, 4))}
                 placeholder="4921"
-                className="w-full p-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] font-mono text-xs focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45] disabled:opacity-60"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper font-mono text-xs focus:border-night dark:focus:border-lime disabled:opacity-60"
               />
             </div>
           </div>
 
           {/* Account Type */}
           <div className="space-y-1">
-            <span className="font-semibold text-[#4B5248] dark:text-[#B4BCB0] block">
+            <span className="font-semibold text-sage-700 dark:text-sage-200 block">
               Account Type
             </span>
-            <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C]">
+            <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-paper dark:bg-night-deep">
               {(['checking', 'savings', 'credit', 'cash'] as AccountType[]).map((t) => (
                 <button
                   key={t}
@@ -322,8 +322,8 @@ export const AccountModal: React.FC = () => {
                   onClick={() => setType(t)}
                   className={`py-2 text-[11px] font-semibold rounded-lg capitalize transition ${
                     type === t
-                      ? 'bg-white dark:bg-[#1E221C] text-[#111315] dark:text-white shadow-xs'
-                      : 'text-[#6B7268] dark:text-[#8E9689]'
+                      ? 'bg-white dark:bg-night-raised text-ink dark:text-white shadow-xs'
+                      : 'text-sage-500 dark:text-sage-400'
                   }`}
                 >
                   {t === 'checking' ? 'Checking' : t === 'savings' ? 'Vault' : t === 'credit' ? 'Credit' : 'Cash'}
@@ -335,14 +335,14 @@ export const AccountModal: React.FC = () => {
           {/* Currency & Balance */}
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label htmlFor="acc-currency" className="font-semibold text-[#4B5248] dark:text-[#B4BCB0]">
+              <label htmlFor="acc-currency" className="font-semibold text-sage-700 dark:text-sage-200">
                 Currency
               </label>
               <select
                 id="acc-currency"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
-                className="w-full p-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] text-xs font-medium focus:outline-none"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper text-xs font-medium"
               >
                 {(['KRW', 'USD', 'EUR', 'PKR'] as CurrencyCode[]).map((c) => (
                   <option key={c} value={c}>
@@ -353,7 +353,7 @@ export const AccountModal: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="acc-balance" className="font-semibold text-[#4B5248] dark:text-[#B4BCB0]">
+              <label htmlFor="acc-balance" className="font-semibold text-sage-700 dark:text-sage-200">
                 {editingAccount ? 'Current Balance (Adjusts via Entry)' : 'Starting Balance'}
               </label>
               <input
@@ -363,14 +363,14 @@ export const AccountModal: React.FC = () => {
                 value={balance}
                 onChange={(e) => setBalance(e.target.value)}
                 placeholder="500000"
-                className="w-full p-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] font-mono font-semibold text-xs tabular-nums focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper font-mono font-semibold text-xs tabular-nums focus:border-night dark:focus:border-lime"
               />
             </div>
           </div>
 
           {type === 'credit' && (
             <div className="space-y-1">
-              <label htmlFor="acc-credit-limit" className="font-semibold text-[#4B5248] dark:text-[#B4BCB0]">
+              <label htmlFor="acc-credit-limit" className="font-semibold text-sage-700 dark:text-sage-200">
                 Credit Limit ({currency})
               </label>
               <input
@@ -381,7 +381,7 @@ export const AccountModal: React.FC = () => {
                 value={creditLimit}
                 onChange={(e) => setCreditLimit(e.target.value)}
                 placeholder="2000000"
-                className="w-full p-2.5 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-[#111315] dark:text-[#F4F5F0] font-mono font-semibold text-xs tabular-nums focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                className="w-full p-2.5 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-ink dark:text-paper font-mono font-semibold text-xs tabular-nums focus:border-night dark:focus:border-lime"
               />
             </div>
           )}
@@ -390,7 +390,7 @@ export const AccountModal: React.FC = () => {
           <div className="pt-2">
             <button
               type="submit"
-              className="w-full py-3.5 rounded-xl bg-[#141617] hover:bg-[#23272A] dark:bg-[#C8EC45] dark:hover:bg-[#B8DE35] text-white dark:text-[#111315] font-semibold text-xs transition"
+              className="w-full py-3.5 rounded-xl bg-night hover:bg-graphite dark:bg-lime dark:hover:bg-lime-press text-white dark:text-ink font-semibold text-xs transition"
             >
               {editingAccount ? 'Save Account Changes' : 'Link Bank Account'}
             </button>

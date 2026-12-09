@@ -1,5 +1,60 @@
+/* Hallmark · v2.0.0 · redesign: polish · shape: app screen · theme: brand (Stash lime on ink, Plus Jakarta Sans + JetBrains Mono) · built: the project */
+/* critique: a calm KRW ledger; one lime signal for the primary action, ink for structure; every colour and face now goes through the tokens below */
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Stash design tokens. Every colour and font in the app resolves to one of
+ * these names (bg-ink, text-sage-500, dark:bg-night-card, font-mono, ...).
+ * Change a value here and every screen follows.
+ */
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Light surfaces and text */
+  --color-ink: #111315;
+  --color-paper: #f4f5f0;
+  --color-paper-soft: #f9faf6;
+
+  /* Brand signal: primary action, current selection, positive amounts on dark */
+  --color-lime: #c8ec45;
+  --color-lime-press: #b8de35;
+
+  /* Sage neutrals, light to dark. On light surfaces use 500 or darker for text (4.5:1). */
+  --color-sage-100: #d5dcd0;
+  --color-sage-150: #c8cfc4;
+  --color-sage-200: #b4bcb0;
+  --color-sage-300: #a4ac9e;
+  --color-sage-350: #98a093;
+  --color-sage-400: #8e9689;
+  --color-sage-500: #6b7268;
+  --color-sage-600: #5e655a;
+  --color-sage-700: #4b5248;
+  --color-sage-800: #3e443c;
+  --color-graphite: #23272a;
+
+  /* Edge of text fields and selects: 3:1 against white and paper (dark mode uses sage-500) */
+  --color-field-edge: #878f82;
+
+  /* Dark surfaces, deepest to most raised */
+  --color-night-deep: #0d0f0c;
+  --color-night-sunk: #121511;
+  --color-night: #141617;
+  --color-night-card: #161915;
+  --color-night-hero: #171a15;
+  --color-night-bar: #1b1f19;
+  --color-night-raised: #1e231c;
+  --color-night-line: #232820;
+
+  /* Bank brand marks */
+  --color-hana: #008485;
+  --color-toss: #0064ff;
+
+  /* Keyboard focus ring: ink on light screens, lime on dark ones */
+  --color-focus: #111315;
+}
 
 @layer base {
   * {
@@ -7,8 +62,33 @@
     box-sizing: border-box;
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .dark,
+  .surface-dark {
+    --color-focus: var(--color-lime);
+  }
+
+  /* One visible keyboard focus ring for every control, shown instantly. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* iOS Safari zooms the page when a field under 16px gets focus; keep touch fields at 16px. */
+  @media (pointer: coarse) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: max(16px, 1em);
+    }
   }
 
   .font-mono,
@@ -198,4 +278,42 @@
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/*
+ * Enter animation used by modals, toasts and notices (animate-in + fade-in /
+ * slide-in-from-*). Opacity and transform only, and still under reduced motion.
+ */
+@keyframes stashEnter {
+  from {
+    opacity: var(--stash-enter-opacity, 1);
+    transform: translateY(var(--stash-enter-y, 0));
+  }
+}
+
+.animate-in {
+  animation: stashEnter 0.16s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.fade-in {
+  --stash-enter-opacity: 0;
+}
+.slide-in-from-top-2 {
+  --stash-enter-y: -0.5rem;
+}
+.slide-in-from-bottom-2 {
+  --stash-enter-y: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-in {
+    animation: none;
+  }
+}
+
+/* Focus ring on surfaces that flip against the page (toasts: ink in light mode, paper in dark). */
+.surface-inverse {
+  --color-focus: var(--color-lime);
+}
+.dark .surface-inverse {
+  --color-focus: var(--color-ink);
 }

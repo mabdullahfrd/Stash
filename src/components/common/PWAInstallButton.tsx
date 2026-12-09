@@ -26,8 +26,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
         onClick={() => void install()}
         className={
           variant === 'card'
-            ? 'w-full min-h-[44px] py-2.5 px-3.5 rounded-xl bg-[#141617] hover:bg-[#23272A] dark:bg-[#C8EC45] dark:hover:bg-[#B8DE35] text-white dark:text-[#111315] text-xs font-semibold flex items-center justify-center gap-2 transition whitespace-nowrap'
-            : 'h-9 px-3 rounded-xl bg-[#C8EC45] hover:bg-[#B8DE35] text-[#111315] text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap shrink-0'
+            ? 'w-full min-h-[44px] py-2.5 px-3.5 rounded-xl bg-night hover:bg-graphite dark:bg-lime dark:hover:bg-lime-press text-white dark:text-ink text-xs font-semibold flex items-center justify-center gap-2 transition whitespace-nowrap'
+            : 'h-9 px-3 rounded-xl bg-lime hover:bg-lime-press text-ink text-xs font-semibold flex items-center gap-1.5 transition whitespace-nowrap shrink-0'
         }
       >
         <Download className="w-3.5 h-3.5 shrink-0" />
@@ -44,8 +44,8 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           onClick={() => setShowIOSGuide(true)}
           className={
             variant === 'card'
-              ? 'w-full min-h-[44px] py-2.5 px-3.5 rounded-xl bg-[#F4F5F0] dark:bg-white/[0.06] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-[#111315] dark:text-[#F4F5F0] text-xs font-semibold flex items-center justify-center gap-2 transition whitespace-nowrap'
-              : 'h-9 px-3 rounded-xl bg-white dark:bg-[#161915] border border-black/[0.07] dark:border-white/[0.08] text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] flex items-center gap-1.5 transition whitespace-nowrap shrink-0'
+              ? 'w-full min-h-[44px] py-2.5 px-3.5 rounded-xl bg-paper dark:bg-white/[0.06] hover:bg-black/[0.06] dark:hover:bg-white/[0.1] text-ink dark:text-paper text-xs font-semibold flex items-center justify-center gap-2 transition whitespace-nowrap'
+              : 'h-9 px-3 rounded-xl bg-white dark:bg-night-card border border-black/[0.07] dark:border-white/[0.08] text-xs font-semibold text-ink dark:text-paper flex items-center gap-1.5 transition whitespace-nowrap shrink-0'
           }
         >
           <Smartphone className="w-3.5 h-3.5 shrink-0" />
@@ -54,28 +54,28 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
         {showIOSGuide && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-            <div className="w-full max-w-sm rounded-[24px] bg-white dark:bg-[#161915] p-6 border border-black/[0.08] dark:border-white/[0.08] shadow-2xl space-y-4">
+            <div className="w-full max-w-sm rounded-[24px] bg-white dark:bg-night-card p-6 border border-black/[0.08] dark:border-white/[0.08] shadow-2xl space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-[#111315] dark:text-[#F4F5F0]">
+                <h3 className="text-sm font-bold text-ink dark:text-paper">
                   Install Stash on iPhone
                 </h3>
                 <button
                   type="button"
                   onClick={() => setShowIOSGuide(false)}
                   aria-label="Close install instructions"
-                  className="w-8 h-8 rounded-full bg-[#F4F5F0] dark:bg-white/[0.06] flex items-center justify-center text-[#5E655A] dark:text-[#A4AC9E]"
+                  className="w-8 h-8 rounded-full bg-paper dark:bg-white/[0.06] flex items-center justify-center text-sage-600 dark:text-sage-300"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <p className="text-xs text-[#5E655A] dark:text-[#A4AC9E] leading-relaxed">
+              <p className="text-xs text-sage-600 dark:text-sage-300 leading-relaxed">
                 1. Tap the <strong>Share</strong> icon in Safari.<br />
                 2. Scroll down and tap <strong>Add to Home Screen</strong>.
               </p>
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="w-full min-h-[44px] rounded-xl bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-xs font-semibold"
+                className="w-full min-h-[44px] rounded-xl bg-night dark:bg-lime text-white dark:text-ink text-xs font-semibold"
               >
                 Done
               </button>

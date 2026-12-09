@@ -72,12 +72,12 @@ export const CategoryManager: React.FC = () => {
 
   return (
     <div className="space-y-2.5">
-      <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#6B7268] dark:text-[#8E9689]">
+      <h3 className="block text-[13px] font-semibold text-ink dark:text-paper">
         Your categories
-      </span>
+      </h3>
 
       {customCategories.length === 0 ? (
-        <p className="text-[11px] text-[#6B7268] dark:text-[#8E9689]">
+        <p className="text-[11px] text-sage-500 dark:text-sage-400">
           Add categories that fit your life, like "Gym" or "Mosque donations". They sync to your account.
         </p>
       ) : (
@@ -86,7 +86,7 @@ export const CategoryManager: React.FC = () => {
             const uses = usage.get(cat.id) ?? 0;
             const isEditing = editingId === cat.id;
             return (
-              <li key={cat.id} className="px-3 py-2 bg-[#F4F5F0] dark:bg-[#0D0F0C]">
+              <li key={cat.id} className="px-3 py-2 bg-paper dark:bg-night-deep">
                 {isEditing ? (
                   <form
                     onSubmit={(e) => {
@@ -101,9 +101,9 @@ export const CategoryManager: React.FC = () => {
                         value={editName}
                         onChange={(e) => setEditName(e.target.value)}
                         aria-label={`New name for ${cat.name}`}
-                        className="flex-1 min-w-0 min-h-[36px] px-2.5 rounded-lg bg-white dark:bg-[#161915] border border-black/[0.08] dark:border-white/[0.1] text-xs focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+                        className="flex-1 min-w-0 min-h-[36px] px-2.5 rounded-lg bg-white dark:bg-night-card border border-field-edge dark:border-sage-500 text-xs focus:border-night dark:focus:border-lime"
                       />
-                      <button type="submit" aria-label="Save name" className="w-9 h-9 rounded-lg bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] flex items-center justify-center">
+                      <button type="submit" aria-label="Save name" className="w-9 h-9 rounded-lg bg-night dark:bg-lime text-white dark:text-ink flex items-center justify-center">
                         <Check className="w-4 h-4" />
                       </button>
                       <button
@@ -124,8 +124,8 @@ export const CategoryManager: React.FC = () => {
                   <div className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-2 min-w-0">
                       <Tag className="w-3.5 h-3.5 shrink-0" style={{ color: cat.color }} />
-                      <span className="text-xs font-semibold text-[#111315] dark:text-[#F4F5F0] truncate">{cat.name}</span>
-                      <span className="text-[10px] text-[#6B7268] dark:text-[#8E9689] shrink-0">
+                      <span className="text-xs font-semibold text-ink dark:text-paper truncate">{cat.name}</span>
+                      <span className="text-[10px] text-sage-500 dark:text-sage-400 shrink-0">
                         {cat.type === 'income' ? 'Income' : 'Expense'} · {uses} {uses === 1 ? 'entry' : 'entries'}
                       </span>
                     </span>
@@ -138,7 +138,7 @@ export const CategoryManager: React.FC = () => {
                           setEditName(cat.name);
                           setEditError('');
                         }}
-                        className="w-9 h-9 rounded-lg text-[#5E655A] dark:text-[#A4AC9E] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] flex items-center justify-center"
+                        className="w-9 h-9 rounded-lg text-sage-600 dark:text-sage-300 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] flex items-center justify-center"
                       >
                         <Pencil className="w-3.5 h-3.5" />
                       </button>
@@ -146,7 +146,7 @@ export const CategoryManager: React.FC = () => {
                         type="button"
                         aria-label={`Delete ${cat.name}`}
                         onClick={() => setPendingDelete({ category: cat, uses })}
-                        className="w-9 h-9 rounded-lg text-[#8E9689] hover:text-rose-500 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] flex items-center justify-center"
+                        className="w-9 h-9 rounded-lg text-sage-500 dark:text-sage-400 hover:text-rose-500 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] flex items-center justify-center"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -170,20 +170,20 @@ export const CategoryManager: React.FC = () => {
             placeholder="New category name"
             aria-label="New category name"
             maxLength={60}
-            className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-xs focus:outline-none focus:border-[#141617] dark:focus:border-[#C8EC45]"
+            className="flex-1 min-w-0 min-h-[40px] px-3 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs focus:border-night dark:focus:border-lime"
           />
           <select
             value={newType}
             onChange={(e) => setNewType(e.target.value as 'expense' | 'income')}
             aria-label="Category type"
-            className="min-h-[40px] px-2 rounded-xl bg-[#F4F5F0] dark:bg-[#0D0F0C] border border-black/[0.08] dark:border-white/[0.1] text-xs font-semibold focus:outline-none"
+            className="min-h-[40px] px-2 rounded-xl bg-paper dark:bg-night-deep border border-field-edge dark:border-sage-500 text-xs font-semibold"
           >
             <option value="expense">Expense</option>
             <option value="income">Income</option>
           </select>
           <button
             type="submit"
-            className="min-h-[40px] px-3 rounded-xl bg-[#141617] dark:bg-[#C8EC45] text-white dark:text-[#111315] text-xs font-semibold inline-flex items-center gap-1"
+            className="min-h-[40px] px-3 rounded-xl bg-night dark:bg-lime text-white dark:text-ink text-xs font-semibold inline-flex items-center gap-1"
           >
             <Plus className="w-3.5 h-3.5" />
             Add
