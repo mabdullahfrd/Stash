@@ -19,7 +19,7 @@ interface CategoryRule {
   isCharity?: boolean;
 }
 
-// Ordered by specificity: charity, savings, fitness, subscriptions, beauty, health, ice cream, treats, coffee, drinks, entertainment, dining, groceries, household, gifts, bills, tech, study, travel, transit, shopping
+// Ordered by specificity: charity, savings, student life (tuition, dorm, cafeteria, printing, courses, clubs, insurance, visa, remittance, part-time), fitness, subscriptions, beauty, health, ice cream, treats, coffee, drinks, entertainment, dining, groceries, convenience store, household, gifts, bills, tech, study, travel, transit, shopping
 const AUTO_CATEGORY_RULES: CategoryRule[] = [
   {
     categoryId: 'cat-charity',
@@ -57,6 +57,56 @@ const AUTO_CATEGORY_RULES: CategoryRule[] = [
       '저축',
       '예금',
     ],
+  },
+  {
+    categoryId: 'cat-tuition',
+    type: 'expense',
+    keywords: ['tuition', 'tuition fee', 'semester fee', 'application fee', 'admission fee', '등록금', '학비', '입학금', '원서비'],
+  },
+  {
+    categoryId: 'cat-dorm',
+    type: 'expense',
+    keywords: ['dorm', 'dormitory', 'residence hall', 'gosiwon', 'goshiwon', 'share house', 'sharehouse', '기숙사', '고시원', '하숙', '쉐어하우스'],
+  },
+  {
+    categoryId: 'cat-cafeteria',
+    type: 'expense',
+    keywords: ['cafeteria', 'canteen', 'dining hall', 'student restaurant', '학식', '학생식당', '구내식당', '교내식당'],
+  },
+  {
+    categoryId: 'cat-printing',
+    type: 'expense',
+    keywords: ['print', 'printing', 'printout', 'photocopy', 'copy shop', 'binding', '인쇄', '프린트', '출력', '복사', '제본'],
+  },
+  {
+    categoryId: 'cat-courses',
+    type: 'expense',
+    keywords: ['topik', 'ielts', 'toefl', 'toeic', 'opic', 'exam fee', 'test fee', 'language school', 'language course', 'korean class', 'korean course', '어학당', '학원', '응시료', '토픽', '토익', '한국어 수업'],
+  },
+  {
+    categoryId: 'cat-clubs',
+    type: 'expense',
+    keywords: ['club fee', 'club dues', 'membership dues', 'student council', 'mt trip', '동아리', '회비', '엠티', '뒤풀이', '학생회'],
+  },
+  {
+    categoryId: 'cat-insurance',
+    type: 'expense',
+    keywords: ['nhis', 'national health insurance', 'health insurance', '건강보험', '국민건강보험', '건보료'],
+  },
+  {
+    categoryId: 'cat-visa',
+    type: 'expense',
+    keywords: ['visa fee', 'visa extension', 'visa application', 'alien registration', 'arc card', 'arc fee', 'residence card', 'immigration office', 'hikorea', '출입국', '외국인등록', '체류', '비자 연장'],
+  },
+  {
+    categoryId: 'cat-remittance',
+    type: 'expense',
+    keywords: ['remittance', 'sentbe', 'western union', 'moneygram', 'gme remit', 'wirebarley', '해외송금'],
+  },
+  {
+    categoryId: 'cat-parttime',
+    type: 'income',
+    keywords: ['part-time', 'part time', 'parttime', 'shift pay', 'hourly wage', '알바', '아르바이트', '시급', '주휴수당'],
   },
   {
     categoryId: 'cat-fitness',
@@ -374,7 +424,6 @@ const AUTO_CATEGORY_RULES: CategoryRule[] = [
       'coupang eats',
       'takeout',
       'delivery',
-      'cafeteria',
       '밥',
       '점심',
       '저녁',
@@ -388,7 +437,6 @@ const AUTO_CATEGORY_RULES: CategoryRule[] = [
       '피자',
       '버거',
       '식당',
-      '학식',
     ],
   },
   {
@@ -430,14 +478,10 @@ const AUTO_CATEGORY_RULES: CategoryRule[] = [
       'groceries',
       'mart',
       'emart',
-      'emart24',
       'homeplus',
       'lotte mart',
       'coupang fresh',
       'market',
-      'cu',
-      'gs25',
-      '7-eleven',
       '계란',
       '달걀',
       '특란',
@@ -448,9 +492,14 @@ const AUTO_CATEGORY_RULES: CategoryRule[] = [
       '라면',
       '이마트',
       '마트',
-      '편의점',
       '장보기',
     ],
+  },
+  // Convenience store only when the items themselves did not match a more specific category
+  {
+    categoryId: 'cat-convenience',
+    type: 'expense',
+    keywords: ['cu', 'gs25', '7-eleven', 'seven eleven', '7eleven', 'emart24', 'ministop', 'convenience store', '편의점', '세븐일레븐', '이마트24', '미니스톱'],
   },
   {
     categoryId: 'cat-household',
@@ -563,9 +612,6 @@ const AUTO_CATEGORY_RULES: CategoryRule[] = [
       'highlighter',
       'stationery',
       'paper',
-      'print',
-      'printing',
-      'tuition',
       'course',
       'lab',
       'kyobo',
@@ -581,10 +627,7 @@ const AUTO_CATEGORY_RULES: CategoryRule[] = [
       '형광펜',
       '다이소',
       '교보문고',
-      '인쇄',
-      '프린트',
       '학용품',
-      '등록금',
     ],
   },
   {
@@ -733,7 +776,6 @@ const AUTO_CATEGORY_RULES: CategoryRule[] = [
       '월급',
       '급여',
       '인턴',
-      '알바',
     ],
   },
   {

@@ -37,6 +37,17 @@ import {
   TrendingUp,
   RotateCcw,
   Tag,
+  School,
+  BedDouble,
+  Soup,
+  Store,
+  Printer,
+  Languages,
+  Users,
+  ShieldPlus,
+  IdCard,
+  Send,
+  Clock,
 } from 'lucide-react';
 import { TransactionType } from '../../types/finance';
 
@@ -78,6 +89,26 @@ export function resolveTransactionIcon({
     return PiggyBank;
   }
   const categoryQuery = `${categoryName} ${categoryIcon}`.toLowerCase();
+  // Student-life categories, matched on the category itself before the broad merchant keywords
+  // (for example 'cafeteria' would otherwise read as 'cafe').
+  const studentIcon = (
+    [
+      ['tuition', School],
+      ['dorm', BedDouble],
+      ['cafeteria', Soup],
+      ['convenience', Store],
+      ['printing', Printer],
+      ['courses & exams', Languages],
+      ['clubs', Users],
+      ['health insurance', ShieldPlus],
+      ['visa', IdCard],
+      ['money home', Send],
+      ['part-time', Clock],
+    ] as const
+  ).find(([key]) => categoryQuery.includes(key));
+  if (studentIcon) {
+    return studentIcon[1];
+  }
   if (categoryQuery.includes('cupsoda') || categoryQuery.includes('drinks') || categoryQuery.includes('beverage')) {
     return CupSoda;
   }
